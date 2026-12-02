@@ -172,23 +172,52 @@
     <div class="page">
       <header class="hero">
                 <nav class="site-nav" aria-label="JSON tools">
-          <a href="/">Formatter</a>
-          <a href="/json-viewer/">Viewer</a>
-          <a href="/json-diff/">Diff / Compare</a>
-          <a href="/json-to-yaml/">JSON ↔ YAML</a>
-          <a href="/json-to-csv/">JSON → CSV</a>
-          <details class="nav-more" open>
-            <summary>More Tools</summary>
-            <div class="nav-more-menu">
-              <a href="/yaml-to-json/">YAML → JSON</a>
-              <a href="/json-to-typescript/">JSON → TypeScript</a>
-              <a href="/json-to-xml/">JSON → XML</a>
-              <a href="/json-to-html-table/">JSON → HTML Table</a>
-              <a href="/json-escape-unescape/" aria-current="page">Escape / Unescape</a>
-              <a href="/jwt-decoder/">JWT Decoder</a>
-            </div>
-          </details>
-        </nav>
+                  <a href="/">Formatter</a>
+                  <a href="/json-viewer/">Viewer</a>
+                  <a href="/json-diff/">Diff</a>
+                  <a href="/json-to-typescript/">TS/Zod</a>
+                  <a href="/jwt-decoder/">JWT Decoder</a>
+                  <div class="nav-all">
+                    <button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">
+                      All Tools <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <div id="all-tools-menu" class="nav-all-menu" hidden>
+                      <div>
+                        <p class="nav-all-heading" id="nav-format">Format &amp; Repair</p>
+                        <ul aria-labelledby="nav-format">
+                          <li><a href="/">JSON Formatter</a></li>
+                          <li><a href="/json-viewer/">JSON Viewer</a></li>
+                          <li><a href="/fix-trailing-comma-json/">Auto-Fix Trailing Commas</a></li>
+                          <li><a href="/remove-comments-from-json/">Remove Comments</a></li>
+                          <li><a href="/json-single-quotes-to-double-quotes/">Single to Double Quotes</a></li>
+                          <li><a href="/sort-json-keys-alphabetically/">Sort Keys Alphabetically</a></li>
+                          <li><a href="/json-parse-error-unexpected-token/">Fix Unexpected Token</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p>
+                        <ul aria-labelledby="nav-compare">
+                          <li><a href="/json-diff/">JSON Diff &amp; Compare</a></li>
+                          <li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+                          <li><a href="/jwt-decoder/">JWT Decoder</a></li>
+                          <li><a href="/json-escape-unescape/" aria-current="page">JSON Escape / Unescape</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p class="nav-all-heading" id="nav-convert">Convert &amp; Generate</p>
+                        <ul aria-labelledby="nav-convert">
+                          <li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+                          <li><a href="/json-to-zod-schema/">JSON to Zod Schema</a></li>
+                          <li><a href="/json-to-csv/">JSON to CSV</a></li>
+                          <li><a href="/json-to-yaml/">JSON to YAML</a></li>
+                          <li><a href="/yaml-to-json/">YAML to JSON</a></li>
+                          <li><a href="/json-to-xml/">JSON to XML</a></li>
+                          <li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </nav>
         <h1>JSON Escape &amp; Unescape Online — Free String Encoder</h1>
         <p class="subtitle">
           Escape raw text into a JSON string, or unescape one JSON string back to text.
@@ -509,6 +538,8 @@
             <a href="/json-viewer/">JSON Viewer</a>
             <a href="/json-diff/">JSON Diff</a>
             <a href="/#json-input">JSON Validator</a>
+            <a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+            <a href="/compare-two-json-files-online/">Compare JSON Files</a>
           </div>
           <div>
             <p class="footer-heading">Converters</p>
@@ -518,6 +549,7 @@
             <a href="/json-to-xml/">JSON to XML</a>
             <a href="/json-to-html-table/">JSON to HTML Table</a>
             <a href="/json-to-typescript/">JSON to TypeScript</a>
+            <a href="/json-to-zod-schema/">JSON to Zod</a>
           </div>
           <div>
             <p class="footer-heading">Developer Utilities</p>
@@ -530,6 +562,8 @@
             <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
             <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
             <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+            <a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
             <a href="/about/">About</a>
             <a href="/privacy/">Privacy</a>
             <a href="/contact/">Contact</a>
@@ -543,6 +577,7 @@
         </span>
       </footer>
     </div>
+    <script src="/nav.js" defer></script>
     <script src="/consent.js" defer></script>
     <script src="script.js" defer></script>
       <script src="/transfer.js" defer></script>

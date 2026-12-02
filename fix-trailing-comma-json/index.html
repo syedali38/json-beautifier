@@ -121,7 +121,7 @@
             "name": "What does Auto-Fix change?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, and drops a leading BOM. Then it parses the result."
+              "text": "It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, converts Python True, False, and None, and drops a leading BOM. Then it parses the result."
             }
           },
           {
@@ -148,23 +148,52 @@
     <div class="page">
       <header class="hero">
                 <nav class="site-nav" aria-label="JSON tools">
-          <a href="/">Formatter</a>
-          <a href="/json-viewer/">Viewer</a>
-          <a href="/json-diff/">Diff / Compare</a>
-          <a href="/json-to-yaml/">JSON ↔ YAML</a>
-          <a href="/json-to-csv/">JSON → CSV</a>
-          <details class="nav-more">
-            <summary>More Tools</summary>
-            <div class="nav-more-menu">
-              <a href="/yaml-to-json/">YAML → JSON</a>
-              <a href="/json-to-typescript/">JSON → TypeScript</a>
-              <a href="/json-to-xml/">JSON → XML</a>
-              <a href="/json-to-html-table/">JSON → HTML Table</a>
-              <a href="/json-escape-unescape/">Escape / Unescape</a>
-              <a href="/jwt-decoder/">JWT Decoder</a>
-            </div>
-          </details>
-        </nav>
+                  <a href="/">Formatter</a>
+                  <a href="/json-viewer/">Viewer</a>
+                  <a href="/json-diff/">Diff</a>
+                  <a href="/json-to-typescript/">TS/Zod</a>
+                  <a href="/jwt-decoder/">JWT Decoder</a>
+                  <div class="nav-all">
+                    <button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">
+                      All Tools <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <div id="all-tools-menu" class="nav-all-menu" hidden>
+                      <div>
+                        <p class="nav-all-heading" id="nav-format">Format &amp; Repair</p>
+                        <ul aria-labelledby="nav-format">
+                          <li><a href="/">JSON Formatter</a></li>
+                          <li><a href="/json-viewer/">JSON Viewer</a></li>
+                          <li><a href="/fix-trailing-comma-json/" aria-current="page">Auto-Fix Trailing Commas</a></li>
+                          <li><a href="/remove-comments-from-json/">Remove Comments</a></li>
+                          <li><a href="/json-single-quotes-to-double-quotes/">Single to Double Quotes</a></li>
+                          <li><a href="/sort-json-keys-alphabetically/">Sort Keys Alphabetically</a></li>
+                          <li><a href="/json-parse-error-unexpected-token/">Fix Unexpected Token</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p>
+                        <ul aria-labelledby="nav-compare">
+                          <li><a href="/json-diff/">JSON Diff &amp; Compare</a></li>
+                          <li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+                          <li><a href="/jwt-decoder/">JWT Decoder</a></li>
+                          <li><a href="/json-escape-unescape/">JSON Escape / Unescape</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p class="nav-all-heading" id="nav-convert">Convert &amp; Generate</p>
+                        <ul aria-labelledby="nav-convert">
+                          <li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+                          <li><a href="/json-to-zod-schema/">JSON to Zod Schema</a></li>
+                          <li><a href="/json-to-csv/">JSON to CSV</a></li>
+                          <li><a href="/json-to-yaml/">JSON to YAML</a></li>
+                          <li><a href="/yaml-to-json/">YAML to JSON</a></li>
+                          <li><a href="/json-to-xml/">JSON to XML</a></li>
+                          <li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </nav>
         <h1>Fix Trailing Comma in JSON Online</h1>
         <p class="subtitle">Paste JSON that JavaScript accepts and JSON.parse rejects. Auto-Fix Errors rewrites the common mistakes in this browser and writes valid JSON to the result panel. Nothing is uploaded.</p>
       </header>
@@ -240,7 +269,7 @@
           <h3>Does Auto-Fix upload the JSON?</h3>
           <p>No. Trailing commas, comments, single quotes, unquoted keys, and a leading BOM are repaired in this browser.</p>
           <h3>What does Auto-Fix change?</h3>
-          <p>It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, and drops a leading BOM. Then it parses the result.</p>
+          <p>It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, converts Python True, False, and None, and drops a leading BOM. Then it parses the result.</p>
           <h3>Will Auto-Fix change JSON that is already valid?</h3>
           <p>It reports that no common errors were found and writes a beautified copy. It does not invent new keys.</p>
           <h3>Does Auto-Fix remove a comment that is inside a string?</h3>
@@ -256,6 +285,8 @@
             <a href="/json-viewer/">JSON Viewer</a>
             <a href="/json-diff/">JSON Diff</a>
             <a href="/#json-input">JSON Validator</a>
+            <a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+            <a href="/compare-two-json-files-online/">Compare JSON Files</a>
           </div>
           <div>
             <p class="footer-heading">Converters</p>
@@ -265,6 +296,7 @@
             <a href="/json-to-xml/">JSON to XML</a>
             <a href="/json-to-html-table/">JSON to HTML Table</a>
             <a href="/json-to-typescript/">JSON to TypeScript</a>
+            <a href="/json-to-zod-schema/">JSON to Zod</a>
           </div>
           <div>
             <p class="footer-heading">Developer Utilities</p>
@@ -277,6 +309,8 @@
             <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
             <a href="/fix-trailing-comma-json/" aria-current="page">Fix Trailing Comma in JSON</a>
             <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+            <a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
             <a href="/about/">About</a>
             <a href="/privacy/">Privacy</a>
             <a href="/contact/">Contact</a>
@@ -293,6 +327,7 @@
     <script src="/json-repair.js" defer></script>
     <script src="/formatter.js" defer></script>
     <script src="/transfer.js" defer></script>
+    <script src="/nav.js" defer></script>
     <script src="/consent.js" defer></script>
   </body>
 </html>

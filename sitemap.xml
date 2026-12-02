@@ -76,6 +76,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jsonforgekit.com/remove-comments-from-json/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/json-single-quotes-to-double-quotes/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/sort-json-keys-alphabetically/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/json-to-zod-schema/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/compare-two-json-files-online/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jsonforgekit.com/about/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>

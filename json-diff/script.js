@@ -184,6 +184,86 @@
         compare();
       });
     }
+
+    var MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+    function readJsonFile(file, textarea) {
+      if (!file || !textarea) return;
+      var name = file.name || "file";
+      var type = file.type || "";
+      var isJson = /\.json$/i.test(name) || type === "application/json" || type === "text/json";
+      if (!isJson) {
+        showStatus("Choose a .json file. Nothing was uploaded.", "error");
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        showStatus("That file is larger than 10 MB. Nothing was uploaded.", "error");
+        return;
+      }
+      if (file.size === 0) {
+        showStatus("That file is empty. Nothing was uploaded.", "error");
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        textarea.value = String(reader.result || "");
+        showStatus("Loaded " + name + " in this browser. Nothing was uploaded.", "success");
+      };
+      reader.onerror = function () {
+        showStatus("Could not read that file in this browser. Nothing was uploaded.", "error");
+      };
+      reader.readAsText(file);
+    }
+
+    function bindFile(input, textarea) {
+      if (!input || !textarea) return;
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        input.value = "";
+        if (file) readJsonFile(file, textarea);
+      });
+      ["dragenter", "dragover"].forEach(function (type) {
+        textarea.addEventListener(type, function (event) {
+          event.preventDefault();
+          textarea.classList.add("dragover");
+        });
+      });
+      textarea.addEventListener("dragleave", function () {
+        textarea.classList.remove("dragover");
+      });
+      textarea.addEventListener("drop", function (event) {
+        event.preventDefault();
+        textarea.classList.remove("dragover");
+        var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+        if (file) readJsonFile(file, textarea);
+      });
+    }
+
+    bindFile(document.getElementById("file-original"), original);
+    bindFile(document.getElementById("file-modified"), modified);
+
+    var downloadButton = document.getElementById("download-diff");
+    if (downloadButton) {
+      downloadButton.addEventListener("click", function () {
+        if (!list.children.length) {
+          showStatus("Compare the two JSON values before downloading a report.", "error");
+          return;
+        }
+        var text = Array.prototype.map.call(list.children, function (item) {
+          return item.textContent;
+        }).join("\n") + "\n";
+        var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "json-diff-report.txt";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showStatus("Diff report downloaded from this browser. Nothing was uploaded.", "success");
+      });
+    }
     document.addEventListener("keydown", function (event) {
       if (!(event.ctrlKey || event.metaKey) || event.key !== "Enter") return;
       if (event.target !== original && event.target !== modified) return;

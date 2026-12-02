@@ -133,23 +133,26 @@
     return base;
   }
 
-  function renderOutput(generated, rootName, withZod) {
+  function renderOutput(generated, rootName, withZod, withInterfaces) {
+    if (withInterfaces === undefined) withInterfaces = true;
     var lines = [];
-    generated.interfaces.forEach(function (entry) {
-      lines.push("export interface " + entry.name + " {");
-      if (!entry.fields.length) lines.push("");
-      entry.fields.forEach(function (field) {
-        lines.push("  " + tsKey(field.key) + (field.optional ? "?" : "") + ": " + field.type + ";");
+    if (withZod) lines.push('import { z } from "zod";', "");
+    if (withInterfaces) {
+      generated.interfaces.forEach(function (entry) {
+        lines.push("export interface " + entry.name + " {");
+        if (!entry.fields.length) lines.push("");
+        entry.fields.forEach(function (field) {
+          lines.push("  " + tsKey(field.key) + (field.optional ? "?" : "") + ": " + field.type + ";");
+        });
+        lines.push("}");
+        lines.push("");
       });
-      lines.push("}");
-      lines.push("");
-    });
-    if (generated.root !== rootName) {
-      lines.push("export type " + rootName + " = " + generated.root + ";");
-      lines.push("");
+      if (generated.root !== rootName) {
+        lines.push("export type " + rootName + " = " + generated.root + ";");
+        lines.push("");
+      }
     }
     if (withZod) {
-      lines.unshift('import { z } from "zod";', "");
       generated.interfaces.forEach(function (entry) {
         lines.push("export const " + entry.name + "Schema = z.object({");
         entry.fields.forEach(function (field) {
@@ -175,8 +178,22 @@
     var clearButton = document.getElementById("clear-btn");
     var nameInput = document.getElementById("root-name");
     var zodBox = document.getElementById("zod-output");
+    var interfacesBox = document.getElementById("ts-output-toggle");
     var statusMessage = document.getElementById("status-message");
     if (!editor || !output || !button) return;
+
+    function outputMode() {
+      return {
+        zod: !!(zodBox && zodBox.checked),
+        interfaces: interfacesBox ? interfacesBox.checked : true
+      };
+    }
+
+    function outputLabel(mode) {
+      if (mode.zod && mode.interfaces) return "Zod schema and TypeScript";
+      if (mode.zod) return "Zod schema";
+      return "TypeScript";
+    }
 
     function showStatus(text, type) {
       statusMessage.textContent = text;
@@ -206,21 +223,27 @@
         showStatus("Invalid JSON" + where + ": " + details, "error");
         return;
       }
+      var mode = outputMode();
+      if (!mode.zod && !mode.interfaces) {
+        output.value = "";
+        showStatus("Choose Zod schema, TypeScript interfaces, or both.", "error");
+        return;
+      }
       var name = rootName();
-      output.value = renderOutput(generateTypes(value, name), name, !!(zodBox && zodBox.checked));
-      showStatus("TypeScript generated in this browser. Nothing was uploaded.", "success");
+      output.value = renderOutput(generateTypes(value, name), name, mode.zod, mode.interfaces);
+      showStatus(outputLabel(mode) + " generated in this browser. Nothing was uploaded.", "success");
     }
 
     button.addEventListener("click", generate);
     if (copyButton) {
       copyButton.addEventListener("click", function () {
         if (!output.value.trim()) {
-          showStatus("Generate TypeScript first.", "error");
+          showStatus("Generate the schema first.", "error");
           return;
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(output.value).then(function () {
-            showStatus("TypeScript copied to clipboard.", "success");
+            showStatus(outputLabel(outputMode()) + " copied to clipboard.", "success");
           }).catch(function () {
             showStatus("Could not copy. Select the result and press Ctrl+C (or Cmd+C on Mac).", "error");
           });
@@ -232,14 +255,15 @@
     if (downloadButton) {
       downloadButton.addEventListener("click", function () {
         if (!output.value.trim()) {
-          showStatus("Generate TypeScript first.", "error");
+          showStatus("Generate the schema first.", "error");
           return;
         }
+        var mode = outputMode();
         var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
         var url = URL.createObjectURL(blob);
         var link = document.createElement("a");
         link.href = url;
-        link.download = "types.ts";
+        link.download = mode.zod && !mode.interfaces ? "schema.ts" : "types.ts";
         document.body.appendChild(link);
         link.click();
         link.remove();

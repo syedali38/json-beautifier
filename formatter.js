@@ -165,8 +165,31 @@
     }
   }
 
+  function sortValue(value) {
+    var control = root.querySelector("#sort-order");
+    if (!control || value === null || typeof value !== "object") return value;
+    var direction = control.value === "za" ? -1 : 1;
+
+    function walk(node) {
+      if (Array.isArray(node)) return node.map(walk);
+      if (!node || typeof node !== "object") return node;
+      var keys = Object.keys(node).sort(function (a, b) {
+        if (a < b) return -direction;
+        if (a > b) return direction;
+        return 0;
+      });
+      var sorted = {};
+      keys.forEach(function (key) {
+        sorted[key] = walk(node[key]);
+      });
+      return sorted;
+    }
+
+    return walk(value);
+  }
+
   function writeOutput(value, message) {
-    output.value = JSON.stringify(value, null, currentIndent());
+    output.value = JSON.stringify(sortValue(value), null, currentIndent());
     editor.classList.remove("editor-error");
     showStatus(message, "success");
     updateStats();
@@ -187,7 +210,7 @@
       updateStats();
       return;
     }
-    writeOutput(parsed.value, "JSON beautified successfully.");
+    writeOutput(parsed.value, root.querySelector("#sort-order") ? "JSON keys sorted in this browser. Nothing was uploaded." : "JSON beautified successfully.");
   }
 
   function minify() {
@@ -205,7 +228,7 @@
       updateStats();
       return;
     }
-    output.value = JSON.stringify(parsed.value);
+    output.value = JSON.stringify(sortValue(parsed.value));
     editor.classList.remove("editor-error");
     showStatus("JSON minified successfully.", "success");
     updateStats();
@@ -230,7 +253,7 @@
     var changelog = repair.describeFixes(repaired.stats);
     try {
       var value = JSON.parse(repaired.text);
-      output.value = JSON.stringify(value, null, currentIndent());
+      output.value = JSON.stringify(sortValue(value), null, currentIndent());
       editor.classList.remove("editor-error");
       var message = changelog || "JSON repaired.";
       showStatus(message, "success");
@@ -408,6 +431,15 @@
     });
   }
 
+  var sortOrder = root.querySelector("#sort-order");
+  if (sortOrder) {
+    sortOrder.addEventListener("change", function () {
+      var parsed = parseEditor();
+      if (!parsed.ok) return;
+      writeOutput(parsed.value, "JSON keys sorted in this browser. Nothing was uploaded.");
+    });
+  }
+
   if (sampleButton && sampleJson) {
     sampleButton.addEventListener("click", function () {
       editor.value = sampleJson.value;
@@ -419,7 +451,8 @@
   document.addEventListener("keydown", function (event) {
     if (!(event.ctrlKey || event.metaKey) || event.key !== "Enter") return;
     event.preventDefault();
-    beautify();
+    if (root.getAttribute("data-primary-action") === "fix") autoFix();
+    else beautify();
   });
 
   updateStats();

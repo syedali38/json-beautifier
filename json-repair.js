@@ -182,6 +182,7 @@
       singleQuotes: 0,
       comments: 0,
       unquotedKeys: 0,
+      pythonLiterals: 0,
       bom: 0
     };
     if (source.charCodeAt(0) === 0xfeff) {
@@ -331,6 +332,9 @@
         if (nextSignificant(ident.next) === ":") {
           stats.unquotedKeys += 1;
           out.push(JSON.stringify(ident.raw));
+        } else if (ident.raw === "True" || ident.raw === "False" || ident.raw === "None") {
+          stats.pythonLiterals += 1;
+          out.push(ident.raw === "True" ? "true" : ident.raw === "False" ? "false" : "null");
         } else {
           out.push(ident.raw);
         }
@@ -370,6 +374,7 @@
     add(stats.singleQuotes, "single-quoted string", "single-quoted strings");
     add(stats.comments, "comment", "comments");
     add(stats.unquotedKeys, "unquoted key", "unquoted keys");
+    add(stats.pythonLiterals, "Python literal", "Python literals");
     add(stats.bom, "leading BOM", "leading BOMs");
     if (!parts.length) return "";
     if (parts.length === 1) return "Fixed " + parts[0] + ".";
