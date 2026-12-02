@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>Fix Trailing Comma in JSON – Auto-Repair, No Upload</title>
+    <meta name="description" content="Repair a trailing comma, comments, single quotes, and unquoted keys in JSON. No upload, 100% in-browser. The original input stays in the editor unchanged." />
+    <link rel="canonical" href="https://jsonforgekit.com/fix-trailing-comma-json/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Fix Trailing Comma in JSON – Auto-Repair, No Upload" />
+    <meta property="og:description" content="Repair a trailing comma, comments, single quotes, and unquoted keys in JSON. No upload, 100% in-browser. The original input stays in the editor unchanged." />
+    <meta property="og:url" content="https://jsonforgekit.com/fix-trailing-comma-json/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/fix-trailing-comma-json.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fix Trailing Comma in JSON. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fix Trailing Comma in JSON – Auto-Repair, No Upload" />
+    <meta name="twitter:description" content="Repair a trailing comma, comments, single quotes, and unquoted keys in JSON. No upload, 100% in-browser. The original input stays in the editor unchanged." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/fix-trailing-comma-json.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/style.css" />
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Fix Trailing Comma in JSON",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/fix-trailing-comma-json/",
+        "description": "Repair a trailing comma, comments, single quotes, and unquoted keys in JSON. No upload, 100% in-browser. The original input stays in the editor unchanged.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Fix Trailing Comma",
+            "item": "https://jsonforgekit.com/fix-trailing-comma-json/"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is a trailing comma invalid JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 8259 allows a comma only between values. JavaScript object and array literals allow a final comma, and JSON.parse does not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Auto-Fix upload the JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Trailing commas, comments, single quotes, unquoted keys, and a leading BOM are repaired in this browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Auto-Fix change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, and drops a leading BOM. Then it parses the result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will Auto-Fix change JSON that is already valid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It reports that no common errors were found and writes a beautified copy. It does not invent new keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Auto-Fix remove a comment that is inside a string?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Comment markers inside a quoted string stay part of that string."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
+        </nav>
+        <h1>Fix Trailing Comma in JSON Online</h1>
+        <p class="subtitle">Paste JSON that JavaScript accepts and JSON.parse rejects. Auto-Fix Errors rewrites the common mistakes in this browser and writes valid JSON to the result panel. Nothing is uploaded.</p>
+      </header>
+      <main>
+        <section class="card" aria-label="JSON editor" data-formatter>
+          <div class="editor-grid">
+            <div class="editor-pane">
+              <label class="editor-label" for="json-input">JSON input</label>
+              <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message" placeholder='Paste JSON here, for example: {"name":"Ada","ready":true}'></textarea>
+            </div>
+            <div class="editor-pane">
+              <label class="editor-label" for="json-output">JSON result</label>
+              <textarea id="json-output" class="editor" readonly spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder="Beautified, minified, or repaired JSON appears here."></textarea>
+            </div>
+          </div>
+          <div class="actions" role="group" aria-label="JSON actions">
+            <button type="button" id="beautify-btn" class="btn btn-secondary" aria-keyshortcuts="Control+Enter Meta+Enter">Beautify JSON</button>
+            <button type="button" id="fix-btn" class="btn btn-primary" aria-label="Auto-Fix Errors">Auto-Fix Errors</button>
+            <button type="button" id="minify-btn" class="btn btn-secondary">Minify JSON</button>
+            <label class="indent-control" for="indent-mode">Indentation
+              <select id="indent-mode">
+                <option value="2" selected>2 Spaces</option>
+                <option value="4">4 Spaces</option>
+                <option value="tab">Tab</option>
+              </select>
+            </label>
+            <label class="btn btn-secondary file-btn">Upload .json
+              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Upload a JSON file up to 10 MB" />
+            </label>
+            <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download JSON file">Download .json</button>
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
+            <button type="button" id="validate-btn" class="btn btn-secondary">Validate JSON</button>
+            <button type="button" id="sample-btn" class="btn btn-secondary">Load example</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+          <textarea id="sample-json" hidden>{
+  "name": "Ada",
+  "skills": ["JSON",],
+}
+</textarea>
+          <p class="stats-caption" id="stats-caption">Input</p>
+          <dl class="stats">
+            <div><dt>Size</dt><dd id="stat-size">0 B</dd></div>
+            <div><dt>Lines</dt><dd id="stat-lines">0</dd></div>
+            <div><dt>Keys</dt><dd id="stat-keys">0</dd></div>
+            <div><dt>Depth</dt><dd id="stat-depth">0</dd></div>
+          </dl>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          <nav class="workflow" aria-label="Next steps">
+            <span class="workflow-label">Next step</span>
+            <a href="/json-viewer/" data-transfer-source="json-output" data-transfer-fallback="json-input">Open this JSON in Tree Viewer →</a>
+            <a href="/json-to-yaml/" data-transfer-source="json-output" data-transfer-fallback="json-input">Convert to YAML →</a>
+            <a href="/json-to-csv/" data-transfer-source="json-output" data-transfer-fallback="json-input">Flatten to CSV →</a>
+            <a href="/json-to-typescript/" data-transfer-source="json-output" data-transfer-fallback="json-input">Generate TypeScript →</a>
+          </nav>
+          <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+        </section>
+        <p id="fix-toast" class="toast" hidden></p>
+        <section class="info-section" aria-labelledby="rules-heading">
+          <h2 id="rules-heading">JavaScript literals vs RFC 8259 JSON</h2>
+          <p>JavaScript lets you write <code>{ "a": 1, }</code>, <code>{ a: 1 }</code>, <code>{ 'a': 'b' }</code>, and <code>// comments</code>. RFC 8259 JSON does not. JSON.parse follows the stricter rules, so a file exported from a JavaScript object, a config with comments, or a snippet copied from code can fail even though it looks familiar.</p>
+          <h3>Trailing comma</h3>
+          <p>Before: <code>{"skills":["JSON",]}</code>. After auto-fix: <code>{"skills":["JSON"]}</code>. The comma after the last value is removed. Commas between values stay.</p>
+          <h3>Comments and quotes</h3>
+          <p>Auto-Fix strips <code>//</code> and <code>/* */</code> comments that sit outside strings, converts single-quoted strings, and quotes unquoted keys. A comment inside a string, such as <code>"use // here"</code>, is left alone. The status line says what changed, for example how many trailing commas were removed.</p>
+          <p>Beautify and Validate still refuse invalid JSON and report the line and column. Use Auto-Fix when you want the repair. If the text is an HTML error page rather than JSON with a trailing comma, use <a href="/json-parse-error-unexpected-token/">Fix JSON.parse unexpected token</a>.</p>
+        </section>
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <h3>Why is a trailing comma invalid JSON?</h3>
+          <p>RFC 8259 allows a comma only between values. JavaScript object and array literals allow a final comma, and JSON.parse does not.</p>
+          <h3>Does Auto-Fix upload the JSON?</h3>
+          <p>No. Trailing commas, comments, single quotes, unquoted keys, and a leading BOM are repaired in this browser.</p>
+          <h3>What does Auto-Fix change?</h3>
+          <p>It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, and drops a leading BOM. Then it parses the result.</p>
+          <h3>Will Auto-Fix change JSON that is already valid?</h3>
+          <p>It reports that no common errors were found and writes a beautified copy. It does not invent new keys.</p>
+          <h3>Does Auto-Fix remove a comment that is inside a string?</h3>
+          <p>No. Comment markers inside a quoted string stay part of that string.</p>
+        </section>
+      </main>
+      <footer class="footer">
+        <p class="footer-note">JSON stays in this browser. Nothing is sent to this site's server. No accounts.</p>
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/" aria-current="page">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-repair.js" defer></script>
+    <script src="/formatter.js" defer></script>
+    <script src="/transfer.js" defer></script>
+    <script src="/consent.js" defer></script>
+  </body>
+</html>

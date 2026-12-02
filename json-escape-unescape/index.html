@@ -31,27 +31,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON Escape &amp; Unescape Online – Free String Encoder</title>
-    <meta
-      name="description"
-      content="Escape or unescape a JSON string free in your browser. Encode quotes, newlines and backslashes instantly. No upload, no signup. Try it free right now."
-    />
+    <title>JSON Escape and Unescape Online – Free, No Upload Tool</title>
+    <meta name="description" content="Escape text as a JSON string or unescape a quoted JSON string. No upload, 100% in-browser. Copy the finished result without sending the text away." />
     <link rel="canonical" href="https://jsonforgekit.com/json-escape-unescape/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Escape and Unescape Online – Free, No Upload Tool" />
+    <meta property="og:description" content="Escape text as a JSON string or unescape a quoted JSON string. No upload, 100% in-browser. Copy the finished result without sending the text away." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-escape-unescape/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-escape-unescape.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Escape and Unescape. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Escape and Unescape Online – Free, No Upload Tool" />
+    <meta name="twitter:description" content="Escape text as a JSON string or unescape a quoted JSON string. No upload, 100% in-browser. Copy the finished result without sending the text away." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-escape-unescape.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script type="application/ld+json">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON Escape and Unescape Online",
-        "url": "https://jsonforgekit.com/json-escape-unescape/",
-        "description": "Escape and unescape JSON strings online. This JSON string escape tool handles quotes, backslashes, newlines, tabs, and Unicode in your browser.",
+        "@type": "SoftwareApplication",
+        "name": "JSON Escape and Unescape",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/json-escape-unescape/",
+        "description": "Escape text as a JSON string or unescape a quoted JSON string. No upload, 100% in-browser. Copy the finished result without sending the text away.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON Escape and Unescape",
+            "item": "https://jsonforgekit.com/json-escape-unescape/"
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
@@ -72,7 +113,7 @@
             "name": "Is this a string unescape tool?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, for one quoted JSON string. It decodes escaped quotes, backslashes, newlines, tabs, and Unicode escapes such as \\u6771. This string unescape does not decode URL percent-encoding such as %20, or HTML entities such as &quot;."
+              "text": "Yes, for one quoted JSON string. It decodes escaped quotes, backslashes, newlines, tabs, and Unicode escapes such as \\u6771 . This string unescape does not decode URL percent-encoding such as %20 , or HTML entities such as &quot; ."
             }
           },
           {
@@ -96,7 +137,7 @@
             "name": "Why does JSON unescape fail?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Unescape accepts one quoted JSON string. A bare object, array, number, true, false, or null is rejected, and the output is cleared. A missing quote, an invalid escape such as \\x41, or text after the closing quote also stops the conversion. Unpaired Unicode surrogates are rejected on Escape and Unescape."
+              "text": "Unescape accepts one quoted JSON string. A bare object, array, number, true, false, or null is rejected, and the output is cleared. A missing quote, an invalid escape such as \\x41 , or text after the closing quote also stops the conversion. Unpaired Unicode surrogates are rejected on Escape and Unescape."
             }
           },
           {
@@ -126,19 +167,27 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/consent.css" />
-    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="page">
       <header class="hero">
-        <nav class="nav" aria-label="JSON tools">
-          <a href="/">JSON Beautifier</a>
-          <a href="/json-viewer/">JSON Viewer</a>
-          <a href="/json-to-csv/">JSON to CSV</a>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <a href="/json-escape-unescape/" aria-current="page">JSON Escape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more" open>
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/" aria-current="page">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>JSON Escape &amp; Unescape Online — Free String Encoder</h1>
         <p class="subtitle">
@@ -165,6 +214,7 @@
             </div>
             <textarea
               id="text-input"
+              data-accept-transfer
               class="editor"
               spellcheck="false"
               autocomplete="off"
@@ -209,7 +259,15 @@
           </section>
         </div>
 
-        <section class="info-section" aria-labelledby="what-heading">
+                <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="text-input">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="text-input">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="text-input">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="text-input">Generate TypeScript →</a>
+        </nav>
+                <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+<section class="info-section" aria-labelledby="what-heading">
           <h2 id="what-heading">What JSON String Escaping Does</h2>
           <p>
             JSON string escaping makes quotes, backslashes, and line breaks safe inside a
@@ -393,6 +451,7 @@
           </p>
         </section>
 
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
           <h3>Does this tool upload my text?</h3>
@@ -443,6 +502,39 @@
 
       <footer class="footer">
         Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/" aria-current="page">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
@@ -453,5 +545,6 @@
     </div>
     <script src="/consent.js" defer></script>
     <script src="script.js" defer></script>
+      <script src="/transfer.js" defer></script>
   </body>
 </html>

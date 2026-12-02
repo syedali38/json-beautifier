@@ -30,25 +30,69 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Convert JSON to XML free in your browser: paste JSON, name the root element, and get clean, indented XML instantly. No upload, no signup. Try it free." />
+    <meta name="description" content="Convert JSON into indented XML, name the root element, and download it. No upload, 100% in-browser. The converter does not send the JSON away locally." />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON to XML Converter – Free, No Upload | JSONForgeKit</title>
+    <title>JSON to XML Converter – Free, No Upload, In Browser</title>
     <link rel="canonical" href="https://jsonforgekit.com/json-to-xml/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON to XML Converter – Free, No Upload, In Browser" />
+    <meta property="og:description" content="Convert JSON into indented XML, name the root element, and download it. No upload, 100% in-browser. The converter does not send the JSON away locally." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-to-xml/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-to-xml.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON to XML. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON to XML Converter – Free, No Upload, In Browser" />
+    <meta name="twitter:description" content="Convert JSON into indented XML, name the root element, and download it. No upload, 100% in-browser. The converter does not send the JSON away locally." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-to-xml.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script type="application/ld+json">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON to XML Converter Online",
-        "url": "https://jsonforgekit.com/json-to-xml/",
-        "description": "Convert JSON to XML online for free. Paste JSON, name the root element, and copy indented XML in your browser.",
+        "@type": "SoftwareApplication",
+        "name": "JSON to XML",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/json-to-xml/",
+        "description": "Convert JSON into indented XML, name the root element, and download it. No upload, 100% in-browser. The converter does not send the JSON away locally.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON to XML",
+            "item": "https://jsonforgekit.com/json-to-xml/"
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
@@ -77,7 +121,7 @@
             "name": "How are JSON arrays converted to XML?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Each array item becomes a repeated element with the same tag. [\"pen\", \"book\"] under \"items\" becomes <items>pen</items> followed by <items>book</items>."
+              "text": "Each array item becomes a repeated element with the same tag. [\"pen\", \"book\"] under \"items\" becomes \u003citems>pen\u003c/items> followed by \u003citems>book\u003c/items>."
             }
           },
           {
@@ -85,7 +129,7 @@
             "name": "How do I add attributes to XML from JSON?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prefix the key with @: {\"book\": {\"@id\": \"7\", \"#text\": \"Dune\"}} makes <book id=\"7\">Dune</book>. The @ is dropped from the attribute name."
+              "text": "Prefix the key with @: {\"book\": {\"@id\": \"7\", \"#text\": \"Dune\"}} makes \u003cbook id=\"7\">Dune\u003c/book>. The @ is dropped from the attribute name."
             }
           },
           {
@@ -93,7 +137,7 @@
             "name": "What happens to null values?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Null becomes a self-closing tag, e.g. <note />. There is no text to put inside it."
+              "text": "Null becomes a self-closing tag, e.g. \u003cnote />. There is no text to put inside it."
             }
           },
           {
@@ -123,20 +167,27 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/consent.css" />
-    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="page">
       <header class="hero">
-        <nav class="nav" aria-label="JSON tools">
-          <a href="/">JSON Beautifier</a>
-          <a href="/json-viewer/">JSON Viewer</a>
-          <a href="/json-to-csv/">JSON to CSV</a>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <a href="/json-to-xml/" aria-current="page">JSON to XML</a>
-          <a href="/json-escape-unescape/">JSON Escape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more" open>
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/" aria-current="page">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>JSON to XML Converter Online – Free, No Upload</h1>
         <p class="subtitle">
@@ -152,6 +203,7 @@
             <label class="editor-label" for="json-input">JSON to convert</label>
             <textarea
               id="json-input"
+              data-accept-transfer
               class="editor"
               spellcheck="false"
               autocomplete="off"
@@ -198,7 +250,15 @@
           </section>
         </div>
 
-        <section class="info-section" aria-labelledby="quick-heading">
+                <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="json-input">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="json-input">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="json-input">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript →</a>
+        </nav>
+                <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+<section class="info-section" aria-labelledby="quick-heading">
           <h2 id="quick-heading">Quick answer</h2>
           <p>
             This JSON to XML converter wraps your JSON in one root element, then
@@ -384,6 +444,7 @@
           </p>
         </section>
 
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <h3>How do I convert JSON to XML online?</h3>
@@ -430,6 +491,39 @@
 
       <footer class="footer">
         Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/" aria-current="page">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
@@ -440,5 +534,6 @@
     </div>
     <script src="/consent.js" defer></script>
     <script src="script.js" defer></script>
+      <script src="/transfer.js" defer></script>
   </body>
 </html>

@@ -31,27 +31,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON Viewer Online – Free Tree Viewer, Search &amp; Copy Path</title>
-    <meta
-      name="description"
-      content="View JSON online in a free interactive tree. Expand nested objects, search keys and values, and copy any JSON path — no upload, no signup. Try it free."
-    />
+    <title>JSON Viewer Online – Free Tree, Search, and Copy Path</title>
+    <meta name="description" content="View JSON as an expandable tree, search keys and values, and copy a path. No upload, 100% in-browser. A local .json file is read on this device only." />
     <link rel="canonical" href="https://jsonforgekit.com/json-viewer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Viewer Online – Free Tree, Search, and Copy Path" />
+    <meta property="og:description" content="View JSON as an expandable tree, search keys and values, and copy a path. No upload, 100% in-browser. A local .json file is read on this device only." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-viewer/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-viewer.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Viewer. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Viewer Online – Free Tree, Search, and Copy Path" />
+    <meta name="twitter:description" content="View JSON as an expandable tree, search keys and values, and copy a path. No upload, 100% in-browser. A local .json file is read on this device only." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-viewer.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script type="application/ld+json">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON Viewer Online",
-        "url": "https://jsonforgekit.com/json-viewer/",
-        "description": "View JSON online with a free interactive JSON viewer. Explore JSON objects and arrays in an expandable tree, search data and copy JSON paths.",
+        "@type": "SoftwareApplication",
+        "name": "JSON Viewer",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/json-viewer/",
+        "description": "View JSON as an expandable tree, search keys and values, and copy a path. No upload, 100% in-browser. A local .json file is read on this device only.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON Viewer",
+            "item": "https://jsonforgekit.com/json-viewer/"
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
@@ -134,19 +175,27 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/consent.css" />
-    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="page">
       <header class="hero">
-        <nav class="nav" aria-label="JSON tools">
-          <a href="/">JSON Beautifier</a>
-          <a href="/json-viewer/" aria-current="page">JSON Viewer</a>
-          <a href="/json-to-csv/">JSON to CSV</a>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <a href="/json-escape-unescape/">Escape / Unescape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/" aria-current="page">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>JSON Viewer Online — Free Tree Viewer, Search &amp; Copy Path</h1>
         <p class="subtitle">
@@ -169,6 +218,7 @@
             </div>
             <textarea
               id="json-input"
+              data-accept-transfer
               class="editor"
               wrap="off"
               spellcheck="false"
@@ -217,7 +267,15 @@
         </section>
       </div>
 
-      <section class="info-section" aria-labelledby="what-heading">
+              <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="json-input">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="json-input">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="json-input">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript →</a>
+        </nav>
+              <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+<section class="info-section" aria-labelledby="what-heading">
         <h2 id="what-heading">What Is a JSON Viewer?</h2>
         <p>
           A JSON viewer turns a block of JSON text into an interactive tree. Objects
@@ -417,6 +475,7 @@
 }</code></pre>
       </section>
 
+      <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
       <section class="info-section" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
         <h3>What is a JSON path?</h3>
@@ -479,6 +538,39 @@
 
       <footer class="footer">
         Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/" aria-current="page">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
@@ -489,5 +581,6 @@
     </div>
     <script src="/consent.js" defer></script>
     <script src="script.js" defer></script>
+      <script src="/transfer.js" defer></script>
   </body>
 </html>

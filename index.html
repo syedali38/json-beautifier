@@ -31,30 +31,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON Formatter Online Tool – Free, Private, No Upload</title>
-    <meta
-      name="description"
-      content="Format, beautify, validate & minify JSON free in your browser. No upload, no signup. Paste JSON and get clean, readable output instantly. Try it free."
-    />
+    <title>JSON Formatter Online – Free, No Upload, In Browser</title>
+    <meta name="description" content="Beautify, minify, validate, and auto-fix JSON, then copy or download the result on this page. No upload, 100% in-browser. Errors name the line and column." />
     <meta name="google-site-verification" content="_pJf2t0NHVwm36MKMScqiHSbcZvKOcYvoelIY5sXo7g" />
     <link rel="canonical" href="https://jsonforgekit.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Formatter Online – Free, No Upload, In Browser" />
+    <meta property="og:description" content="Beautify, minify, validate, and auto-fix JSON, then copy or download the result on this page. No upload, 100% in-browser. Errors name the line and column." />
+    <meta property="og:url" content="https://jsonforgekit.com/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Formatter. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Formatter Online – Free, No Upload, In Browser" />
+    <meta name="twitter:description" content="Beautify, minify, validate, and auto-fix JSON, then copy or download the result on this page. No upload, 100% in-browser. Errors name the line and column." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/home.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
     <link rel="stylesheet" href="style.css" />
-    <script type="application/ld+json">
+      <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON Beautifier Online",
-        "url": "https://jsonforgekit.com/",
-        "description": "Free online JSON beautifier, formatter, minifier and validator. Format, validate and minify JSON directly in your browser.",
+        "@type": "SoftwareApplication",
+        "name": "JSON Formatter",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/",
+        "description": "Beautify, minify, validate, and auto-fix JSON, then copy or download the result on this page. No upload, 100% in-browser. Errors name the line and column.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
@@ -67,7 +94,7 @@
             "name": "Does the JSON Beautifier fix invalid JSON?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Invalid JSON is reported on the status line. Beautify JSON and Minify JSON clear the result panel. Trailing commas, single-quoted strings, comments, and the other errors above are not rewritten."
+              "text": "Beautify JSON and Minify JSON do not rewrite invalid JSON. They clear the result panel and report the line and column. Auto-Fix Errors repairs trailing commas, single-quoted strings, comments, and unquoted keys, then writes JSON to the result panel. The repair runs in this browser."
             }
           },
           {
@@ -83,7 +110,7 @@
             "name": "Does my JSON leave the browser?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Beautify, minify, validate, copy, and clear run in this browser. The JSON in the editors is not uploaded to a server. Optional Google Analytics loads only if you choose Accept analytics. That choice is not the JSON you paste."
+              "text": "Beautify, minify, validate, auto-fix, copy, download, and clear run in this browser. Opening a .json file reads it locally and does not upload it. A next-step link keeps the JSON in this browser tab. Optional Google Analytics loads only if you choose Accept analytics. That choice is not the JSON you paste."
             }
           },
           {
@@ -110,77 +137,85 @@
     <div class="page">
       <header class="hero">
         <p class="eyebrow">Local JSON tool</p>
-        <nav class="related-links" aria-label="JSON tools">
-          <a href="/json-viewer/">JSON Viewer</a>
-          <span aria-hidden="true">·</span>
-          <a href="/json-to-csv/">JSON to CSV</a>
-          <span aria-hidden="true">·</span>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <span aria-hidden="true">·</span>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <span aria-hidden="true">·</span>
-          <a href="/json-escape-unescape/">JSON Escape / Unescape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/" aria-current="page">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>JSON Formatter Online — Free, Private, No Upload</h1>
         <p class="subtitle">
-          Paste JSON below, then beautify it, minify it, or clear the editor.
-          This JSON Beautifier keeps everything in your browser.
+          Paste JSON below, then beautify it, minify it, auto-fix common errors, or clear the editor.
+          This JSON formatter keeps everything in your browser.
         </p>
         <p class="section-intro">
-          100% client-side — your JSON never leaves your browser. No upload, no signup.
+          100% client-side — your JSON never leaves your browser. No upload, no signup. A .json file up to 10 MB is read locally.
         </p>
       </header>
 
       <main>
-        <section class="card" aria-label="JSON editor">
+                <section class="card" aria-label="JSON editor" data-formatter>
           <div class="editor-grid">
             <div class="editor-pane">
               <label class="editor-label" for="json-input">JSON input</label>
-              <textarea
-                id="json-input"
-                class="editor"
-                spellcheck="false"
-                autocomplete="off"
-                aria-describedby="status-message"
-                placeholder='Paste JSON here, for example: {"name":"Syed","ready":true}'
-              ></textarea>
+              <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message" placeholder='Paste JSON here, for example: {"name":"Ada","ready":true}'></textarea>
             </div>
             <div class="editor-pane">
               <label class="editor-label" for="json-output">JSON result</label>
-              <textarea
-                id="json-output"
-                class="editor"
-                readonly
-                spellcheck="false"
-                autocomplete="off"
-                aria-describedby="status-message"
-                placeholder="Beautified or minified JSON appears here."
-              ></textarea>
+              <textarea id="json-output" class="editor" readonly spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder="Beautified, minified, or repaired JSON appears here."></textarea>
             </div>
           </div>
-
           <div class="actions" role="group" aria-label="JSON actions">
-            <button type="button" id="beautify-btn" class="btn btn-primary">
-              Beautify JSON
-            </button>
-            <button type="button" id="minify-btn" class="btn btn-secondary">
-              Minify JSON
-            </button>
-            <button type="button" id="copy-btn" class="btn btn-secondary">
-              Copy JSON
-            </button>
-            <button type="button" id="validate-btn" class="btn btn-secondary">
-              Validate JSON
-            </button>
-            <button type="button" id="clear-btn" class="btn btn-ghost">
-              Clear
-            </button>
+            <button type="button" id="beautify-btn" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter">Beautify JSON</button>
+            <button type="button" id="fix-btn" class="btn btn-secondary" aria-label="Auto-Fix Errors">Auto-Fix Errors</button>
+            <button type="button" id="minify-btn" class="btn btn-secondary">Minify JSON</button>
+            <label class="indent-control" for="indent-mode">Indentation
+              <select id="indent-mode">
+                <option value="2" selected>2 Spaces</option>
+                <option value="4">4 Spaces</option>
+                <option value="tab">Tab</option>
+              </select>
+            </label>
+            <label class="btn btn-secondary file-btn">Upload .json
+              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Upload a JSON file up to 10 MB" />
+            </label>
+            <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download JSON file">Download .json</button>
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
+            <button type="button" id="validate-btn" class="btn btn-secondary">Validate JSON</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
           </div>
-
+          <p class="stats-caption" id="stats-caption">Input</p>
+          <dl class="stats">
+            <div><dt>Size</dt><dd id="stat-size">0 B</dd></div>
+            <div><dt>Lines</dt><dd id="stat-lines">0</dd></div>
+            <div><dt>Keys</dt><dd id="stat-keys">0</dd></div>
+            <div><dt>Depth</dt><dd id="stat-depth">0</dd></div>
+          </dl>
           <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          <nav class="workflow" aria-label="Next steps">
+            <span class="workflow-label">Next step</span>
+            <a href="/json-viewer/" data-transfer-source="json-output" data-transfer-fallback="json-input">Open this JSON in Tree Viewer →</a>
+            <a href="/json-to-yaml/" data-transfer-source="json-output" data-transfer-fallback="json-input">Convert to YAML →</a>
+            <a href="/json-to-csv/" data-transfer-source="json-output" data-transfer-fallback="json-input">Flatten to CSV →</a>
+            <a href="/json-to-typescript/" data-transfer-source="json-output" data-transfer-fallback="json-input">Generate TypeScript →</a>
+          </nav>
+          <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
         </section>
+        <p id="fix-toast" class="toast" hidden></p>
 
-        <section class="how-to-section" aria-labelledby="our-json-tools-heading">
+        <section class="how-to-section" id="tools" aria-labelledby="our-json-tools-heading">
           <h2 id="our-json-tools-heading">Our JSON Tools</h2>
           <div class="step-grid">
             <article class="step-card">
@@ -226,6 +261,22 @@
               </p>
             </article>
             <article class="step-card">
+              <h3><a href="/json-diff/">JSON Diff</a></h3>
+              <p>Compare two JSON values and highlight added, removed, and modified paths.</p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3>
+              <p>Generate TypeScript interfaces and an optional Zod schema in the browser.</p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/jwt-decoder/">JWT Decoder</a></h3>
+              <p>Decode a JWT header and payload locally. The token is not uploaded.</p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/fix-trailing-comma-json/">Fix Trailing Comma</a></h3>
+              <p>Repair trailing commas, comments, single quotes, and unquoted keys.</p>
+            </article>
+                        <article class="step-card">
               <h3><a href="/jsonlint-alternative/">Compare</a></h3>
               <p>
                 JSONForgeKit vs JSONLint: format, view, and convert JSON in your browser, with no upload.
@@ -243,14 +294,16 @@
             with JSON.stringify. The input stays as you pasted it.
           </p>
           <p>
-            Beautify JSON writes two-space indentation. Minify JSON writes the
+            Beautify JSON writes the indentation selected above the buttons. The default is two spaces. Minify JSON writes the
             same parsed value without extra whitespace. Validate JSON also calls
             JSON.parse, but it only updates the status line under the editor. It
             does not fill or change the result panel.
           </p>
           <p>
-            Invalid JSON is not repaired. Beautify JSON and Minify JSON then
-            clear the result panel. For an expandable tree instead of formatted
+            Beautify JSON and Minify JSON do not repair invalid JSON. They clear
+            the result panel and report the line and column. Auto-Fix Errors
+            writes a repaired copy for trailing commas, single quotes, comments,
+            and unquoted keys. For an expandable tree instead of formatted
             text, use the
             <a href="/json-viewer/">JSON Viewer</a>.
           </p>
@@ -354,15 +407,18 @@
                 Paste one JSON value into JSON input. An object, array, string,
                 number, boolean, or null is accepted. Leading and trailing
                 spaces are ignored. A box that contains only spaces is treated
-                as empty. This page does not open files.
+                as empty. You can also drop a .json file on the input, or choose Upload .json. Files up to 10 MB are read in this browser and are not uploaded.
               </p>
             </article>
             <article class="step-card">
               <h3>Step 2: Beautify JSON</h3>
               <p>
-                Choose Beautify JSON to write two-space indentation to JSON
-                result, or Minify JSON for a compact line. The input is not
-                rewritten. If parsing fails, the result panel is cleared.
+                Choose Beautify JSON to write the selected indentation to JSON
+                result, or Minify JSON for a compact line. The default indent is
+                two spaces. You can also choose four spaces or a tab. The input
+                is not rewritten. If parsing fails, the result panel is cleared
+                and the status line reports the line and column. Ctrl+Enter, or
+                Cmd+Enter on Mac, runs Beautify JSON.
               </p>
             </article>
             <article class="step-card">
@@ -396,9 +452,9 @@
             <article class="step-card">
               <h3>Beautify</h3>
               <p>
-                Parses the input, then writes JSON.stringify with two-space
-                indent to the result panel. Use it when you want to read the
-                structure.
+                Parses the input, then writes JSON.stringify with the indentation
+                selected above the buttons. The default is two spaces. Use it
+                when you want to read the structure.
               </p>
             </article>
             <article class="step-card">
@@ -525,8 +581,13 @@
             Validate JSON, Beautify JSON, and Minify JSON all use JSON.parse.
             Failures are reported on the status line as Invalid JSON: plus the
             browser's parser message. That message wording varies by browser.
-            This page does not rewrite the invalid text. Beautify JSON and
-            Minify JSON also clear the result panel.
+            Beautify JSON and Minify JSON do not rewrite the invalid text. They
+            clear the result panel and report the line and column. Auto-Fix
+            Errors can repair trailing commas, single quotes, comments, and
+            unquoted keys. See
+            <a href="/fix-trailing-comma-json/">Fix trailing comma in JSON</a>
+            and
+            <a href="/json-parse-error-unexpected-token/">JSON.parse unexpected token</a>.
           </p>
           <ol class="error-list">
             <li class="step-card">
@@ -647,16 +708,27 @@
                 beautifying an object.
               </p>
             </article>
+            <article class="step-card">
+              <h3><a href="/json-diff/">JSON Diff</a></h3>
+              <p>Compare an original JSON value with a modified one.</p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3>
+              <p>Turn one JSON value into interfaces and an optional Zod schema.</p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/jwt-decoder/">JWT Decoder</a></h3>
+              <p>Read a token header and payload without sending the token anywhere.</p>
+            </article>
           </div>
         </section>
 
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
           <h3>Does the JSON Beautifier fix invalid JSON?</h3>
           <p>
-            No. Invalid JSON is reported on the status line. Beautify JSON and
-            Minify JSON clear the result panel. Trailing commas, single-quoted
-            strings, comments, and the other errors above are not rewritten.
+            Beautify JSON and Minify JSON do not rewrite invalid JSON. They clear the result panel and report the line and column. Auto-Fix Errors repairs trailing commas, single-quoted strings, comments, and unquoted keys, then writes JSON to the result panel. The repair runs in this browser.
           </p>
           <h3>Why did a number or key order change after Beautify?</h3>
           <p>
@@ -667,10 +739,7 @@
           </p>
           <h3>Does my JSON leave the browser?</h3>
           <p>
-            Beautify, minify, validate, copy, and clear run in this browser.
-            The JSON in the editors is not uploaded to a server. Optional
-            Google Analytics loads only if you choose Accept analytics. That
-            choice is not the JSON you paste.
+            Beautify, minify, validate, auto-fix, copy, download, and clear run in this browser. Opening a .json file reads it locally and does not upload it. A next-step link keeps the JSON in this browser tab. Optional Google Analytics loads only if you choose Accept analytics. That choice is not the JSON you paste.
           </p>
           <h3>Why does Copy JSON require Beautify or Minify first?</h3>
           <p>
@@ -687,7 +756,40 @@
       </main>
 
       <footer class="footer">
-        Your JSON never leaves this page. No uploads. No accounts.
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/" aria-current="page">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
@@ -697,7 +799,9 @@
       </footer>
     </div>
 
+    <script src="/json-repair.js" defer></script>
+    <script src="/formatter.js" defer></script>
+    <script src="/transfer.js" defer></script>
     <script src="/consent.js" defer></script>
-    <script src="script.js" defer></script>
   </body>
 </html>

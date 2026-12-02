@@ -31,27 +31,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON to CSV Converter Online – Free, Flatten Nested JSON</title>
-    <meta
-      name="description"
-      content="Convert JSON to CSV free in your browser. Nested objects flatten to columns, no upload, no signup. Paste JSON and download a clean CSV file. Try it free."
-    />
+    <title>JSON to CSV Converter – Flatten Nested JSON Online</title>
+    <meta name="description" content="Flatten nested JSON into CSV rows, preview the table, and download the file. No upload, 100% in-browser. Choose the delimiter and header row here." />
     <link rel="canonical" href="https://jsonforgekit.com/json-to-csv/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON to CSV Converter – Flatten Nested JSON Online" />
+    <meta property="og:description" content="Flatten nested JSON into CSV rows, preview the table, and download the file. No upload, 100% in-browser. Choose the delimiter and header row here." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-to-csv/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-to-csv.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON to CSV. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON to CSV Converter – Flatten Nested JSON Online" />
+    <meta name="twitter:description" content="Flatten nested JSON into CSV rows, preview the table, and download the file. No upload, 100% in-browser. Choose the delimiter and header row here." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-to-csv.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script type="application/ld+json">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "JSON to CSV Converter Online",
-        "url": "https://jsonforgekit.com/json-to-csv/",
-        "description": "Convert JSON files to CSV online for free. Upload a JSON file or paste data, flatten nested objects into columns, preview results and download CSV.",
+        "@type": "SoftwareApplication",
+        "name": "JSON to CSV",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/json-to-csv/",
+        "description": "Flatten nested JSON into CSV rows, preview the table, and download the file. No upload, 100% in-browser. Choose the delimiter and header row here.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON to CSV",
+            "item": "https://jsonforgekit.com/json-to-csv/"
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
@@ -96,7 +137,7 @@
             "name": "What does spreadsheet-safe export change?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The checkbox is off by default, so Copy CSV and Download CSV keep the original cell text. When you check Spreadsheet-safe export, those two actions add a leading apostrophe to any cell that starts with =, +, -, @, a tab, or a carriage return. Spreadsheets can treat those characters as formulas. The apostrophe keeps the cell as text in the generated CSV. The preview table still shows the original value."
+              "text": "The checkbox is off by default, so Copy CSV and Download CSV keep the original cell text. When you check Spreadsheet-safe export, those two actions add a leading apostrophe to any cell that starts with = , + , - , @ , a tab, or a carriage return. Spreadsheets can treat those characters as formulas. The apostrophe keeps the cell as text in the generated CSV. The preview table still shows the original value."
             }
           },
           {
@@ -118,24 +159,32 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/consent.css" />
-    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="page">
       <header class="hero">
-        <nav class="nav" aria-label="JSON tools">
-          <a href="/">JSON Beautifier</a>
-          <a href="/json-viewer/">JSON Viewer</a>
-          <a href="/json-to-csv/" aria-current="page">JSON to CSV</a>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <a href="/json-escape-unescape/">JSON Escape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/" aria-current="page">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>JSON to CSV Converter Online — Free, Flatten Nested JSON</h1>
         <p class="subtitle">
           Paste JSON or upload a .json file, then convert JSON to CSV in your browser.
-          Nested objects become dotted columns, and the file never leaves this page.
+          Nested objects become dotted columns, and the file never leaves this browser.
         </p>
       </header>
 
@@ -145,6 +194,7 @@
         <label class="editor-label" for="json-input">JSON to convert</label>
         <textarea
           id="json-input"
+          data-accept-transfer
           class="editor"
           spellcheck="false"
           autocomplete="off"
@@ -222,7 +272,15 @@
         </div>
       </section>
 
-      <section class="info-section" aria-labelledby="what-heading">
+              <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="json-input">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="json-input">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="json-input">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript →</a>
+        </nav>
+              <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+<section class="info-section" aria-labelledby="what-heading">
         <h2 id="what-heading">What Is JSON to CSV Conversion?</h2>
         <p>
           JSON holds nested objects and arrays. CSV is a table: each line is a record,
@@ -457,6 +515,7 @@ Sara,null</code></pre>
         <p>Pasted JSON longer than 12,000,000 characters is not converted. A file larger than 12,000,000 bytes is not read. The editor is left as it was.</p>
       </section>
 
+      <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
       <section class="info-section" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
         <h3>Does this json to csv tool upload my data?</h3>
@@ -507,6 +566,39 @@ Sara,null</code></pre>
 
       <footer class="footer">
         Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/" aria-current="page">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
@@ -517,5 +609,6 @@ Sara,null</code></pre>
     </div>
     <script src="/consent.js" defer></script>
     <script src="script.js" defer></script>
+      <script src="/transfer.js" defer></script>
   </body>
 </html>

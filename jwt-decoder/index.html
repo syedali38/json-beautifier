@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JWT Decoder Online – Client-Side, Nothing Uploaded</title>
+    <meta name="description" content="Decode a JWT header and payload and read exp in local time and UTC. No upload, 100% in-browser. The signature is shown and not checked. Token stays local." />
+    <link rel="canonical" href="https://jsonforgekit.com/jwt-decoder/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JWT Decoder Online – Client-Side, Nothing Uploaded" />
+    <meta property="og:description" content="Decode a JWT header and payload and read exp in local time and UTC. No upload, 100% in-browser. The signature is shown and not checked. Token stays local." />
+    <meta property="og:url" content="https://jsonforgekit.com/jwt-decoder/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/jwt-decoder.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JWT Decoder. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JWT Decoder Online – Client-Side, Nothing Uploaded" />
+    <meta name="twitter:description" content="Decode a JWT header and payload and read exp in local time and UTC. No upload, 100% in-browser. The signature is shown and not checked. Token stays local." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/jwt-decoder.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/style.css" />
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "JWT Decoder",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/jwt-decoder/",
+        "description": "Decode a JWT header and payload and read exp in local time and UTC. No upload, 100% in-browser. The signature is shown and not checked. Token stays local.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JWT Decoder",
+            "item": "https://jsonforgekit.com/jwt-decoder/"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the JWT decoder upload my token?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Header, payload, and expiration are decoded in your browser. The token never leaves this page unless you copy it yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this page verify the signature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It decodes the header and payload and shows the signature text. It does not check the signature and it does not send the token to a verification service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is exp shown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A numeric exp claim is converted to your local time and to UTC. The page also says whether that time is already in the past."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I paste Bearer in front of the token?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A leading Bearer prefix is ignored. The three dot-separated parts are what get decoded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I open the payload in another tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The next-step links store the decoded payload JSON in this browser tab. They do not store the raw token."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more" open>
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/" aria-current="page">JWT Decoder</a>
+            </div>
+          </details>
+        </nav>
+        <h1>JWT Decoder Online — 100% Client-Side</h1>
+        <p class="subtitle">Paste a JWT. The header and payload are decoded in this browser, and exp is shown in your local time and in UTC. The token is not uploaded. The signature is not verified.</p>
+      </header>
+      <main>
+        <section class="card" aria-label="JWT decoder">
+          <label class="editor-label" for="jwt-input">JWT</label>
+          <textarea id="jwt-input" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status-message" placeholder="Paste a JWT. It stays in this browser."></textarea>
+          <div class="actions" role="group" aria-label="JWT actions">
+            <button type="button" id="decode-btn" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter">Decode JWT</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          <div class="stack">
+            <div>
+              <label class="editor-label" for="jwt-header">Header</label>
+              <textarea id="jwt-header" class="editor" readonly spellcheck="false" aria-label="JWT header"></textarea>
+            </div>
+            <div>
+              <label class="editor-label" for="jwt-payload">Payload</label>
+              <textarea id="jwt-payload" class="editor" readonly spellcheck="false" aria-label="JWT payload"></textarea>
+            </div>
+            <div>
+              <label class="editor-label" for="jwt-signature">Signature</label>
+              <textarea id="jwt-signature" class="editor" readonly spellcheck="false" aria-label="JWT signature"></textarea>
+            </div>
+          </div>
+          <p id="jwt-time" class="tool-note" role="status"></p>
+          <p class="tool-note">Next-step links pass the decoded payload only, using this browser tab. They do not pass the raw token.</p>
+          <nav class="workflow" aria-label="Next steps">
+            <span class="workflow-label">Next step</span>
+            <a href="/json-viewer/" data-transfer-source="jwt-payload">Open this JSON in Tree Viewer →</a>
+            <a href="/json-to-yaml/" data-transfer-source="jwt-payload">Convert to YAML →</a>
+            <a href="/json-to-csv/" data-transfer-source="jwt-payload">Flatten to CSV →</a>
+            <a href="/json-to-typescript/" data-transfer-source="jwt-payload">Generate TypeScript →</a>
+          </nav>
+          <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+        </section>
+        <section class="info-section" aria-labelledby="what-heading">
+          <h2 id="what-heading">What this client-side JWT decoder does</h2>
+          <p>A JWT is three base64url parts: header, payload, and signature. This page decodes the first two and pretty-prints them when they are JSON. A numeric exp, nbf, or iat claim is shown in local time and UTC. A leading Bearer prefix is ignored.</p>
+          <p>The signature is displayed and not checked. Checking a signature needs a secret or a public key and is a different job. This page never sends the token to a server. Clear removes it from the boxes on this page. Do not paste a live production token into a site you do not trust. On this site the decode step stays in the browser.</p>
+        </section>
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <h3>Does the JWT decoder upload my token?</h3>
+          <p>No. Header, payload, and expiration are decoded in your browser. The token never leaves this page unless you copy it yourself.</p>
+          <h3>Does this page verify the signature?</h3>
+          <p>No. It decodes the header and payload and shows the signature text. It does not check the signature and it does not send the token to a verification service.</p>
+          <h3>How is exp shown?</h3>
+          <p>A numeric exp claim is converted to your local time and to UTC. The page also says whether that time is already in the past.</p>
+          <h3>What if I paste Bearer in front of the token?</h3>
+          <p>A leading Bearer prefix is ignored. The three dot-separated parts are what get decoded.</p>
+          <h3>Can I open the payload in another tool?</h3>
+          <p>Yes. The next-step links store the decoded payload JSON in this browser tab. They do not store the raw token.</p>
+        </section>
+      </main>
+      <footer class="footer">
+        <p class="footer-note">JSON stays in this browser. Nothing is sent to this site's server. No accounts.</p>
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/" aria-current="page">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="script.js" defer></script>
+    <script src="/transfer.js" defer></script>
+    <script src="/consent.js" defer></script>
+  </body>
+</html>

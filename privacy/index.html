@@ -31,26 +31,125 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>Privacy Policy – JSONForgeKit</title>
-    <meta
-      name="description"
-      content="How jsonforgekit.com uses Google Analytics, stores your consent choice, and keeps pasted JSON in your browser."
-    />
+    <title>Privacy Policy for JSONForgeKit – Browser JSON Tools</title>
+    <meta name="description" content="Read how JSONForgeKit handles analytics consent and keeps JSON local. No upload, 100% in-browser. Advertising storage stays denied on this site now." />
     <link rel="canonical" href="https://jsonforgekit.com/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Privacy Policy for JSONForgeKit – Browser JSON Tools" />
+    <meta property="og:description" content="Read how JSONForgeKit handles analytics consent and keeps JSON local. No upload, 100% in-browser. Advertising storage stays denied on this site now." />
+    <meta property="og:url" content="https://jsonforgekit.com/privacy/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/privacy.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSONForgeKit. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy Policy for JSONForgeKit – Browser JSON Tools" />
+    <meta name="twitter:description" content="Read how JSONForgeKit handles analytics consent and keeps JSON local. No upload, 100% in-browser. Advertising storage stays denied on this site now." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/privacy.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
     <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "JSONForgeKit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/",
+        "description": "Read how JSONForgeKit handles analytics consent and keeps JSON local. No upload, 100% in-browser. Advertising storage stays denied on this site now.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://jsonforgekit.com/privacy/"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does pasted JSON leave the browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The JSON tools run in your browser. Text you paste, open from a file, or convert is not uploaded to a server run by this website. A next-step link saves that text in this browser tab, and closing the tab clears it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Google Analytics load?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Analytics 4 is not loaded until you choose Accept analytics. Before that choice, and after you reject, this site does not request the Google tag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Consent Mode deny by default?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Consent Mode starts with analytics storage, ad storage, ad user data, and ad personalization set to denied. Accept analytics changes only analytics storage to granted. Advertising storage stays denied."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are ads shown today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This website does not currently display ads. Google AdSense is not installed, and this site does not currently set advertising cookies."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="page">
       <header class="hero">
-        <nav class="nav" aria-label="JSON tools">
-          <a href="/">JSON Beautifier</a>
-          <a href="/json-viewer/">JSON Viewer</a>
-          <a href="/json-to-csv/">JSON to CSV</a>
-          <a href="/json-to-yaml/">JSON to YAML</a>
-          <a href="/yaml-to-json/">YAML to JSON</a>
-          <a href="/json-escape-unescape/">JSON Escape</a>
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
         </nav>
         <h1>Privacy Policy</h1>
         <p class="subtitle">
@@ -63,7 +162,7 @@
         <section class="info-section" aria-labelledby="tools-heading">
           <h2 id="tools-heading">JSON tools</h2>
           <p>
-            The JSON tools on this website run in your browser. Text you paste, open from a file, or convert is not uploaded to a server run by this website. The site does not ask you to create an account.
+            The JSON tools on this website run in your browser. Text you paste, open from a file, or convert is not uploaded to a server run by this website. The site does not ask you to create an account. If you use a next-step link, the JSON text is saved in this browser tab so the next tool can open it. Closing the tab clears that copy. It is not sent to a server.
           </p>
         </section>
 
@@ -141,9 +240,55 @@
             The contact form works whether you accept analytics, reject it, or have not chosen.
           </p>
         </section>
+      <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+      <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+      <section class="info-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <h3>Does pasted JSON leave the browser?</h3>
+        <p>The JSON tools run in your browser. Text you paste, open from a file, or convert is not uploaded to a server run by this website. A next-step link saves that text in this browser tab, and closing the tab clears it.</p>
+        <h3>When does Google Analytics load?</h3>
+        <p>Google Analytics 4 is not loaded until you choose Accept analytics. Before that choice, and after you reject, this site does not request the Google tag.</p>
+        <h3>What does Consent Mode deny by default?</h3>
+        <p>Consent Mode starts with analytics storage, ad storage, ad user data, and ad personalization set to denied. Accept analytics changes only analytics storage to granted. Advertising storage stays denied.</p>
+        <h3>Are ads shown today?</h3>
+        <p>This website does not currently display ads. Google AdSense is not installed, and this site does not currently set advertising cookies.</p>
+      </section>
       </main>
 
       <footer class="footer">
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/" aria-current="page">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
         <span class="footer-links">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>

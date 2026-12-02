@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON Diff Online – Compare Two JSON Files in Browser</title>
+    <meta name="description" content="Compare two JSON values and list added, removed, and modified paths. No upload, 100% in-browser. Ignore object key order or report that key order." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-diff/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Diff Online – Compare Two JSON Files in Browser" />
+    <meta property="og:description" content="Compare two JSON values and list added, removed, and modified paths. No upload, 100% in-browser. Ignore object key order or report that key order." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-diff/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-diff.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Diff. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Diff Online – Compare Two JSON Files in Browser" />
+    <meta name="twitter:description" content="Compare two JSON values and list added, removed, and modified paths. No upload, 100% in-browser. Ignore object key order or report that key order." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-diff.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/style.css" />
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "JSON Diff",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://jsonforgekit.com/json-diff/",
+        "description": "Compare two JSON values and list added, removed, and modified paths. No upload, 100% in-browser. Ignore object key order or report that key order.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jsonforgekit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://jsonforgekit.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON Diff",
+            "item": "https://jsonforgekit.com/json-diff/"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this JSON diff upload my files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both JSON values are parsed and compared in your browser. Nothing is sent to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Ignore key order do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When it is checked, two objects with the same keys and values match even if the keys were written in a different order. Array order still matters. Uncheck it to report a key-order change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are added, removed, and modified values shown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Added paths are green, removed paths are red, and modified paths are yellow. Each row names the path, such as $.user.city or $.tags[0]."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compare two JSON files that use different key order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Leave Ignore key order checked. The comparison then reports added, removed, and changed values, and it does not treat a reordered object as a change by itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the JSON go if I open another tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A next-step link stores the modified JSON, or the original JSON if the modified box is empty, in this browser tab. The next tool reads that tab storage. It is not uploaded."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <nav class="site-nav" aria-label="JSON tools">
+          <a href="/">Formatter</a>
+          <a href="/json-viewer/">Viewer</a>
+          <a href="/json-diff/" aria-current="page">Diff / Compare</a>
+          <a href="/json-to-yaml/">JSON ↔ YAML</a>
+          <a href="/json-to-csv/">JSON → CSV</a>
+          <details class="nav-more">
+            <summary>More Tools</summary>
+            <div class="nav-more-menu">
+              <a href="/yaml-to-json/">YAML → JSON</a>
+              <a href="/json-to-typescript/">JSON → TypeScript</a>
+              <a href="/json-to-xml/">JSON → XML</a>
+              <a href="/json-to-html-table/">JSON → HTML Table</a>
+              <a href="/json-escape-unescape/">Escape / Unescape</a>
+              <a href="/jwt-decoder/">JWT Decoder</a>
+            </div>
+          </details>
+        </nav>
+        <h1>JSON Diff Online — Compare Two JSON Files</h1>
+        <p class="subtitle">Paste original JSON and modified JSON. The comparison runs in this browser and highlights added, removed, and modified paths. Tokens and files are not uploaded.</p>
+      </header>
+      <main>
+        <section class="card" aria-label="JSON diff">
+          <div class="editor-grid">
+            <div class="editor-pane">
+              <label class="editor-label" for="json-original">Original JSON</label>
+              <textarea id="json-original" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message" placeholder='{"name":"Ada","role":"dev"}'></textarea>
+            </div>
+            <div class="editor-pane">
+              <label class="editor-label" for="json-modified">Modified JSON</label>
+              <textarea id="json-modified" class="editor" spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder='{"role":"admin","name":"Ada","city":"Quetta"}'></textarea>
+            </div>
+          </div>
+          <div class="actions" role="group" aria-label="Diff actions">
+            <button type="button" id="compare-btn" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter">Compare JSON</button>
+            <label class="check" for="ignore-order"><input id="ignore-order" type="checkbox" checked /> Ignore key order</label>
+            <button type="button" id="sample-btn" class="btn btn-secondary">Load sample</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          <ul id="diff-output" class="diff-list" aria-label="JSON differences"></ul>
+          <nav class="workflow" aria-label="Next steps">
+            <span class="workflow-label">Next step</span>
+            <a href="/json-viewer/" data-transfer-source="json-modified" data-transfer-fallback="json-original">Open this JSON in Tree Viewer →</a>
+            <a href="/json-to-yaml/" data-transfer-source="json-modified" data-transfer-fallback="json-original">Convert to YAML →</a>
+            <a href="/json-to-csv/" data-transfer-source="json-modified" data-transfer-fallback="json-original">Flatten to CSV →</a>
+            <a href="/json-to-typescript/" data-transfer-source="json-modified" data-transfer-fallback="json-original">Generate TypeScript →</a>
+          </nav>
+          <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+        </section>
+        <section class="info-section" aria-labelledby="what-heading">
+          <h2 id="what-heading">What this JSON compare tool checks</h2>
+          <p>The tool parses each box with JSON.parse, then walks the two values. Objects are compared by key. Arrays are compared by index, so order in an array is a real change. Added paths are green, removed paths are red, and modified paths are yellow.</p>
+          <p>Ignore key order is on by default. <code>{"a":1,"b":2}</code> and <code>{"b":2,"a":1}</code> match. Uncheck the box when the order of keys itself matters. A very large document stops after 400 reported changes so the page stays responsive. Nothing is uploaded.</p>
+          <h3>When to use another tool</h3>
+          <p>Use the <a href="/">JSON formatter</a> to repair syntax before comparing. Use the <a href="/json-viewer/">JSON viewer</a> when you want a tree instead of a change list. Use <a href="/json-to-typescript/">JSON to TypeScript</a> when you want types from one of the documents.</p>
+        </section>
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <h3>Does this JSON diff upload my files?</h3>
+          <p>No. Both JSON values are parsed and compared in your browser. Nothing is sent to a server.</p>
+          <h3>What does Ignore key order do?</h3>
+          <p>When it is checked, two objects with the same keys and values match even if the keys were written in a different order. Array order still matters. Uncheck it to report a key-order change.</p>
+          <h3>How are added, removed, and modified values shown?</h3>
+          <p>Added paths are green, removed paths are red, and modified paths are yellow. Each row names the path, such as $.user.city or $.tags[0].</p>
+          <h3>Can I compare two JSON files that use different key order?</h3>
+          <p>Yes. Leave Ignore key order checked. The comparison then reports added, removed, and changed values, and it does not treat a reordered object as a change by itself.</p>
+          <h3>Where does the JSON go if I open another tool?</h3>
+          <p>A next-step link stores the modified JSON, or the original JSON if the modified box is empty, in this browser tab. The next tool reads that tab storage. It is not uploaded.</p>
+        </section>
+      </main>
+      <footer class="footer">
+        <p class="footer-note">JSON stays in this browser. Nothing is sent to this site's server. No accounts.</p>
+                <nav class="footer-silos" aria-label="Site">
+          <div>
+            <p class="footer-heading">Format &amp; Inspect</p>
+            <a href="/">JSON Formatter</a>
+            <a href="/json-viewer/">JSON Viewer</a>
+            <a href="/json-diff/" aria-current="page">JSON Diff</a>
+            <a href="/#json-input">JSON Validator</a>
+          </div>
+          <div>
+            <p class="footer-heading">Converters</p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            <a href="/json-to-xml/">JSON to XML</a>
+            <a href="/json-to-html-table/">JSON to HTML Table</a>
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+          </div>
+          <div>
+            <p class="footer-heading">Developer Utilities</p>
+            <a href="/json-escape-unescape/">JSON Escape/Unescape</a>
+            <a href="/jwt-decoder/">JWT Decoder</a>
+          </div>
+          <div>
+            <p class="footer-heading">Comparisons &amp; Guides</p>
+            <a href="/jsonlint-alternative/">JSONLint Alternative</a>
+            <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+            <a href="/fix-trailing-comma-json/">Fix Trailing Comma in JSON</a>
+            <a href="/json-parse-error-unexpected-token/">JSON.parse Unexpected Token</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-repair.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="/transfer.js" defer></script>
+    <script src="/consent.js" defer></script>
+  </body>
+</html>
