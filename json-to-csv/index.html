@@ -31,7 +31,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON to CSV Converter – Flatten Nested JSON Online</title>
+    <title>JSON to CSV Converter – Free Online Nested JSON to CSV Tool</title>
     <meta name="description" content="Flatten nested JSON into CSV rows, preview the table, and download the file. No upload, 100% in-browser. Choose the delimiter and header row here." />
     <link rel="canonical" href="https://jsonforgekit.com/json-to-csv/" />
     <meta property="og:type" content="website" />
@@ -106,6 +106,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Parsing, flattening, preview, copy, and download all run in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert nested JSON arrays to a flat CSV file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste a JSON array of objects, or an object that contains one. Nested objects flatten into dotted headers such as address.city. A nested array stays in one cell unless every item is an object and you select that array under Rows from, which writes one CSV row per object and omits the other wrapper fields. Download CSV then saves converted-data.csv as UTF-8 with a leading byte-order mark for Excel and Google Sheets."
             }
           },
           {
@@ -309,6 +317,64 @@
           <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript →</a>
         </nav>
               <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+      <section class="info-section" aria-labelledby="nested-examples-heading">
+        <h2 id="nested-examples-heading">Nested JSON to CSV Conversion Examples</h2>
+        <p>
+          Copy either example into the JSON input above and choose Convert to CSV.
+          Nested objects become dotted column names. The conversion stays in this browser.
+        </p>
+        <h3>Flat array of objects</h3>
+        <p>JSON</p>
+        <pre class="json-example"><code>[
+  {"name": "Ali", "email": "ali@example.com", "plan": "pro"},
+  {"name": "Sara", "email": "sara@example.com", "plan": "free"}
+]</code></pre>
+        <p>CSV</p>
+        <pre class="json-example"><code>name,email,plan
+Ali,ali@example.com,pro
+Sara,sara@example.com,free</code></pre>
+        <h3>Nested objects with dot-notation headers</h3>
+        <p>
+          Each nested object is flattened. <code>address.city</code> and
+          <code>plan.name</code> are separate columns, and the record stays on one row.
+        </p>
+        <p>JSON</p>
+        <pre class="json-example"><code>[
+  {
+    "name": "Ali",
+    "address": { "city": "Karachi", "country": "Pakistan" },
+    "plan": { "name": "pro", "seats": 3 }
+  }
+]</code></pre>
+        <p>CSV</p>
+        <pre class="json-example"><code>name,address.city,address.country,plan.name,plan.seats
+Ali,Karachi,Pakistan,pro,3</code></pre>
+        <h3>Excel &amp; Google Sheets UTF-8 BOM</h3>
+        <p>
+          Download CSV saves <code>converted-data.csv</code> as UTF-8 with a leading byte-order mark.
+          Excel and Google Sheets use that mark to read the file as UTF-8, so characters outside ASCII stay intact.
+          Copy CSV does not add the mark.
+        </p>
+      </section>
+
+      <section class="how-to-section" aria-labelledby="related-csv-heading">
+        <h2 id="related-csv-heading">Format or convert this JSON next</h2>
+        <div class="step-grid">
+          <article class="step-card">
+            <h3><a href="/">JSON Formatter &amp; Validator</a></h3>
+            <p>
+              Beautify, minify, or validate the JSON before you convert it.
+              Auto-Fix Errors repairs trailing commas, comments, and similar syntax in this browser.
+            </p>
+          </article>
+          <article class="step-card">
+            <h3><a href="/json-to-yaml/">JSON to YAML Converter</a></h3>
+            <p>
+              Turn the same JSON into YAML or YML when you need a configuration file instead of a spreadsheet.
+            </p>
+          </article>
+        </div>
+      </section>
 <section class="info-section" aria-labelledby="what-heading">
         <h2 id="what-heading">What Is JSON to CSV Conversion?</h2>
         <p>
@@ -549,6 +615,13 @@ Sara,null</code></pre>
         <h2 id="faq-heading">Frequently Asked Questions</h2>
         <h3>Does this json to csv tool upload my data?</h3>
         <p>No. Parsing, flattening, preview, copy, and download all run in your browser.</p>
+        <h3>How do I convert nested JSON arrays to a flat CSV file?</h3>
+        <p>
+          Paste a JSON array of objects, or an object that contains one.
+          Nested objects flatten into dotted headers such as <code>address.city</code>.
+          A nested array stays in one cell unless every item is an object and you select that array under Rows from, which writes one CSV row per object and omits the other wrapper fields.
+          Download CSV then saves converted-data.csv as UTF-8 with a leading byte-order mark for Excel and Google Sheets.
+        </p>
         <h3>Why is the old CSV preview still visible after editing JSON?</h3>
         <p>
           The table stays on screen while you edit the JSON.

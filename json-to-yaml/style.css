@@ -195,6 +195,13 @@ h1 {
 .step-card { padding: 20px; }
 .step-card h3 { margin: 0 0 8px; color: var(--purple-700); font-size: 1.05rem; }
 .step-card p { margin: 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin: 8px 0 4px; border: 1px solid #eadcff; border-radius: 14px; background: #fdfbff; }
+.comparison { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.comparison caption { caption-side: bottom; padding: 10px 12px 0; color: var(--muted); text-align: left; font-size: 0.9rem; }
+.comparison th, .comparison td { padding: 10px 12px; border-bottom: 1px solid #eadcff; text-align: left; vertical-align: top; }
+.comparison th { color: var(--purple-900); background: var(--purple-100); font-weight: 700; }
+.comparison tbody th { background: var(--white); }
+.comparison code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
 
 .footer { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
 

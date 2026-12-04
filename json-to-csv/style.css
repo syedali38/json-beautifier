@@ -189,6 +189,9 @@ select, .file-input { padding: 12px 14px; }
 .step-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .step-card { padding: 20px; }
 .step-card h3 { margin: 0 0 8px; color: var(--purple-700); font-size: 1.05rem; }
+.step-card h3 a { color: var(--purple-700); font-weight: 700; text-decoration: underline; }
+.step-card h3 a:hover { color: var(--purple-600); }
+.step-card h3 a:focus-visible { outline: 3px solid #d8b4fe; outline-offset: 3px; }
 .step-card p { margin: 0; }
 
 .json-example {

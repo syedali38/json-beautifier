@@ -31,7 +31,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON to YAML Converter – Free, No Upload, In Browser</title>
+    <title>JSON to YAML (YML) Converter Online – Instant Schema-Safe Formatter</title>
     <meta name="description" content="Convert JSON into a YAML document, then copy or download the result. No upload, 100% in-browser. The conversion runs on this page only. Nothing is sent." />
     <link rel="canonical" href="https://jsonforgekit.com/json-to-yaml/" />
     <meta property="og:type" content="website" />
@@ -246,6 +246,47 @@
           <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript →</a>
         </nav>
                 <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="syntax-diff-heading">
+          <h2 id="syntax-diff-heading">JSON vs. YAML (YML) Syntax Differences</h2>
+          <p>
+            JSON and YAML hold the same kinds of values. The syntax is different.
+            This converter writes YAML from parsed JSON. Both <code>.yaml</code> and <code>.yml</code> are filename extensions for that text.
+          </p>
+          <div class="table-wrap">
+            <table class="comparison">
+              <caption>How JSON and YAML differ for the cases this converter writes.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Topic</th>
+                  <th scope="col">JSON</th>
+                  <th scope="col">YAML (YML)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Comments</th>
+                  <td>Not allowed. A <code>#</code> inside a string is data, not a comment.</td>
+                  <td><code>#</code> starts a comment. This converter does not add comments. A <code>#</code> inside a JSON string stays inside a quoted YAML string.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Multi-line strings</th>
+                  <td>One quoted string. A line break is the two characters <code>\n</code>.</td>
+                  <td>A line break can be a block scalar such as <code>|-</code>. This converter writes that form for a string that contains a newline.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Indentation</th>
+                  <td>Braces, brackets, and commas define structure. Extra spaces do not.</td>
+                  <td>Indentation defines nesting. This converter uses two spaces. Changing that indent changes the document.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Kubernetes and Docker Compose</th>
+                  <td>Typical for APIs and request bodies, not for these manifest files.</td>
+                  <td>Deployments, ConfigMaps, and Compose services are usually YAML or YML. Convert JSON here when you need that text. The writer uses the YAML core schema and quotes words such as yes, no, on, and off so they stay strings.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 <section class="info-section" aria-labelledby="what-heading">
           <h2 id="what-heading">What Is JSON to YAML Conversion?</h2>
           <p>
