@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON Validator Online - Check Syntax &amp; Line Errors Free</title>
+    <meta name="description" content="Validate JSON syntax instantly in your browser with exact line and column error reporting. 100% client-side, no upload required." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-validator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Validator Online - Check Syntax &amp; Line Errors Free" />
+    <meta property="og:description" content="Validate JSON syntax instantly in your browser with exact line and column error reporting. 100% client-side, no upload required." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-validator/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-validator.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Validator. No upload, 100% in-browser." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-validator.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Validator Online - Check Syntax &amp; Line Errors Free" />
+    <meta name="twitter:description" content="Validate JSON syntax instantly in your browser with exact line and column error reporting. 100% client-side, no upload required." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/style.css" />
+    
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Validator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/json-validator/",
+  "description": "Validate JSON syntax instantly in your browser with exact line and column error reporting. 100% client-side, no upload required.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON Validator",
+      "item": "https://jsonforgekit.com/json-validator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Validate JSON upload what I paste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Validate, beautify, minify, auto-fix, copy, download, and opening a local file all run in this browser. The file is not sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a valid result mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON.parse accepted the text. The status line reads Valid JSON. No errors found. The input and the result panel stay as they are."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see a line and column?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page reads the line and column from the parser message when that message includes them. If the message only has a character position, the page converts that position into a line and column."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a JavaScript object fail validation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON requires double-quoted keys and strings. It rejects trailing commas, comments, and unquoted keys. A JavaScript object literal can include those. Use Auto-Fix Errors for the common cases this page repairs, or paste the JSON form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A file chosen from disk must be 10 MB or smaller. It is read locally. Pasted text is limited by the memory of the browser tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does validation sort keys or change numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Validate does not write the result panel. Beautify and Minify do re-serialize a valid value, so 1.0 becomes 1 and an integer past 9007199254740991 can change. Use Validate when you only want a yes or no."
+      }
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local JSON tool</p>
+        <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/" aria-current="page">JSON Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON Validator</span></nav>
+<!-- /generated:crumbs -->
+<h1>JSON Validator</h1>
+        <p class="subtitle">Check JSON syntax in this browser and read the line and column of the first error. Validate does not rewrite the text you pasted.</p>
+        <p class="section-intro">100% client-side. Your JSON never leaves this browser. No upload, no signup. A .json file up to 10 MB is read locally.</p>
+      </header>
+      <main>
+        
+        <section class="card" aria-label="JSON editor" data-formatter data-preset="validate">
+          <div class="editor-grid">
+            <div class="editor-pane">
+              <label class="editor-label" for="json-input">JSON input</label>
+              <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message" placeholder='Paste JSON here, for example: {"name":"Ada","ready":true}'></textarea>
+            </div>
+            <div class="editor-pane">
+              <label class="editor-label" for="json-output">JSON result</label>
+              <textarea id="json-output" class="editor" readonly spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder="The result appears here."></textarea>
+            </div>
+          </div>
+          <div class="actions" role="group" aria-label="JSON actions">
+            <button type="button" id="beautify-btn" class="btn btn-secondary">Beautify JSON</button>
+            <button type="button" id="fix-btn" class="btn btn-secondary">Auto-Fix Errors</button>
+            <button type="button" id="minify-btn" class="btn btn-secondary">Minify JSON</button>
+            <label class="indent-control" for="indent-mode">Indentation
+              <select id="indent-mode">
+                <option value="2" selected>2 Spaces</option>
+                <option value="4">4 Spaces</option>
+                <option value="tab">Tab</option>
+              </select>
+            </label>
+            <label class="btn btn-secondary file-btn">Open .json
+              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Open a JSON file up to 10 MB. It is read in this browser." />
+            </label>
+            <button type="button" id="download-btn" class="btn btn-secondary">Download .json</button>
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
+            <button type="button" id="validate-btn" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter">Validate JSON</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+          <p class="stats-caption" id="stats-caption">Input</p>
+          <dl class="stats">
+            <div><dt>Size</dt><dd id="stat-size">0 B</dd></div>
+            <div><dt>Lines</dt><dd id="stat-lines">0</dd></div>
+            <div><dt>Keys</dt><dd id="stat-keys">0</dd></div>
+            <div><dt>Depth</dt><dd id="stat-depth">0</dd></div>
+          </dl>
+          
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"></aside>
+        </section>
+        <p id="fix-toast" class="toast" hidden></p>
+
+        <section class="info-section" aria-labelledby="invalid-json-heading">
+          <h2 id="invalid-json-heading">Invalid JSON rules</h2>
+          <p>
+            This validator accepts text that <code>JSON.parse</code> accepts. These forms fail even when they look like a JavaScript object:
+          </p>
+          <ul>
+            <li>A trailing comma after the last object property or array item.</li>
+            <li>A comment, either line or block.</li>
+            <li>A single-quoted string, or an unquoted key.</li>
+            <li><code>undefined</code>, <code>NaN</code>, <code>Infinity</code>, or a function.</li>
+            <li>Python <code>True</code>, <code>False</code>, or <code>None</code>.</li>
+          </ul>
+          <p>
+            Auto-Fix Errors on this page can repair trailing commas, comments, single quotes, unquoted keys, and those Python literals. The repair stays in this browser. For a page that starts on that repair, use
+            <a href="/fix-trailing-comma-json/">Fix trailing commas in JSON</a>.
+          </p>
+          <h2 id="error-position-heading">Exact error positions</h2>
+          <p>
+            Validate JSON does not rewrite the input or the result panel. It only updates the status line. When the browser error names a line and column, those numbers are shown and the cursor moves to that line. When the message only names a character position, this page turns that position into a line and column.
+          </p>
+          <p>
+            A walkthrough of the unexpected-token message is on
+            <a href="/json-parse-error-unexpected-token/">Fix JSON.parse unexpected token errors</a>.
+          </p>
+          <h2 id="json-vs-js-heading">JSON versus a JavaScript object literal</h2>
+          <table class="comparison">
+            <thead>
+              <tr><th>JavaScript object literal</th><th>JSON</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>{ name: "Ada" }</code></td><td><code>{ "name": "Ada" }</code></td></tr>
+              <tr><td><code>{ "ok": true, }</code></td><td><code>{ "ok": true }</code></td></tr>
+              <tr><td><code>{ "note": 'hi' }</code></td><td><code>{ "note": "hi" }</code></td></tr>
+            </tbody>
+          </table>
+          <h2 id="validator-examples-heading">Examples</h2>
+          <p>This trailing comma is invalid. Validate reports the error and leaves both panels unchanged.</p>
+          <figure class="code-figure">
+            <figcaption>Invalid: trailing comma</figcaption>
+            <pre><code>{ "name": "Ada", }</code></pre>
+          </figure>
+          <p>This document is valid JSON. Validate reports that no errors were found.</p>
+          <figure class="code-figure">
+            <figcaption>Valid JSON</figcaption>
+            <pre><code>{ "name": "Ada", "ready": true }</code></pre>
+          </figure>
+          <h2 id="validator-limits-heading">Limits</h2>
+          <p>
+            A file opened from disk must be 10 MB or smaller. The browser reads it locally. Nothing is uploaded. Pasted text is limited by the tab. Validate does not sort keys or fill the result panel. Beautify JSON and Minify JSON on this page do write a new serialization, with the same number rules as the homepage formatter.
+          </p>
+        </section>
+<section class="info-section" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQ</h2>
+<h3>Does Validate JSON upload what I paste?</h3>
+<p>No. Validate, beautify, minify, auto-fix, copy, download, and opening a local file all run in this browser. The file is not sent to a server.</p>
+<h3>What does a valid result mean?</h3>
+<p>JSON.parse accepted the text. The status line reads Valid JSON. No errors found. The input and the result panel stay as they are.</p>
+<h3>Why do I see a line and column?</h3>
+<p>The page reads the line and column from the parser message when that message includes them. If the message only has a character position, the page converts that position into a line and column.</p>
+<h3>Why does a JavaScript object fail validation?</h3>
+<p>JSON requires double-quoted keys and strings. It rejects trailing commas, comments, and unquoted keys. A JavaScript object literal can include those. Use Auto-Fix Errors for the common cases this page repairs, or paste the JSON form.</p>
+<h3>What is the size limit?</h3>
+<p>A file chosen from disk must be 10 MB or smaller. It is read locally. Pasted text is limited by the memory of the browser tab.</p>
+<h3>Does validation sort keys or change numbers?</h3>
+<p>No. Validate does not write the result panel. Beautify and Minify do re-serialize a valid value, so 1.0 becomes 1 and an integer past 9007199254740991 can change. Use Validate when you only want a yes or no.</p>
+</section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article>
+<article class="step-card"><h3><a href="/json-minifier/">JSON Minifier</a></h3><p>Strip insignificant whitespace and show the exact byte change.</p></article>
+<article class="step-card"><h3><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></h3><p>Locate an unexpected-token parse error and repair the JSON locally.</p></article>
+<article class="step-card"><h3><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></h3><p>Repair trailing commas and check the JSON in the browser.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+      <footer class="footer">
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+        <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/" aria-current="page">JSON Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-repair.js" defer></script>
+<script src="/formatter.js" defer></script>
+<script src="/transfer.js" defer></script>
+<script src="/nav.js" defer></script>
+<script src="/consent.js" defer></script>
+  </body>
+</html>

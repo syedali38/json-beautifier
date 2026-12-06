@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>YAML to JSON Converter - Turn YML into JSON Free</title>
+    <meta name="description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <link rel="canonical" href="https://jsonforgekit.com/yaml-to-json/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="YAML to JSON Converter - Turn YML into JSON Free" />
+    <meta property="og:description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <meta property="og:url" content="https://jsonforgekit.com/yaml-to-json/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/yaml-to-json.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="YAML to JSON. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="YAML to JSON Converter - Turn YML into JSON Free" />
+    <meta name="twitter:description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/yaml-to-json.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YAML to JSON",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/yaml-to-json/",
+  "description": "Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "YAML to JSON",
+      "item": "https://jsonforgekit.com/yaml-to-json/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the JSON preview disappear when I change the YAML?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Editing the YAML clears the JSON so the preview cannot stay out of date. Convert to JSON writes a new preview from the current editor. Copy JSON and Download JSON use that preview. They do not convert again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Copy JSON convert again?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Copy JSON copies the JSON already in the preview. Download JSON saves that same text as converted-data.json. If the preview is empty, Copy JSON shows Convert YAML to JSON before copying. Download JSON shows Convert YAML to JSON before downloading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does yes remain a string?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This converter uses YAML 1.2. An unquoted yes, no, on, or off is text. true and false are booleans. The JSON to YAML converter quotes \"yes\" when writing YAML, which is the other direction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I open a .yml file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open YAML File accepts .yaml and .yml. Both are read as YAML text. The downloaded file is converted-data.json."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use JSON to YAML instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the JSON to YAML converter when you already have JSON and need YAML, the JSON Beautifier to format JSON, or the JSON Viewer to inspect the tree."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/" aria-current="page">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">YAML to JSON</span></nav>
+<!-- /generated:crumbs -->
+<h1>YAML to JSON Converter Online — Free, Paste or Upload .yml</h1>
+        <p class="subtitle">
+          Paste YAML or open a .yaml or .yml file, then convert YAML to JSON in your browser.
+          The text stays on this page and is not uploaded.
+        </p>
+      </header>
+
+      <main>
+        <div class="editor-grid">
+          <section class="panel" aria-labelledby="input-heading">
+            <h2 id="input-heading">YAML input</h2>
+            <label class="editor-label" for="yaml-input">YAML to convert</label>
+            <textarea
+              id="yaml-input"
+              class="editor"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="status-message"
+              placeholder="Paste YAML here, for example: name: Ada"
+            ></textarea>
+            <div class="actions" role="group" aria-label="YAML input actions">
+              <label class="btn btn-secondary file-btn">
+                Open YAML File
+                <input id="file-input" class="file-input" type="file" accept=".yaml,.yml,text/yaml,application/yaml" />
+              </label>
+              <button type="button" id="sample-btn" class="btn btn-secondary">Load Sample YAML</button>
+              <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+            </div>
+            <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="panel" aria-labelledby="output-heading">
+            <h2 id="output-heading">JSON output</h2>
+            <div class="actions" role="group" aria-label="JSON actions">
+              <button type="button" id="convert-btn" class="btn btn-primary">Convert to JSON</button>
+              <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
+              <button type="button" id="download-btn" class="btn btn-secondary">Download JSON</button>
+            </div>
+            <p id="json-empty" class="empty">Convert YAML to see JSON here.</p>
+            <pre id="json-output" class="json-output" hidden tabindex="0" aria-label="JSON output"></pre>
+          </section>
+        </div>
+
+                <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="json-output">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="json-output">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="json-output">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="json-output">Generate TypeScript →</a>
+        </nav>
+                <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+<section class="info-section" aria-labelledby="what-heading">
+          <h2 id="what-heading">What Is YAML to JSON Conversion?</h2>
+          <p>
+            This converter reads the editor with a YAML parseDocument step, using YAML 1.2
+            and the core schema. It then turns that document into a JavaScript value and
+            writes JSON with JSON.stringify and two-space indentation. It converts one
+            YAML document. The JSON is a new document, not a restyle of the YAML source.
+          </p>
+          <p>
+            Unquoted yes, no, on, and off stay strings. true and false become booleans.
+            That is YAML 1.2, not YAML 1.1. The reverse direction is the
+            <a href="/json-to-yaml/">JSON to YAML converter</a>,
+            which quotes "yes" when it writes YAML so tools that still follow YAML 1.1
+            are less likely to treat that word as a boolean.
+          </p>
+          <p>
+            Parsing, conversion, copy, and download all run in this browser. The YAML is
+            not uploaded. A .yml file is YAML too. The download is converted-data.json.
+          </p>
+        </section>
+
+        <section class="how-to-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How to Convert YAML to JSON</h2>
+          <div class="step-grid">
+            <article class="step-card">
+              <h3>Step 1: Add YAML</h3>
+              <p>
+                Paste YAML into the editor, choose Open YAML File, or choose Load Sample YAML.
+                Open YAML File converts as soon as a valid file is read.
+                Load Sample YAML converts immediately.
+              </p>
+            </article>
+            <article class="step-card">
+              <h3>Step 2: Convert pasted YAML</h3>
+              <p>
+                Pasted YAML needs Convert to JSON. Invalid YAML stays in the editor.
+                The status line explains the problem, and the JSON preview is cleared.
+              </p>
+            </article>
+            <article class="step-card">
+              <h3>Step 3: Read the JSON</h3>
+              <p>
+                The preview shows JSON with two-space indentation.
+                Editing the YAML clears that preview until you convert again.
+                Copy JSON and Download JSON need a current preview.
+              </p>
+            </article>
+            <article class="step-card">
+              <h3>Step 4: Copy, download, or clear</h3>
+              <p>
+                Copy JSON copies the JSON already in the preview.
+                Download JSON saves that same text as converted-data.json.
+                Neither button converts again. If the preview is empty, both ask you to convert first.
+                Clear empties both panels.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="read-heading">
+          <h2 id="read-heading">How This Converter Reads YAML</h2>
+          <p>
+            After a successful parse, the page writes pretty-printed JSON from the JavaScript
+            value. It does not support every YAML feature. Custom tags, merge keys, binary
+            data, and circular aliases are rejected instead of being rewritten into a different JSON value.
+          </p>
+          <h3>YAML 1.2 core schema</h3>
+          <p>
+            Unquoted yes, no, on, off, y, and n stay strings. true and false become JSON
+            booleans. null, ~, and an empty value become JSON null. Quoted text stays text,
+            so "01" does not become the number 1.
+          </p>
+          <h3>.yaml and .yml files</h3>
+          <p>
+            Open YAML File accepts .yaml and .yml. Both are read as YAML text.
+            YML to JSON uses the same conversion as YAML to JSON.
+          </p>
+          <h3>Unique mapping keys</h3>
+          <p>
+            A mapping key cannot be repeated. If a key appears twice, conversion stops
+            with YAML mapping keys must be unique. The last value is not kept.
+          </p>
+          <h3>Anchors, aliases, and expansion</h3>
+          <p>
+            An alias that simply repeats a value is written out in full in the JSON.
+            The JSON does not keep YAML anchors. A circular alias is rejected.
+            Merge keys such as &lt;&lt; are not expanded.
+          </p>
+          <h3>JSON formatting and download</h3>
+          <p>
+            Successful output is JSON.stringify with two-space indentation.
+            Download JSON saves converted-data.json.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">YAML to JSON Examples</h2>
+          <h3>Nested values</h3>
+          <pre class="json-example"><code>name: Ada
+active: true
+score: null
+tags:
+  - yaml
+  - json
+address: {}
+notes: []
+</code></pre>
+          <pre class="json-example"><code>{
+  "name": "Ada",
+  "active": true,
+  "score": null,
+  "tags": [
+    "yaml",
+    "json"
+  ],
+  "address": {},
+  "notes": []
+}</code></pre>
+          <h3>Words and quoted text</h3>
+          <p>
+            Unquoted yes and no stay strings. A quoted number-like value stays text, so "01" does not become the number 1.
+          </p>
+          <pre class="json-example"><code>flag: yes
+other: no
+code: "01"
+</code></pre>
+          <pre class="json-example"><code>{
+  "flag": "yes",
+  "other": "no",
+  "code": "01"
+}</code></pre>
+          <h3>A line break inside a string</h3>
+          <pre class="json-example"><code>message: |
+  line1
+  line2
+</code></pre>
+          <pre class="json-example"><code>{
+  "message": "line1\nline2\n"
+}</code></pre>
+          <h3>yes, on, and off versus true and false</h3>
+          <p>
+            In YAML 1.2, unquoted yes, on, and off stay strings. true and false become booleans.
+          </p>
+          <pre class="json-example"><code>flag: yes
+power: on
+mode: off
+ok: true
+stop: false
+</code></pre>
+          <pre class="json-example"><code>{
+  "flag": "yes",
+  "power": "on",
+  "mode": "off",
+  "ok": true,
+  "stop": false
+}</code></pre>
+          <h3>Quoted "01" versus unquoted 01</h3>
+          <p>Unquoted 01 is a number. Quoted "01" stays a string.</p>
+          <pre class="json-example"><code>plain: 01
+quoted: "01"
+</code></pre>
+          <pre class="json-example"><code>{
+  "plain": 1,
+  "quoted": "01"
+}</code></pre>
+          <h3>null, ~, and an empty value</h3>
+          <p>All three become JSON null.</p>
+          <pre class="json-example"><code>a: null
+b: ~
+c:
+</code></pre>
+          <pre class="json-example"><code>{
+  "a": null,
+  "b": null,
+  "c": null
+}</code></pre>
+          <h3>Anchors and aliases</h3>
+          <p>
+            The alias is expanded. The JSON contains the repeated value, not a YAML anchor.
+          </p>
+          <pre class="json-example"><code>city: &amp;c Quetta
+home: *c
+work: *c
+</code></pre>
+          <pre class="json-example"><code>{
+  "city": "Quetta",
+  "home": "Quetta",
+  "work": "Quetta"
+}</code></pre>
+          <h3>Literal blocks | versus |-</h3>
+          <p>
+            | keeps a trailing newline. |- strips that final newline. The existing example
+            above uses |, so the JSON string ends with a newline.
+          </p>
+          <pre class="json-example"><code>plain: |
+  line1
+  line2
+stripped: |-
+  line1
+  line2
+</code></pre>
+          <pre class="json-example"><code>{
+  "plain": "line1\nline2\n",
+  "stripped": "line1\nline2"
+}</code></pre>
+          <h3>A YAML sequence or string as the whole document</h3>
+          <p>
+            The root value does not have to be a mapping. A sequence, string, number, boolean, or null is converted.
+            An unquoted yes as the whole document becomes a JSON string.
+          </p>
+          <pre class="json-example"><code>- Ada
+- Ali
+</code></pre>
+          <pre class="json-example"><code>[
+  "Ada",
+  "Ali"
+]</code></pre>
+          <pre class="json-example"><code>yes</code></pre>
+          <pre class="json-example"><code>"yes"</code></pre>
+        </section>
+
+        <section class="info-section" aria-labelledby="numbers-heading">
+          <h2 id="numbers-heading">How Numbers and Keys Appear in the JSON</h2>
+          <p>
+            YAML is turned into a JavaScript value before JSON is written. JSON.stringify
+            then prints that value. This is not JSON.parse. The JSON shows the number and
+            key order JavaScript kept.
+          </p>
+          <h3>1.0 becomes 1</h3>
+          <p>A trailing .0 is not kept in the JSON.</p>
+          <p>Input</p>
+          <pre class="json-example"><code>small: 1.0
+big: 9007199254740993
+</code></pre>
+          <p>Output</p>
+          <pre class="json-example"><code>{
+  "small": 1,
+  "big": 9007199254740992
+}</code></pre>
+          <h3>Large integer precision</h3>
+          <p>
+            Integers outside ±9007199254740991 can change. 9007199254740993 is not
+            preserved, as in the example above.
+          </p>
+          <h3>Negative zero becomes 0</h3>
+          <p>YAML -0 is written as JSON 0.</p>
+          <p>Input</p>
+          <pre class="json-example"><code>value: -0
+</code></pre>
+          <p>Output</p>
+          <pre class="json-example"><code>{
+  "value": 0
+}</code></pre>
+          <h3>Integer-like mapping keys</h3>
+          <p>
+            Keys that look like array indexes are written in numeric order, then the
+            remaining keys. The names are not renamed. They appear as JSON strings.
+          </p>
+          <p>Input</p>
+          <pre class="json-example"><code>10: ten
+2: two
+name: Ada
+1: one
+</code></pre>
+          <p>Output</p>
+          <pre class="json-example"><code>{
+  "1": "one",
+  "2": "two",
+  "10": "ten",
+  "name": "Ada"
+}</code></pre>
+          <h3>Non-finite YAML numbers</h3>
+          <p>
+            .inf and .nan are rejected. The status line is
+            This YAML cannot be converted to JSON. A value is not a finite JSON number.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="errors-heading">
+          <h2 id="errors-heading">Common Conversion Errors</h2>
+          <h3>Invalid YAML syntax</h3>
+          <p>
+            A broken mapping, a bad indent, or other syntax the parser rejects stays in the editor.
+            The status line starts with Invalid YAML: and then includes the parser message.
+            The preview is cleared.
+          </p>
+          <h3>Tab indentation</h3>
+          <p>
+            YAML indentation must use spaces. The second line below is indented with a tab.
+            Status: Invalid YAML: Tabs are not allowed as indentation at line 2, column 1:
+          </p>
+          <pre class="json-example"><code>name: Ada
+	city: Quetta
+</code></pre>
+          <h3>Misleading indentation</h3>
+          <p>
+            Some odd indents do not fail. They convert to a different value than the layout suggests.
+            This input becomes one list item, not a nested list.
+          </p>
+          <pre class="json-example"><code>tags:
+- yaml
+  - json
+</code></pre>
+          <pre class="json-example"><code>{
+  "tags": [
+    "yaml - json"
+  ]
+}</code></pre>
+          <h3>Empty and comment-only input</h3>
+          <p>
+            An empty editor, whitespace-only text, or a comment with no document shows
+            Paste YAML or open a .yaml or .yml file first.
+            YAML null and ~ are values, and those become JSON null.
+          </p>
+          <h3>Empty uploaded file</h3>
+          <p>
+            A file whose size is 0 is not read. Status:
+            This file is empty. Choose a YAML file with content.
+            The editor and preview are left as they were.
+          </p>
+          <h3>Multiple YAML documents</h3>
+          <p>
+            Two documents separated by --- are rejected. A single --- at the start of one
+            document is allowed. Status: Only one YAML document can be converted.
+          </p>
+          <pre class="json-example"><code>a: 1
+---
+b: 2
+</code></pre>
+          <h3>Duplicate mapping keys</h3>
+          <p>Status: YAML mapping keys must be unique.</p>
+          <pre class="json-example"><code>role: reader
+role: admin
+</code></pre>
+          <h3>Unsupported merge keys</h3>
+          <p>Status: This YAML cannot be converted to JSON. Merge keys are not expanded.</p>
+          <pre class="json-example"><code>a: 1
+&lt;&lt;: { b: 2 }
+</code></pre>
+          <h3>Unsupported custom tags</h3>
+          <p>Status: This YAML cannot be converted to JSON. An unsupported tag was found.</p>
+          <pre class="json-example"><code>value: !custom foo
+</code></pre>
+          <h3>Unsupported binary values</h3>
+          <p>Status: This YAML cannot be converted to JSON. Binary data is not supported.</p>
+          <pre class="json-example"><code>data: !!binary aGVsbG8=
+</code></pre>
+          <h3>Circular aliases</h3>
+          <p>Status: This YAML cannot be converted to JSON. A circular alias was found.</p>
+          <pre class="json-example"><code>&amp;a
+- *a
+</code></pre>
+          <h3>.inf and .nan</h3>
+          <p>
+            Status: This YAML cannot be converted to JSON. A value is not a finite JSON number.
+          </p>
+          <h3>File larger than 5 MiB</h3>
+          <p>
+            A YAML file larger than 5 MiB is rejected before it is read. Status:
+            This file is larger than 5 MiB and was not read.
+          </p>
+          <h3>Pasted text longer than 5,000,000 characters</h3>
+          <p>
+            Pasted YAML longer than 5,000,000 characters is not converted. Status:
+            This YAML is longer than 5,000,000 characters and was not converted.
+            The editor is left as it was, and the preview is cleared.
+          </p>
+        </section>
+
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <h3>Why does the JSON preview disappear when I change the YAML?</h3>
+          <p>
+            Editing the YAML clears the JSON so the preview cannot stay out of date.
+            Convert to JSON writes a new preview from the current editor.
+            Copy JSON and Download JSON use that preview. They do not convert again.
+          </p>
+          <h3>Does Copy JSON convert again?</h3>
+          <p>
+            No. Copy JSON copies the JSON already in the preview.
+            Download JSON saves that same text as converted-data.json.
+            If the preview is empty, Copy JSON shows Convert YAML to JSON before copying.
+            Download JSON shows Convert YAML to JSON before downloading.
+          </p>
+          <h3>Why does yes remain a string?</h3>
+          <p>
+            This converter uses YAML 1.2. An unquoted yes, no, on, or off is text.
+            true and false are booleans. The
+            <a href="/json-to-yaml/">JSON to YAML converter</a>
+            quotes "yes" when writing YAML, which is the other direction.
+          </p>
+          <h3>Can I open a .yml file?</h3>
+          <p>
+            Yes. Open YAML File accepts .yaml and .yml. Both are read as YAML text.
+            The downloaded file is converted-data.json.
+          </p>
+          <h3>When should I use JSON to YAML instead?</h3>
+          <p>
+            Use the <a href="/json-to-yaml/">JSON to YAML converter</a> when you already have JSON
+            and need YAML, the <a href="/">JSON Beautifier</a> to format JSON, or the
+            <a href="/json-viewer/">JSON Viewer</a> to inspect the tree.
+          </p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-yaml/">JSON to YAML</a></h3><p>Write a YAML or YML document from JSON in the browser.</p></article>
+<article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article>
+<article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+
+      <footer class="footer">
+        Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/" aria-current="page">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/nav.js" defer></script>
+    <script src="/consent.js" defer></script>
+    <script type="module" src="script.js"></script>
+      <script src="/transfer.js" defer></script>
+  </body>
+</html>

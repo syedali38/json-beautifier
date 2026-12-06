@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>About JSONForgeKit - In-Browser JSON Tools</title>
+    <meta name="description" content="JSONForgeKit formats, views, compares, and converts JSON in the browser. There is no account and no upload. Read what the tools do here." />
+    <link rel="canonical" href="https://jsonforgekit.com/about/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="About JSONForgeKit - In-Browser JSON Tools" />
+    <meta property="og:description" content="JSONForgeKit formats, views, compares, and converts JSON in the browser. There is no account and no upload. Read what the tools do here." />
+    <meta property="og:url" content="https://jsonforgekit.com/about/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/about.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSONForgeKit. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About JSONForgeKit - In-Browser JSON Tools" />
+    <meta name="twitter:description" content="JSONForgeKit formats, views, compares, and converts JSON in the browser. There is no account and no upload. Read what the tools do here." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/about.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/privacy/style.css" />
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "About JSONForgeKit - In-Browser JSON Tools",
+  "description": "JSONForgeKit formats, views, compares, and converts JSON in the browser. There is no account and no upload. Read what the tools do here.",
+  "url": "https://jsonforgekit.com/about/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "JSONForgeKit",
+    "url": "https://jsonforgekit.com/"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About JSONForgeKit",
+      "item": "https://jsonforgekit.com/about/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who operates JSONForgeKit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JSONForgeKit is built and operated by Syed Fahad Ali. There is no account to create."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the tools upload JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formatting, viewing, conversion, copy, download, and opening a local file run in this browser. Text you paste or read from a file is not uploaded to a server run by this website."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does a next-step link keep JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A next-step link stores the current JSON in this browser tab so another tool on this site can open it. That copy is not uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does analytics load?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Analytics 4 loads only if you choose Accept analytics. Until then, and after you reject, this site does not request the Google tag."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">About JSONForgeKit</span></nav>
+<!-- /generated:crumbs -->
+<h1>About JSONForgeKit</h1>
+        <p class="subtitle">
+          JSONForgeKit is a small set of free browser tools for JSON, YAML, and
+          CSV. It is built and operated by Syed Fahad Ali. There is no account
+          to create.
+        </p>
+      </header>
+
+      <main>
+        <section class="info-section" aria-labelledby="why-heading">
+          <h2 id="why-heading">Why this site exists</h2>
+          <p>
+            JSONForgeKit exists so you can format, inspect, and convert data
+            you already have, without signing in. The pages are small on
+            purpose: each one does one job, then tells you what the browser
+            actually did, including the cases where the output is not a
+            character-for-character copy of the input.
+          </p>
+          <p>
+            Many JSON utilities only show a success message. These tools also
+            document limits that come from the browser itself, such as how
+            JavaScript stores numbers, how YAML 1.1 and YAML 1.2 disagree on
+            words like <code>yes</code>, and how nested JSON becomes CSV
+            columns. That is the reason the site was written this way.
+          </p>
+          <p>
+            JSONForgeKit is the name of this website. It is not a company, a
+            team, or an office. Support is the
+            <a href="/contact/">Contact</a>
+            page, not a helpdesk.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="operator-heading">
+          <h2 id="operator-heading">Who operates it</h2>
+          <p>
+            Syed Fahad Ali operates JSONForgeKit. He is an IT professional and
+            an independent developer. He builds and maintains the pages
+            himself.
+          </p>
+          <p>
+            Questions about the site can go to
+            <a href="mailto:support@jsonforgekit.com">support@jsonforgekit.com</a>
+            or to the form on the
+            <a href="/contact/">Contact</a>
+            page.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="who-heading">
+          <h2 id="who-heading">Who it is for</h2>
+          <p>
+            The tools are for people who already have some JSON, YAML, or CSV
+            and need to read it or change its shape. Developers often paste an
+            API response to indent it, check a nested value, or flatten records
+            for a spreadsheet. The same pages are usable for config files,
+            exports, and sample payloads.
+          </p>
+          <p>
+            You do not need an account. Open a page and paste text. Most tools
+            can also open a local file. Use the result in this browser.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="differ-heading">
+          <h2 id="differ-heading">How these tools behave</h2>
+          <p>
+            Formatting, viewing, conversion, copy, download, and opening a
+            local file run in this browser. Text you paste or read from a file
+            is not uploaded to a server run by this website. That does not
+            describe every request the site can make: optional analytics and
+            the contact form are separate, and the
+            <a href="/privacy/">Privacy policy</a>
+            covers them.
+          </p>
+          <p>
+            The
+            <a href="/">JSON Beautifier</a>
+            uses the browser’s <code>JSON.parse</code> and
+            <code>JSON.stringify</code>. Beautify writes the indentation
+            selected on the page. The default is two spaces. Minify writes the
+            same parsed value without extra whitespace. Because the value is
+            parsed first, the result can differ from the input even when the
+            JSON is valid: a repeated key keeps the last value, some
+            integer-like keys are written in numeric order, a trailing
+            <code>.0</code> is not kept, integers outside JavaScript’s safe
+            integer range can change, and <code>-0</code> is written as
+            <code>0</code>. Validate JSON only updates the status line. It does
+            not rewrite the text. Auto-Fix Errors repairs trailing commas,
+            comments, single quotes, and unquoted keys in the browser.
+          </p>
+          <p>
+            YAML is not one dialect.
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            writes YAML with quoting that is meant to keep strings such as
+            <code>yes</code> and <code>01</code> as text for readers that still
+            follow YAML 1.1. That quoting is practical help, not a claim of
+            complete YAML 1.1 compatibility.
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            reads one YAML 1.2 document with the core schema, so unquoted
+            <code>yes</code> and <code>no</code> stay strings, while
+            <code>true</code> and <code>false</code> become booleans. A file
+            with more than one document, separated by <code>---</code>, is
+            rejected. The two converters are not mirrors of each other.
+          </p>
+          <p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            flattens nested objects into dotted column names such as
+            <code>address.city</code>. Arrays stay in one cell unless you
+            choose that array under Rows from, which uses those objects as
+            rows and leaves the rest of the wrapper out. The table previews at
+            most 100 rows; Copy CSV and Download CSV use the full conversion.
+            If a dotted property and a nested object flatten to the same
+            column, conversion stops instead of merging values.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="tools-heading">
+          <h2 id="tools-heading">The tools</h2>
+          <p>
+            <a href="/">JSON Beautifier</a>
+            is the homepage. Paste JSON or open a local .json file up to 10 MB,
+            then beautify it, minify it, validate it, or auto-fix trailing commas,
+            comments, single quotes, and unquoted keys. Invalid JSON reports a
+            line and column. The input stays as you pasted it. A file is read in
+            this browser and is not uploaded.
+          </p>
+          <p>
+            <a href="/json-viewer/">JSON Viewer</a>
+            turns JSON into an expandable tree. You can search keys and values,
+            copy a path such as <code>$.tags[0]</code>, or open a local .json
+            file. A file larger than 5 MiB is rejected before it is read. Copy
+            formatted JSON makes an indented copy without changing the editor.
+          </p>
+          <p>
+            <a href="/json-to-csv/">JSON to CSV</a>
+            builds rows and columns from objects, with delimiter, header, and
+            Rows from options. You can preview the table, copy the CSV, or
+            download <code>converted-data.csv</code>.
+          </p>
+          <p>
+            <a href="/json-to-yaml/">JSON to YAML</a>
+            writes YAML from parsed JSON. Copy or download
+            <code>converted-data.yaml</code>.
+            <a href="/yaml-to-json/">YAML to JSON</a>
+            does the reverse for one YAML or YML document and downloads
+            <code>converted-data.json</code>.
+          </p>
+          <p>
+            <a href="/json-escape-unescape/">JSON Escape / Unescape</a>
+            works on a JSON string, not on formatting a whole object. Escape
+            turns raw text into a quoted JSON string. Unescape expects those
+            surrounding quotes and returns the text inside. This is not URL
+            encoding or HTML encoding.
+          </p>
+          <p>
+            <a href="/json-diff/">JSON Diff</a>
+            compares two JSON values in the browser.
+            <a href="/json-to-typescript/">JSON to TypeScript</a>
+            writes interfaces and an optional Zod schema.
+            <a href="/jwt-decoder/">JWT Decoder</a>
+            reads a token header and payload without uploading the token.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Privacy</h2>
+          <p>
+            A next-step link stores the current JSON in this browser tab so
+            another tool on this site can open it. That copy is not uploaded.
+            The JSON or YAML you put in a tool is not the same as the optional
+            analytics on this site. Google Analytics 4 loads only if you choose
+            Accept analytics. Until then, and after you reject, this site does
+            not request the Google tag.
+          </p>
+          <p>
+            Accept analytics grants analytics storage only. Advertising storage
+            stays denied. The
+            <a href="/privacy/">Privacy policy</a>
+            explains the consent banner, the saved choice in this browser, and
+            how to open Privacy choices again.
+          </p>
+          <p>
+            The tools keep working if you accept analytics, reject it, or have
+            not chosen yet.
+          </p>
+        </section>
+      <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+      <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+      <section class="info-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <h3>Who operates JSONForgeKit?</h3>
+        <p>JSONForgeKit is built and operated by Syed Fahad Ali. There is no account to create.</p>
+        <h3>Do the tools upload JSON?</h3>
+        <p>Formatting, viewing, conversion, copy, download, and opening a local file run in this browser. Text you paste or read from a file is not uploaded to a server run by this website.</p>
+        <h3>Where does a next-step link keep JSON?</h3>
+        <p>A next-step link stores the current JSON in this browser tab so another tool on this site can open it. That copy is not uploaded.</p>
+        <h3>When does analytics load?</h3>
+        <p>Google Analytics 4 loads only if you choose Accept analytics. Until then, and after you reject, this site does not request the Google tag.</p>
+      </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/tools/">All JSON Tools</a></h3><p>Every JSONForgeKit tool and guide, grouped for browsing.</p></article>
+<article class="step-card"><h3><a href="/privacy/">Privacy Policy</a></h3><p>How pasted JSON stays in the browser and how consent works.</p></article>
+<article class="step-card"><h3><a href="/contact/">Contact JSONForgeKit</a></h3><p>How to reach JSONForgeKit without sending secrets through a tool.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+
+      <footer class="footer">
+                <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/" aria-current="page">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/" aria-current="page">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/nav.js" defer></script>
+    <script src="/consent.js" defer></script>
+  </body>
+</html>

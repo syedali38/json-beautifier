@@ -1,0 +1,42 @@
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 8px 0 4px;
+  border: 1px solid #eadcff;
+  border-radius: 14px;
+  background: #fdfbff;
+}
+
+.comparison {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison caption {
+  caption-side: bottom;
+  padding: 10px 12px 0;
+  color: #6b5b80;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.comparison th,
+.comparison td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eadcff;
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison th {
+  color: #3b1d6e;
+  background: #f3e8ff;
+  font-weight: 700;
+}
+
+.comparison tbody th { background: #ffffff; }
+
+@media (max-width: 800px) {
+  .comparison tbody th { white-space: normal; }
+}

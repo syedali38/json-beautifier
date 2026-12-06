@@ -128,6 +128,25 @@
         statDepth.textContent = "-";
       }
     }, 120);
+    updateSavings();
+  }
+
+  function updateSavings() {
+    var savings = document.getElementById("minify-savings");
+    if (!savings) return;
+    var before = byteLength(editor.value);
+    var afterText = output && output.value ? output.value : "";
+    if (!afterText) {
+      savings.textContent = before
+        ? "Input is " + before + " bytes. Choose Minify JSON to measure the result."
+        : "Paste JSON and choose Minify JSON to see the byte change.";
+      return;
+    }
+    var after = byteLength(afterText);
+    var saved = before - after;
+    var pct = before === 0 ? 0 : Math.round((Math.abs(saved) / before) * 1000) / 10;
+    var direction = saved > 0 ? "smaller" : saved < 0 ? "larger" : "unchanged";
+    savings.textContent = "Input " + before + " bytes. Result " + after + " bytes. The result is " + direction + " by " + Math.abs(saved) + " bytes (" + pct + "%).";
   }
 
   function focusLine(line) {
@@ -361,22 +380,22 @@
   if (copyButton) copyButton.addEventListener("click", copyResult);
   if (downloadButton) downloadButton.addEventListener("click", downloadResult);
 
-  if (validateButton) {
-    validateButton.addEventListener("click", function () {
-      hideToast();
-      var parsed = parseEditor();
-      if (parsed.empty) {
-        showStatus("Please enter JSON to validate.", "error");
-        return;
-      }
-      if (!parsed.ok) {
-        reportInvalid(parsed.raw, parsed.error);
-        return;
-      }
-      editor.classList.remove("editor-error");
-      showStatus("Valid JSON. No errors found.", "success");
-    });
+  function validate() {
+    hideToast();
+    var parsed = parseEditor();
+    if (parsed.empty) {
+      showStatus("Please enter JSON to validate.", "error");
+      return;
+    }
+    if (!parsed.ok) {
+      reportInvalid(parsed.raw, parsed.error);
+      return;
+    }
+    editor.classList.remove("editor-error");
+    showStatus("Valid JSON. No errors found.", "success");
   }
+
+  if (validateButton) validateButton.addEventListener("click", validate);
 
   if (clearButton) {
     clearButton.addEventListener("click", function () {
@@ -448,10 +467,30 @@
     });
   }
 
+  var preset = root.getAttribute("data-preset");
+  if (preset === "validate" && validateButton) {
+    if (beautifyButton) {
+      beautifyButton.classList.remove("btn-primary");
+      beautifyButton.classList.add("btn-secondary");
+    }
+    validateButton.classList.remove("btn-secondary");
+    validateButton.classList.add("btn-primary");
+  }
+  if (preset === "minify" && minifyButton) {
+    if (beautifyButton) {
+      beautifyButton.classList.remove("btn-primary");
+      beautifyButton.classList.add("btn-secondary");
+    }
+    minifyButton.classList.remove("btn-secondary");
+    minifyButton.classList.add("btn-primary");
+  }
+
   document.addEventListener("keydown", function (event) {
     if (!(event.ctrlKey || event.metaKey) || event.key !== "Enter") return;
     event.preventDefault();
     if (root.getAttribute("data-primary-action") === "fix") autoFix();
+    else if (preset === "minify") minify();
+    else if (preset === "validate") validate();
     else beautify();
   });
 

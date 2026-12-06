@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON Escape and Unescape - Encode or Decode Strings</title>
+    <meta name="description" content="Escape text as a JSON string or unescape one quoted JSON string in your browser. Each unescape removes one level. Nothing is uploaded." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-escape-unescape/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Escape and Unescape - Encode or Decode Strings" />
+    <meta property="og:description" content="Escape text as a JSON string or unescape one quoted JSON string in your browser. Each unescape removes one level. Nothing is uploaded." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-escape-unescape/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-escape-unescape.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Escape and Unescape. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Escape and Unescape - Encode or Decode Strings" />
+    <meta name="twitter:description" content="Escape text as a JSON string or unescape one quoted JSON string in your browser. Each unescape removes one level. Nothing is uploaded." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-escape-unescape.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Escape and Unescape",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/json-escape-unescape/",
+  "description": "Escape text as a JSON string or unescape one quoted JSON string in your browser. Each unescape removes one level. Nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON Escape and Unescape",
+      "item": "https://jsonforgekit.com/json-escape-unescape/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this tool upload my text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Escape, unescape, copy, opening a local file, and downloading the generated text all run in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a string unescape tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for one quoted JSON string. It decodes escaped quotes, backslashes, newlines, tabs, and Unicode escapes such as \\u6771 . This string unescape does not decode URL percent-encoding such as %20 , or HTML entities such as &quot; ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the results include quotation marks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Escape adds the surrounding double quotes. Unescape requires those quotes and returns the text inside them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unescape JSON online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste one JSON string, including the surrounding double quotes, and choose Unescape. The output is the text inside the string. Parsing and copy run in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unescape a double-encoded JSON string?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste the outer quoted string and choose Unescape. That removes one encoding level and returns the text inside the string. If that text is still a quoted JSON string, paste it into the input and choose Unescape again. Each click decodes one level. A bare object, array, number, true, false, or null is rejected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does JSON unescape fail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unescape accepts one quoted JSON string. A bare object, array, number, true, false, or null is rejected, and the output is cleared. A missing quote, an invalid escape such as \\x41 , or text after the closing quote also stops the conversion. Unpaired Unicode surrogates are rejected on Escape and Unescape."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the old output still visible after I edited the input?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Editing the input does not clear the output box. That previous result is no longer valid for Copy output or Download output. Choose Escape or Unescape again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file does Download output save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After Escape, Download output saves json-escaped.txt. After Unescape, it saves json-unescaped.txt. The file contains the last successful conversion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I format the JSON first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the JSON Beautifier to format a document, the JSON Viewer to inspect a tree, or the JSON to CSV and JSON to YAML tools when you need another format. If your source data is YAML, use the YAML to JSON converter to convert it into JSON first."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/" aria-current="page">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON Escape and Unescape</span></nav>
+<!-- /generated:crumbs -->
+<h1>JSON Escape &amp; Unescape Online — Free String Encoder</h1>
+        <p class="subtitle">
+          Escape raw text into a JSON string, or unescape one JSON string back to text.
+          Escape includes the surrounding double quotes. The text stays in your browser.
+        </p>
+      </header>
+
+      <main>
+        <div class="editor-grid">
+          <section class="panel" aria-labelledby="input-heading">
+            <h2 id="input-heading">Text input</h2>
+            <div class="input-toolbar">
+              <label class="editor-label" for="text-input">Text to escape or unescape</label>
+              <div class="example-picker">
+                <label class="example-label" for="example-select">Try an example</label>
+                <select id="example-select" class="example-select">
+                  <option value="">Choose an example</option>
+                  <option value="quotes">Plain text with quotes and backslashes</option>
+                  <option value="multiline">Multiline text with tabs and newlines</option>
+                  <option value="json-string">JSON string to unescape</option>
+                </select>
+              </div>
+            </div>
+            <textarea
+              id="text-input"
+              data-accept-transfer
+              class="editor"
+              spellcheck="false"
+              autocomplete="off"
+              wrap="off"
+              aria-describedby="status-message"
+              placeholder='Paste raw text, or a JSON string such as "hello\nworld"'
+            ></textarea>
+            <div class="actions" role="group" aria-label="Input actions">
+              <button type="button" id="open-file-btn" class="btn btn-secondary" aria-describedby="file-message">Open Text/JSON File</button>
+              <input
+                id="file-input"
+                class="file-input"
+                type="file"
+                accept=".txt,.json,text/plain,application/json"
+                tabindex="-1"
+                aria-hidden="true"
+              />
+              <button type="button" id="escape-btn" class="btn btn-primary">Escape</button>
+              <button type="button" id="unescape-btn" class="btn btn-secondary">Unescape</button>
+              <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+            </div>
+            <p id="file-message" class="file-status" role="status" aria-live="polite"></p>
+            <p id="status-message" class="status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="panel" aria-labelledby="output-heading">
+            <h2 id="output-heading">Escape or unescape result</h2>
+            <label class="editor-label" for="text-output">JSON string or decoded text</label>
+            <textarea
+              id="text-output"
+              class="editor output"
+              readonly
+              spellcheck="false"
+              wrap="off"
+              aria-label="JSON string or decoded text"
+              placeholder="Escaped or unescaped text appears here."
+            ></textarea>
+            <div class="actions" role="group" aria-label="Output actions">
+              <button type="button" id="copy-btn" class="btn btn-secondary">Copy output</button>
+              <button type="button" id="download-btn" class="btn btn-secondary">Download output</button>
+            </div>
+          </section>
+        </div>
+
+                <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-viewer/" data-transfer-source="text-input">Open this JSON in Tree Viewer →</a>
+          <a href="/json-to-yaml/" data-transfer-source="text-input">Convert to YAML →</a>
+          <a href="/json-to-csv/" data-transfer-source="text-input">Flatten to CSV →</a>
+          <a href="/json-to-typescript/" data-transfer-source="text-input">Generate TypeScript →</a>
+        </nav>
+                <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="escape-ref-heading">
+          <h2 id="escape-ref-heading">JSON Escape Characters Reference Table</h2>
+          <p>
+            These are the escapes inside a JSON string. Escape writes them.
+            Unescape reads one quoted JSON string and turns them back into characters.
+          </p>
+          <div class="table-wrap">
+            <table class="comparison">
+              <caption>JSON string escapes. This page does not decode URL encoding or HTML entities.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Escape</th>
+                  <th scope="col">Character</th>
+                  <th scope="col">In a JSON string</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>\"</code></th>
+                  <td>Double quote</td>
+                  <td><code>"say \"hi\""</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\\</code></th>
+                  <td>Backslash</td>
+                  <td><code>"C:\\Users\\Ali"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\n</code></th>
+                  <td>Line feed</td>
+                  <td><code>"Line 1\nLine 2"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\r</code></th>
+                  <td>Carriage return</td>
+                  <td><code>"a\rb"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\t</code></th>
+                  <td>Tab</td>
+                  <td><code>"a\tb"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\b</code></th>
+                  <td>Backspace</td>
+                  <td><code>"a\bb"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\f</code></th>
+                  <td>Form feed</td>
+                  <td><code>"a\fb"</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>\uXXXX</code></th>
+                  <td>Four hex digits for one code unit</td>
+                  <td><code>"\u6771\u4eac"</code> is 東京</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Unescape a double-encoded API or log string</h3>
+          <p>
+            Logs and some API fields store JSON text inside a JSON string, then escape that string again.
+            Paste the outer quoted value and choose Unescape once.
+            If the result is still a quoted string, paste it and choose Unescape again.
+            Each click removes one level. The result is text, not a parsed object.
+          </p>
+          <p>Before, double-encoded</p>
+          <pre class="json-example"><code>"\"{\\\"name\\\":\\\"Ali\\\"}\""</code></pre>
+          <p>After one Unescape</p>
+          <pre class="json-example"><code>"{\"name\":\"Ali\"}"</code></pre>
+          <p>After a second Unescape</p>
+          <pre class="json-example"><code>{"name":"Ali"}</code></pre>
+          <h3>Escape multi-line text or HTML for a JSON payload</h3>
+          <p>
+            Paste the raw text and choose Escape. Quotes and line breaks become JSON escapes, and the output includes the surrounding double quotes.
+            Copy that string into a JSON field.
+          </p>
+          <p>Before</p>
+          <pre class="json-example"><code>&lt;div class="note"&gt;
+Hi
+&lt;/div&gt;</code></pre>
+          <p>After Escape</p>
+          <pre class="json-example"><code>"&lt;div class=\"note\"&gt;\nHi\n&lt;/div&gt;"</code></pre>
+        </section>
+
+        <section class="how-to-section" aria-labelledby="related-escape-heading">
+          <h2 id="related-escape-heading">Repair or format the JSON next</h2>
+          <div class="step-grid">
+            <article class="step-card">
+              <h3><a href="/fix-trailing-comma-json/">JSON Repair / Fixer</a></h3>
+              <p>
+                Repair trailing commas, comments, single quotes, and unquoted keys, then escape or unescape the result.
+              </p>
+            </article>
+            <article class="step-card">
+              <h3><a href="/">JSON Formatter</a></h3>
+              <p>
+                Beautify or minify a JSON document. This page only escapes or unescapes one string.
+              </p>
+            </article>
+          </div>
+        </section>
+<section class="info-section" aria-labelledby="what-heading">
+          <h2 id="what-heading">What JSON String Escaping Does</h2>
+          <p>
+            JSON string escaping makes quotes, backslashes, and line breaks safe inside a
+            JSON string. Use this JSON escape online tool to convert plain text into a valid
+            JSON string, or unescape an encoded JSON string back into readable text.
+            This tool handles string escaping, not JSON object formatting.
+            To format or beautify a JSON object, use the
+            <a href="/">JSON Beautifier</a>.
+            The result is a JSON string escape, not URL encoding and not HTML encoding.
+          </p>
+          <p>
+            Escape reads the input as raw text. If you paste an already escaped string and
+            choose Escape again, the quotes and backslashes are escaped a second time.
+            Use Unescape to reverse one level.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="when-unescape-heading">
+          <h2 id="when-unescape-heading">When Should You Unescape a JSON String?</h2>
+          <p>
+            Use Unescape when you have copied one quoted JSON string, not a bare object.
+            Logs, stack traces, and some API fields often store a message as a JSON string,
+            so the paste still shows <code>\n</code> and <code>\"</code> instead of a real
+            newline or quote.
+          </p>
+          <p>
+            Unescape converts those sequences back into readable text. If the string contains
+            serialized object text, for example <code>"{\"name\":\"Ali\"}"</code>, the output
+            is <code>{"name":"Ali"}</code>. That output is plain text. It is not a parsed
+            JSON object and not a formatted tree. A bare <code>{"name":"Ali"}</code> is rejected.
+          </p>
+          <p>
+            JSON unescaping is different from URL decoding, HTML entity decoding, and JSON
+            beautifying. Those tools change percent-encoding, entities, or object indentation.
+            This page only decodes one JSON string.
+          </p>
+        </section>
+
+        <section class="how-to-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How to Escape and Unescape JSON</h2>
+          <div class="step-grid">
+            <article class="step-card">
+              <h3>Step 1: Add text</h3>
+              <p>Paste raw text to escape, or one quoted JSON string to unescape.</p>
+              <p>
+                Open Text/JSON File accepts .txt and .json files up to 5 MiB and fills the input box.
+                Opening a file does not Escape or Unescape.
+                A rejected file leaves the current text unchanged.
+              </p>
+            </article>
+            <article class="step-card">
+              <h3>Step 2: Choose an action</h3>
+              <p>Choose Escape or Unescape. The status line reports success or the problem.</p>
+            </article>
+            <article class="step-card">
+              <h3>Step 3: Read the output</h3>
+              <p>Escaped output includes the surrounding double quotes. Unescape removes them.</p>
+            </article>
+            <article class="step-card">
+              <h3>Step 4: Copy, download, or clear</h3>
+              <p>
+                Copy output and Download output use the last successful conversion.
+                Neither button converts the current input.
+                Editing the input leaves the previous output visible, but that result is no longer valid.
+                Choose Escape or Unescape again before Copy or Download will work.
+              </p>
+              <p>
+                After Escape, Download output saves json-escaped.txt.
+                After Unescape, it saves json-unescaped.txt.
+                Clear empties both boxes.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">JSON Escape Examples</h2>
+          <h3>Quotes and backslashes</h3>
+          <p>Raw input</p>
+          <pre class="json-example"><code>say "hi"</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"say \"hi\""</code></pre>
+          <p>Raw input</p>
+          <pre class="json-example"><code>a\b</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"a\\b"</code></pre>
+          <h3>Escaping the result again</h3>
+          <p>The second Escape treats the first result as raw text, so the quotes and backslashes are escaped again.</p>
+          <p>Raw input</p>
+          <pre class="json-example"><code>"say \"hi\""</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"\"say \\\"hi\\\"\""</code></pre>
+          <h3>A JSON document</h3>
+          <p>
+            Escape treats this document as raw text. It does not parse or reformat it.
+            The result is a JSON string literal, and the surrounding double quotes are part of the output.
+            Unescape accepts that escaped string and returns the original text.
+            A bare JSON object is not accepted by Unescape.
+          </p>
+          <p>Raw input</p>
+          <pre class="json-example"><code>{"name":"Ali"}</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"{\"name\":\"Ali\"}"</code></pre>
+          <h3>Line breaks and Unicode</h3>
+          <p>
+            A newline becomes <code>\n</code>, a tab becomes <code>\t</code>, and a carriage return becomes <code>\r</code>.
+            Backspace becomes <code>\b</code> and form feed becomes <code>\f</code>.
+            Other control characters may be written with <code>\u00XX</code> notation.
+            Characters such as 東京 and emoji stay as themselves.
+            The line separators U+2028 and U+2029 are written as <code>\u2028</code> and <code>\u2029</code>.
+          </p>
+          <p>Raw input, with a newline between the lines</p>
+          <pre class="json-example"><code>Line 1&#10;Line 2</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"Line 1\nLine 2"</code></pre>
+          <p>Raw input, with a tab between the letters</p>
+          <pre class="json-example"><code>a&#9;b</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"a\tb"</code></pre>
+          <p>Raw input, with a carriage return between the letters</p>
+          <pre class="json-example"><code>a&#13;b</code></pre>
+          <p>Escaped output</p>
+          <pre class="json-example"><code>"a\rb"</code></pre>
+          <p>
+            Browser text boxes may normalize carriage returns to line feeds.
+            When this happens, a carriage return entered in the text box is escaped as <code>\n</code> rather than <code>\r</code>.
+          </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="unescape-examples-heading">
+          <h2 id="unescape-examples-heading">JSON Unescape Examples</h2>
+          <p>
+            Paste one quoted JSON string to unescape JSON online.
+            Unescape accepts that string, including the surrounding double quotes, and returns the text inside them.
+            A bare JSON object is not accepted.
+          </p>
+          <h3>Quotes and backslashes</h3>
+          <p>Escaped input</p>
+          <pre class="json-example"><code>"C:\\Users\\Ali said \"hi\""</code></pre>
+          <p>Unescaped output</p>
+          <pre class="json-example"><code>C:\Users\Ali said "hi"</code></pre>
+          <h3>Newline and tab</h3>
+          <p>Escaped input</p>
+          <pre class="json-example"><code>"Line 1\n\ta"</code></pre>
+          <p>Unescaped output, with a newline and then a tab</p>
+          <pre class="json-example"><code>Line 1&#10;&#9;a</code></pre>
+          <h3>Unicode escapes</h3>
+          <p>Escaped input</p>
+          <pre class="json-example"><code>"Tokyo \u6771\u4eac"</code></pre>
+          <p>Unescaped output</p>
+          <pre class="json-example"><code>Tokyo 東京</code></pre>
+          <h3>A quoted JSON object</h3>
+          <p>
+            The input is one JSON string whose text is an object.
+            Unescape returns that text. It does not parse the object.
+          </p>
+          <p>Escaped input</p>
+          <pre class="json-example"><code>"{\"name\":\"Ali\"}"</code></pre>
+          <p>Unescaped output</p>
+          <pre class="json-example"><code>{"name":"Ali"}</code></pre>
+        </section>
+
+        <section class="info-section" aria-labelledby="errors-heading">
+          <h2 id="errors-heading">Invalid Escape Sequences</h2>
+          <p>
+            Unescape accepts one JSON string, including the surrounding double quotes.
+            Whitespace around that string is allowed. Text after the closing quote is rejected.
+          </p>
+          <p>
+            <code>\x41</code>, <code>\a</code>, a short <code>\u12</code>, and an unpaired
+            <code>\uD800</code> are rejected. An object, array, number, boolean, or null is
+            rejected. The output box is cleared when conversion stops.
+          </p>
+          <p>
+            Escape and Unescape both stop when the input is longer than 2,000,000 characters. The text is not shortened.
+          </p>
+          <p>
+            A file larger than 5 MiB is rejected before it loads.
+            Pasted text is not subject to that file-upload size limit.
+            Conversion still uses the 2,000,000-character limit above.
+          </p>
+        </section>
+
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <h3>Does this tool upload my text?</h3>
+          <p>No. Escape, unescape, copy, opening a local file, and downloading the generated text all run in your browser.</p>
+          <h3>Is this a string unescape tool?</h3>
+          <p>
+            Yes, for one quoted JSON string. It decodes escaped quotes, backslashes, newlines, tabs, and Unicode escapes such as <code>\u6771</code>.
+            This string unescape does not decode URL percent-encoding such as <code>%20</code>, or HTML entities such as <code>&amp;quot;</code>.
+          </p>
+          <h3>Do the results include quotation marks?</h3>
+          <p>Escape adds the surrounding double quotes. Unescape requires those quotes and returns the text inside them.</p>
+          <h3>How do I unescape JSON online?</h3>
+          <p>
+            Paste one JSON string, including the surrounding double quotes, and choose Unescape.
+            The output is the text inside the string. Parsing and copy run in your browser.
+          </p>
+          <h3>How do I unescape a double-encoded JSON string?</h3>
+          <p>
+            Paste the outer quoted string and choose Unescape.
+            That removes one encoding level and returns the text inside the string.
+            If that text is still a quoted JSON string, paste it into the input and choose Unescape again.
+            Each click decodes one level.
+            A bare object, array, number, true, false, or null is rejected.
+          </p>
+          <h3>Why does JSON unescape fail?</h3>
+          <p>
+            Unescape accepts one quoted JSON string.
+            A bare object, array, number, true, false, or null is rejected, and the output is cleared.
+            A missing quote, an invalid escape such as <code>\x41</code>, or text after the closing quote also stops the conversion.
+            Unpaired Unicode surrogates are rejected on Escape and Unescape.
+          </p>
+          <h3>Why is the old output still visible after I edited the input?</h3>
+          <p>
+            Editing the input does not clear the output box.
+            That previous result is no longer valid for Copy output or Download output.
+            Choose Escape or Unescape again.
+          </p>
+          <h3>What file does Download output save?</h3>
+          <p>
+            After Escape, Download output saves json-escaped.txt.
+            After Unescape, it saves json-unescaped.txt.
+            The file contains the last successful conversion.
+          </p>
+          <h3>Where can I format the JSON first?</h3>
+          <p>
+            Use the <a href="/">JSON Beautifier</a> to format a document, the
+            <a href="/json-viewer/">JSON Viewer</a> to inspect a tree, or the
+            <a href="/json-to-csv/">JSON to CSV</a> and
+            <a href="/json-to-yaml/">JSON to YAML</a> tools when you need another format.
+            If your source data is YAML, use the
+            <a href="/yaml-to-json/">YAML to JSON converter</a>
+            to convert it into JSON first.
+          </p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article>
+<article class="step-card"><h3><a href="/jwt-decoder/">JWT Decoder</a></h3><p>Decode a JWT header and payload locally. The token is not uploaded.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+
+      <footer class="footer">
+        Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/" aria-current="page">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/nav.js" defer></script>
+    <script src="/consent.js" defer></script>
+    <script src="script.js" defer></script>
+      <script src="/transfer.js" defer></script>
+  </body>
+</html>

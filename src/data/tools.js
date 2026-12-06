@@ -1,0 +1,398 @@
+/**
+ * Single source of truth for JSONForgeKit tools, guides, and site pages.
+ * Node CommonJS, because this static site has no TypeScript compiler.
+ * Titles are the visible strings (30–60). Descriptions are the meta strings (120–160).
+ */
+
+const SITE = "https://jsonforgekit.com";
+
+const tools = [
+  {
+    url: "/",
+    file: "index.html",
+    name: "JSON Formatter",
+    primaryQuery: "json formatter",
+    title: "JSON Formatter Online - Beautify, Minify, Fix Free",
+    description: "Beautify, minify, validate, and auto-fix JSON in your browser. Errors include the line and column. 100% client-side, no upload.",
+    summary: "Beautify, minify, validate, and auto-fix JSON without uploading it.",
+    group: "Format & Validate",
+    kind: "home",
+    relatedUrls: ["/json-validator/", "/json-minifier/", "/json-pretty-print/", "/json-viewer/", "/json-to-csv/"]
+  },
+  {
+    url: "/json-validator/",
+    file: "json-validator/index.html",
+    name: "JSON Validator",
+    primaryQuery: "json validator",
+    title: "JSON Validator Online - Check Syntax & Line Errors Free",
+    description: "Validate JSON syntax instantly in your browser with exact line and column error reporting. 100% client-side, no upload required.",
+    summary: "Check JSON syntax and report the line and column of the first error.",
+    group: "Format & Validate",
+    kind: "tool",
+    preset: "validate",
+    ogImage: "https://jsonforgekit.com/og/json-validator.png",
+    ogImageAlt: "JSON Validator. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-pretty-print/", "/json-minifier/", "/json-parse-error-unexpected-token/", "/fix-trailing-comma-json/"]
+  },
+  {
+    url: "/json-minifier/",
+    file: "json-minifier/index.html",
+    name: "JSON Minifier",
+    primaryQuery: "json minifier",
+    title: "JSON Minifier Online - Compress & Strip Whitespace Free",
+    description: "Minify and compress JSON strings in your browser while showing exact byte and percentage savings. 100% private, no upload.",
+    summary: "Strip insignificant whitespace and show the exact byte change.",
+    group: "Format & Validate",
+    kind: "tool",
+    preset: "minify",
+    ogImage: "https://jsonforgekit.com/og/json-minifier.png",
+    ogImageAlt: "JSON Minifier. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-pretty-print/", "/json-validator/", "/json-escape-unescape/"]
+  },
+  {
+    url: "/json-pretty-print/",
+    file: "json-pretty-print/index.html",
+    name: "JSON Pretty Print",
+    primaryQuery: "json pretty print",
+    title: "JSON Pretty Print Online - Beautify & Indent JSON Free",
+    description: "Pretty print minified or messy JSON with 2-space, 4-space, or tab indentation in your browser. Fast, private, no upload.",
+    summary: "Indent minified JSON with two spaces, four spaces, or a tab.",
+    group: "Format & Validate",
+    kind: "tool",
+    preset: "beautify",
+    ogImage: "https://jsonforgekit.com/og/json-pretty-print.png",
+    ogImageAlt: "JSON Pretty Print. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-validator/", "/sort-json-keys-alphabetically/", "/json-viewer/", "/json-minifier/"]
+  },
+  {
+    url: "/json-viewer/",
+    file: "json-viewer/index.html",
+    name: "JSON Viewer",
+    primaryQuery: "json viewer",
+    title: "JSON Viewer Online - Expand, Search, and Copy Paths",
+    description: "Open JSON as an expandable tree, search keys and values, and copy a path. The tree is built in your browser. Nothing is uploaded.",
+    summary: "Inspect JSON as an expandable tree and copy a path.",
+    group: "Format & Validate",
+    kind: "tool",
+    relatedUrls: ["/", "/json-pretty-print/", "/json-diff/", "/json-to-csv/"]
+  },
+  {
+    url: "/sort-json-keys-alphabetically/",
+    file: "sort-json-keys-alphabetically/index.html",
+    name: "Sort JSON Keys",
+    primaryQuery: "sort json keys alphabetically",
+    title: "Sort JSON Keys Alphabetically in Your Browser",
+    description: "Sort nested JSON object keys A to Z or Z to A in your browser, then copy the result. Arrays keep their order. Nothing is uploaded.",
+    summary: "Sort object keys alphabetically without uploading the JSON.",
+    group: "Format & Validate",
+    kind: "tool",
+    relatedUrls: ["/json-pretty-print/", "/", "/json-viewer/", "/json-diff/"]
+  },
+  {
+    url: "/remove-comments-from-json/",
+    file: "remove-comments-from-json/index.html",
+    name: "Remove Comments from JSON",
+    primaryQuery: "remove comments from json",
+    title: "Remove Comments from JSON - JSONC to JSON Free",
+    description: "Strip // and /* */ comments from JSONC in your browser and write strict JSON. Comments inside strings stay. Nothing is uploaded.",
+    summary: "Turn JSONC into strict JSON by removing comments in the browser.",
+    group: "Format & Validate",
+    kind: "tool",
+    relatedUrls: ["/fix-trailing-comma-json/", "/json-validator/", "/json-single-quotes-to-double-quotes/", "/"]
+  },
+  {
+    url: "/json-single-quotes-to-double-quotes/",
+    file: "json-single-quotes-to-double-quotes/index.html",
+    name: "Single Quotes to Double Quotes",
+    primaryQuery: "single quotes to double quotes json",
+    title: "Single Quotes to Double Quotes for JSON Online",
+    description: "Convert single-quoted keys and strings into double-quoted JSON in your browser. The repair stays on this page. Nothing is uploaded.",
+    summary: "Rewrite single-quoted keys and strings as strict JSON.",
+    group: "Format & Validate",
+    kind: "tool",
+    relatedUrls: ["/fix-trailing-comma-json/", "/json-validator/", "/remove-comments-from-json/", "/"]
+  },
+  {
+    url: "/fix-trailing-comma-json/",
+    file: "fix-trailing-comma-json/index.html",
+    name: "Fix Trailing Commas in JSON",
+    primaryQuery: "fix trailing comma json",
+    title: "Fix Trailing Commas in JSON - Repair Syntax Free",
+    description: "Remove trailing commas from JSON objects and arrays in your browser, then validate the repair. The text is not uploaded.",
+    summary: "Repair trailing commas and check the JSON in the browser.",
+    group: "Format & Validate",
+    kind: "tool",
+    relatedUrls: ["/json-validator/", "/json-parse-error-unexpected-token/", "/", "/json-single-quotes-to-double-quotes/"]
+  },
+  {
+    url: "/json-to-csv/",
+    file: "json-to-csv/index.html",
+    name: "JSON to CSV",
+    primaryQuery: "json to csv converter",
+    title: "JSON to CSV Converter - Flatten Nested JSON Free",
+    description: "Convert nested JSON to CSV in your browser. Objects become dotted columns, then you preview and download the file. Nothing is uploaded.",
+    summary: "Flatten nested JSON into CSV rows and download the file.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/", "/json-to-yaml/", "/json-to-html-table/", "/json-viewer/"]
+  },
+  {
+    url: "/json-to-yaml/",
+    file: "json-to-yaml/index.html",
+    name: "JSON to YAML",
+    primaryQuery: "json to yml online",
+    title: "JSON to YAML Converter - Write YML in the Browser",
+    description: "Convert JSON into YAML or YML in your browser, with core-schema quoting for yes, no, on, and off. Copy or download. Nothing is uploaded.",
+    summary: "Write a YAML or YML document from JSON in the browser.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/yaml-to-json/", "/", "/json-to-csv/", "/json-to-xml/"]
+  },
+  {
+    url: "/yaml-to-json/",
+    file: "yaml-to-json/index.html",
+    name: "YAML to JSON",
+    primaryQuery: "yaml to json",
+    title: "YAML to JSON Converter - Turn YML into JSON Free",
+    description: "Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded.",
+    summary: "Convert YAML or YML into JSON without uploading the file.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/json-to-yaml/", "/", "/json-pretty-print/", "/json-validator/"]
+  },
+  {
+    url: "/json-to-xml/",
+    file: "json-to-xml/index.html",
+    name: "JSON to XML",
+    primaryQuery: "json to xml",
+    title: "JSON to XML Converter - Build XML from JSON Free",
+    description: "Convert JSON into indented XML in your browser, then copy or download the document. Parsing and conversion stay local. Nothing is uploaded.",
+    summary: "Convert JSON into indented XML and download the document.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/", "/json-to-html-table/", "/json-to-yaml/", "/json-to-csv/"]
+  },
+  {
+    url: "/json-to-html-table/",
+    file: "json-to-html-table/index.html",
+    name: "JSON to HTML Table",
+    primaryQuery: "json to html table",
+    title: "JSON to HTML Table - Convert JSON Arrays to HTML",
+    description: "Convert a JSON array of objects into an HTML table in your browser, then copy or download the markup. Nothing is uploaded.",
+    summary: "Turn a JSON array of objects into HTML table markup.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/json-to-csv/", "/", "/json-to-xml/", "/json-viewer/"]
+  },
+  {
+    url: "/json-to-typescript/",
+    file: "json-to-typescript/index.html",
+    name: "JSON to TypeScript",
+    primaryQuery: "json to typescript",
+    title: "JSON to TypeScript - Generate Interfaces and Zod",
+    description: "Generate TypeScript interfaces from one JSON value in your browser, with an optional Zod schema. The sample is not uploaded.",
+    summary: "Generate TypeScript interfaces from a JSON value in the browser.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/json-to-zod-schema/", "/", "/json-pretty-print/", "/json-viewer/"]
+  },
+  {
+    url: "/json-to-zod-schema/",
+    file: "json-to-zod-schema/index.html",
+    name: "JSON to Zod",
+    primaryQuery: "json to zod schema",
+    title: "JSON to Zod Schema - Generate Zod from JSON Free",
+    description: "Generate a Zod schema from one JSON value in your browser, then copy the result. Inference runs locally. Nothing is uploaded.",
+    summary: "Infer a Zod schema from one JSON value without uploading it.",
+    group: "Convert",
+    kind: "tool",
+    relatedUrls: ["/json-to-typescript/", "/", "/json-pretty-print/", "/json-validator/"]
+  },
+  {
+    url: "/json-diff/",
+    file: "json-diff/index.html",
+    name: "JSON Diff",
+    primaryQuery: "json diff online",
+    title: "JSON Diff Online - Compare Two JSON Values Free",
+    description: "Compare two JSON values in your browser and highlight added, removed, and changed paths. Both sides stay on this page. Nothing is uploaded.",
+    summary: "Highlight added, removed, and changed paths between two JSON values.",
+    group: "Compare & Inspect",
+    kind: "tool",
+    relatedUrls: ["/compare-two-json-files-online/", "/json-viewer/", "/", "/json-pretty-print/"]
+  },
+  {
+    url: "/compare-two-json-files-online/",
+    file: "compare-two-json-files-online/index.html",
+    name: "Compare Two JSON Files",
+    primaryQuery: "compare two json files",
+    title: "Compare Two JSON Files Online in Your Browser",
+    description: "Compare two JSON files side by side in your browser and read the structural difference. Files are read locally. Nothing is uploaded.",
+    summary: "Compare two local JSON files and read the structural difference.",
+    group: "Compare & Inspect",
+    kind: "tool",
+    relatedUrls: ["/json-diff/", "/json-viewer/", "/", "/json-pretty-print/"]
+  },
+  {
+    url: "/json-escape-unescape/",
+    file: "json-escape-unescape/index.html",
+    name: "JSON Escape and Unescape",
+    primaryQuery: "unescape json",
+    title: "JSON Escape and Unescape - Encode or Decode Strings",
+    description: "Escape text as a JSON string or unescape one quoted JSON string in your browser. Each unescape removes one level. Nothing is uploaded.",
+    summary: "Escape plain text or unescape one quoted JSON string locally.",
+    group: "Developer Utilities",
+    kind: "tool",
+    relatedUrls: ["/", "/json-validator/", "/json-pretty-print/", "/jwt-decoder/"]
+  },
+  {
+    url: "/jwt-decoder/",
+    file: "jwt-decoder/index.html",
+    name: "JWT Decoder",
+    primaryQuery: "jwt decoder",
+    title: "JWT Decoder Online - Read Header and Payload Locally",
+    description: "Decode a JWT header and payload in your browser and read the exp time. The signature is not verified here. The token is not uploaded.",
+    summary: "Decode a JWT header and payload locally. The token is not uploaded.",
+    group: "Developer Utilities",
+    kind: "tool",
+    relatedUrls: ["/", "/json-escape-unescape/", "/json-viewer/", "/json-validator/"]
+  },
+  {
+    url: "/jsonlint-alternative/",
+    file: "jsonlint-alternative/index.html",
+    name: "JSONLint Alternative",
+    primaryQuery: "jsonlint alternative",
+    title: "JSONLint Alternative - Format JSON without Upload",
+    description: "Use JSONForgeKit as a JSONLint alternative to format, view, and convert JSON in your browser. There is no upload and no account.",
+    summary: "Format, view, and convert JSON in the browser instead of uploading it.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    relatedUrls: ["/", "/json-validator/", "/jsonformatter-org-alternative/", "/json-pretty-print/"]
+  },
+  {
+    url: "/jsonformatter-org-alternative/",
+    file: "jsonformatter-org-alternative/index.html",
+    name: "JSONFormatter.org Alternative",
+    primaryQuery: "jsonformatter.org alternative",
+    title: "JSONFormatter.org Alternative - Private JSON Formatter",
+    description: "Format JSON in your browser as an alternative to JSONFormatter.org. Validation, minify, and repair stay on the page. Nothing is uploaded.",
+    summary: "Format and repair JSON locally instead of sending it to another site.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    relatedUrls: ["/", "/jsonlint-alternative/", "/json-pretty-print/", "/json-validator/"]
+  },
+  {
+    url: "/json-parse-error-unexpected-token/",
+    file: "json-parse-error-unexpected-token/index.html",
+    name: "Fix JSON.parse Unexpected Token",
+    primaryQuery: "json.parse unexpected token",
+    title: "Fix JSON.parse Unexpected Token Errors Online",
+    description: "Find the line and column behind a JSON.parse unexpected token error and repair common causes in your browser. Nothing is uploaded.",
+    summary: "Locate an unexpected-token parse error and repair the JSON locally.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    relatedUrls: ["/json-validator/", "/fix-trailing-comma-json/", "/remove-comments-from-json/", "/"]
+  },
+  {
+    url: "/tools/",
+    file: "tools/index.html",
+    name: "All JSON Tools",
+    primaryQuery: "json tools",
+    title: "All JSON Tools, Free and In-Browser",
+    description: "Browse every free JSONForgeKit tool and guide. Format, convert, compare, and decode JSON in your browser. Nothing you paste is uploaded.",
+    summary: "Every JSONForgeKit tool and guide, grouped for browsing.",
+    group: null,
+    kind: "hub",
+    ogImage: "https://jsonforgekit.com/og/tools.png",
+    ogImageAlt: "All JSON Tools. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-validator/", "/json-to-csv/", "/json-escape-unescape/", "/json-viewer/"]
+  },
+  {
+    url: "/about/",
+    file: "about/index.html",
+    name: "About JSONForgeKit",
+    primaryQuery: "about jsonforgekit",
+    title: "About JSONForgeKit - In-Browser JSON Tools",
+    description: "JSONForgeKit formats, views, compares, and converts JSON in the browser. There is no account and no upload. Read what the tools do here.",
+    summary: "What JSONForgeKit is and which tools run only in the browser.",
+    group: null,
+    kind: "info",
+    relatedUrls: ["/", "/tools/", "/privacy/", "/contact/"]
+  },
+  {
+    url: "/privacy/",
+    file: "privacy/index.html",
+    name: "Privacy Policy",
+    primaryQuery: "jsonforgekit privacy",
+    title: "JSONForgeKit Privacy Policy - Data Stays in Browser",
+    description: "Read how JSONForgeKit keeps pasted JSON in your browser, how analytics consent works, and why advertising storage stays off until you choose.",
+    summary: "How pasted JSON stays in the browser and how consent works.",
+    group: null,
+    kind: "info",
+    relatedUrls: ["/", "/tools/", "/about/", "/contact/"]
+  },
+  {
+    url: "/contact/",
+    file: "contact/index.html",
+    name: "Contact JSONForgeKit",
+    primaryQuery: "contact jsonforgekit",
+    title: "Contact JSONForgeKit - Questions about the Tools",
+    description: "Contact JSONForgeKit about the in-browser JSON tools. Do not send secrets or live tokens. The tools themselves never upload what you paste.",
+    summary: "How to reach JSONForgeKit without sending secrets through a tool.",
+    group: null,
+    kind: "info",
+    relatedUrls: ["/", "/tools/", "/about/", "/privacy/"]
+  }
+];
+
+const GROUPS = [
+  "Format & Validate",
+  "Convert",
+  "Compare & Inspect",
+  "Developer Utilities",
+  "Guides & Comparisons"
+];
+
+function byUrl(url) {
+  return tools.find(function (tool) { return tool.url === url; });
+}
+
+function canonicalUrl(url) {
+  if (url === "/") return SITE + "/";
+  return SITE + url;
+}
+
+function assertCatalog() {
+  const titles = new Set();
+  const descriptions = new Set();
+  const errors = [];
+  tools.forEach(function (tool) {
+    if (tool.title.length < 30 || tool.title.length > 60) {
+      errors.push(tool.url + " title " + tool.title.length + ": " + tool.title);
+    }
+    if (tool.description.length < 120 || tool.description.length > 160) {
+      errors.push(tool.url + " description " + tool.description.length + ": " + tool.description);
+    }
+    if (titles.has(tool.title)) errors.push("duplicate title " + tool.title);
+    if (descriptions.has(tool.description)) errors.push("duplicate description " + tool.url);
+    titles.add(tool.title);
+    descriptions.add(tool.description);
+    if (!tool.relatedUrls || tool.relatedUrls.length < 3 || tool.relatedUrls.length > 5) {
+      errors.push(tool.url + " relatedUrls count");
+    }
+    tool.relatedUrls.forEach(function (href) {
+      if (!byUrl(href)) errors.push(tool.url + " missing related " + href);
+    });
+  });
+  if (errors.length) {
+    throw new Error(errors.join("\n"));
+  }
+}
+
+module.exports = {
+  SITE: SITE,
+  tools: tools,
+  GROUPS: GROUPS,
+  byUrl: byUrl,
+  canonicalUrl: canonicalUrl,
+  assertCatalog: assertCatalog
+};
