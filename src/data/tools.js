@@ -77,6 +77,20 @@ const tools = [
     relatedUrls: ["/", "/json-pretty-print/", "/json-diff/", "/json-to-csv/"]
   },
   {
+    url: "/jsonpath-tester/",
+    file: "jsonpath-tester/index.html",
+    name: "JSONPath Tester",
+    primaryQuery: "jsonpath tester",
+    title: "JSONPath Tester Online - Evaluate Expressions",
+    description: "Test JSONPath expressions against your JSON and see every match live. Free, runs in your browser, and nothing is uploaded.",
+    summary: "Test a JSONPath expression and list every matching value.",
+    group: "Format & Validate",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/jsonpath-tester.png",
+    ogImageAlt: "JSONPath Tester. No upload, 100% in-browser.",
+    relatedUrls: ["/json-viewer/", "/", "/json-validator/", "/json-pretty-print/"]
+  },
+  {
     url: "/sort-json-keys-alphabetically/",
     file: "sort-json-keys-alphabetically/index.html",
     name: "Sort JSON Keys",
