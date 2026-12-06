@@ -253,6 +253,20 @@ const tools = [
     relatedUrls: ["/json-to-zod-schema/", "/", "/json-pretty-print/", "/json-viewer/"]
   },
   {
+    url: "/json-to-python/",
+    file: "json-to-python/index.html",
+    name: "JSON to Python",
+    primaryQuery: "json to python",
+    title: "JSON to Python Converter - Dataclass, Pydantic & TypedDict",
+    description: "Convert JSON to Python dataclasses, Pydantic v2 BaseModel, or TypedDict classes in your browser. Free, instant, and nothing is uploaded.",
+    summary: "Generate a Pydantic model, dataclass, or TypedDict from one JSON value.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/json-to-python.png",
+    ogImageAlt: "JSON to Python. No upload, 100% in-browser.",
+    relatedUrls: ["/json-to-typescript/", "/json-to-zod-schema/", "/json-validator/", "/json-pretty-print/"]
+  },
+  {
     url: "/json-to-zod-schema/",
     file: "json-to-zod-schema/index.html",
     name: "JSON to Zod",

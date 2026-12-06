@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON to Python Converter - Dataclass, Pydantic &amp; TypedDict</title>
+    <meta name="description" content="Convert JSON to Python dataclasses, Pydantic v2 BaseModel, or TypedDict classes in your browser. Free, instant, and nothing is uploaded." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-to-python/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON to Python Converter - Dataclass, Pydantic &amp; TypedDict" />
+    <meta property="og:description" content="Convert JSON to Python dataclasses, Pydantic v2 BaseModel, or TypedDict classes in your browser. Free, instant, and nothing is uploaded." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-to-python/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-to-python.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON to Python. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON to Python Converter - Dataclass, Pydantic &amp; TypedDict" />
+    <meta name="twitter:description" content="Convert JSON to Python dataclasses, Pydantic v2 BaseModel, or TypedDict classes in your browser. Free, instant, and nothing is uploaded." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-to-python.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON to Python",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/json-to-python/",
+  "description": "Convert JSON to Python dataclasses, Pydantic v2 BaseModel, or TypedDict classes in your browser. Free, instant, and nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON to Python",
+      "item": "https://jsonforgekit.com/json-to-python/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this JSON to Python converter upload my JSON?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing and Python generation run in this browser. The JSON is not sent to a server, and opening a local file reads it locally." }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I choose Pydantic, a dataclass, or a TypedDict?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Choose Pydantic v2 when you want validation and Field aliases for camelCase JSON. Choose a dataclass when you want a simple value object and you will map keys yourself. Choose a TypedDict when you only need a static shape for a dict. TypedDict keys are snake_case and do not keep a separate alias." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are camelCase and kebab-case keys mapped?",
+      "acceptedAnswer": { "@type": "Answer", "text": "userName becomes user_name, and kebab-case becomes kebab_case. Pydantic writes Field(alias=...) and ConfigDict(populate_by_name=True) when any field name differs. A dataclass stores the original key in field metadata. A TypedDict uses the snake_case name as the dict key." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are nulls, missing keys, and lists written?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A null value becomes Optional[T] or T | None, depending on the null style. Optional[T] needs typing.Optional. T | None needs Python 3.10 or newer. A key missing from some objects in an array becomes optional, with default None on models and dataclasses, and NotRequired on a TypedDict. Arrays become list[T]. An empty array becomes list[Any]. A mix such as 1 and A becomes list[Union[int, str]] or list[int | str]." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a JSON key is a Python keyword?",
+      "acceptedAnswer": { "@type": "Answer", "text": "class becomes class_, and from becomes from_. The trailing underscore makes a legal identifier. Pydantic keeps the original key as the alias. The same suffix is applied to dataclass fields and TypedDict keys." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limits of one JSON sample?",
+      "acceptedAnswer": { "@type": "Answer", "text": "One object marks every present key as required. Optional keys appear only when an array of objects disagrees. Dates stay str. The generator does not invent Enum classes, and it does not install pydantic. Integers larger than 2^53-1 can already change when the browser parses JSON. Each box stops at 12,000,000 characters." }
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local JSON tool</p>
+        <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/jsonpath-tester/">JSONPath Tester</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/csv-to-json/">CSV to JSON</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/xml-to-json/">XML to JSON</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-python/" aria-current="page">JSON to Python</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON to Python</span></nav>
+<!-- /generated:crumbs -->
+        <h1>JSON to Python</h1>
+        <p class="subtitle">Turn one JSON value into a Pydantic v2 model, a dataclass, or a TypedDict in this browser. Nested objects become classes. Nothing is uploaded.</p>
+      </header>
+      <main>
+        <section class="panel" aria-labelledby="options-heading">
+          <h2 id="options-heading">Python output</h2>
+          <div class="options">
+            <div class="option option-wide">
+              <label class="editor-label" for="mode">Output mode</label>
+              <select id="mode">
+                <option value="pydantic" selected>Pydantic v2 BaseModel</option>
+                <option value="dataclass">dataclass</option>
+                <option value="typeddict">TypedDict</option>
+              </select>
+            </div>
+            <div class="option">
+              <label class="editor-label" for="root-name">Root class name</label>
+              <input id="root-name" type="text" value="RootModel" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="option option-wide">
+              <label class="editor-label" for="nullable">Null style</label>
+              <select id="nullable">
+                <option value="optional" selected>Optional[T] (typing.Optional)</option>
+                <option value="union">T | None (Python 3.10+)</option>
+              </select>
+            </div>
+          </div>
+          <p id="mode-note" class="hint"></p>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy Python</button>
+            <button type="button" id="download-btn" class="btn btn-secondary">Download .py</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+            <label class="btn btn-secondary file-btn">Open .json
+              <input id="data-file" class="file-input" type="file" accept=".json,application/json,text/plain" aria-label="Open a JSON file up to 12 MB. It is read in this browser." />
+            </label>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="split">
+          <section class="panel" aria-labelledby="data-heading">
+            <h2 id="data-heading">JSON data</h2>
+            <label class="editor-label" for="json-input">Payload</label>
+            <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message">{
+  "userName": "Ada Lovelace",
+  "class": "admin",
+  "profile": {
+    "displayName": "Ada",
+    "age": null
+  },
+  "tags": ["json", "python"],
+  "scores": [10, 9.5],
+  "items": [
+    { "sku": "A1", "qty": 2 },
+    { "sku": "B2" }
+  ]
+}</textarea>
+          </section>
+          <section class="panel" aria-labelledby="python-heading">
+            <h2 id="python-heading">Python</h2>
+            <label class="editor-label" for="py-output">Generated module</label>
+            <textarea id="py-output" class="editor" readonly spellcheck="false" aria-label="Generated Python"></textarea>
+          </section>
+        </div>
+
+        <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript from this JSON</a>
+          <a href="/json-to-zod-schema/" data-transfer-source="json-input">Generate a Zod schema from this JSON</a>
+          <a href="/json-validator/" data-transfer-source="json-input">Check this JSON syntax</a>
+        </nav>
+        <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"></aside>
+
+        <section class="info-section" aria-labelledby="choose-heading">
+          <h2 id="choose-heading">When to choose Pydantic, a dataclass, or a TypedDict</h2>
+          <p>This page reads one JSON value and writes Python types for it. The work stays in the browser. It does not install packages, call a server, or fetch a schema. Pick the output mode before you copy the module, because the three results are for different jobs.</p>
+          <p>Pydantic v2 BaseModel is the mode to use when the JSON comes from an API and you want the model to validate it. A nested object becomes its own class. A camelCase or kebab-case key becomes a snake_case field, and Pydantic keeps the original key with Field(alias=...). If any field in a class needs an alias, that class also sets model_config = ConfigDict(populate_by_name=True), so both the Python name and the JSON key are accepted. You still install pydantic yourself. This page only writes the source.</p>
+          <p>A dataclass is a lightweight container. The decorator is @dataclass, and the fields are snake_case annotations such as user_name: str. When the JSON key is not already that name, the generator stores it as field(metadata={"alias": "userName"}). That metadata is a note for your own code. dataclasses.asdict does not rename the key, and the class does not parse JSON by itself. Use this mode when you want a plain object and you will load the data with your own function.</p>
+          <p>A TypedDict describes a dict, not a class you instantiate with keyword arguments. The names you see are the keys a type checker expects. They are snake_case, and TypedDict has no alias in this generator, so user_name will not match a payload key userName until you rename one of them. NotRequired marks a key that is missing from some objects in an array. Choose TypedDict when you are annotating a dict that already uses the names you want, or when you are happy to rename keys first.</p>
+          <h2 id="steps-heading">Generate the module, step by step</h2>
+          <p>Leave the output mode on Pydantic v2 BaseModel, or switch it to dataclass or TypedDict. The sentence under the menu describes only that mode. Set the root class name. The default is RootModel. A name with spaces or punctuation is turned into a class name such as OrderItem. Choose the null style. Optional[T] imports typing.Optional and works on the Python versions that already accept list[T]. T | None is the Python 3.10 union and does not import Optional.</p>
+          <p>Paste JSON into the left box, or open a local .json file. The right box updates as you type. Copy Python puts the module on the clipboard. Download .py saves a file named from the root class, such as root_model.py. The download is created in this browser. Check this JSON syntax opens the <a href="/json-validator/">JSON validator</a> when the text will not parse. Generate TypeScript from this JSON opens the <a href="/json-to-typescript/">JSON to TypeScript</a> tool with the same payload. Generate a Zod schema from this JSON opens the <a href="/json-to-zod-schema/">JSON to Zod schema</a> tool. The <a href="/">JSON formatter</a> and the <a href="/json-pretty-print/">JSON pretty print tool</a> are the places to fix indentation before you generate types.</p>
+          <h2 id="examples-heading">A real payload and the classes it produces</h2>
+          <p>This object has a camelCase name, a keyword key, a nested profile, a list of strings, a list of numbers, and an array of objects where qty is missing on the second row. age is JSON null.</p>
+          <pre class="json-example"><code>{
+  "userName": "Ada Lovelace",
+  "class": "admin",
+  "profile": { "displayName": "Ada", "age": null },
+  "tags": ["json", "python"],
+  "scores": [10, 9.5],
+  "items": [{ "sku": "A1", "qty": 2 }, { "sku": "B2" }]
+}</code></pre>
+          <p>Pydantic v2 with Optional[T] writes Profile, ItemsItem, and RootModel. userName becomes user_name with alias userName. class becomes class_ with alias class, because class is a Python keyword. tags is list[str]. scores mixes an integer and a fraction, so the element type is float and the field is list[float]. qty is missing on one row, so it is Optional[int] = None. age is present and null, so it is Optional[Any] and still required. displayName is display_name with an alias. The same payload in dataclass mode uses @dataclass and field metadata instead of Field. TypedDict mode uses the snake_case names with no alias, and qty is NotRequired[int].</p>
+          <pre class="json-example"><code>class RootModel(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    user_name: str = Field(alias="userName")
+    class_: str = Field(alias="class")
+    profile: Profile
+    tags: list[str]
+    scores: list[float]
+    items: list[ItemsItem]</code></pre>
+          <p>Switch the null style to T | None and the same age field becomes Any | None. qty becomes int | None = None. No Optional import is written. A root value that is itself an array becomes an item class plus a type alias, for example RootModel = list[RootModelItem]. A root string or number becomes an alias such as RootModel = str, with no class body.</p>
+          <h2 id="limits-heading">Browser limits and edge cases</h2>
+          <p>Each box stops at 12,000,000 characters, and a local file larger than 12,000,000 bytes is not read. Generation uses JSON.parse, so duplicate keys keep the last value, and an integer above 2^53-1 can already change before a class is written. Date-like strings stay str. The generator does not invent datetime, UUID, Enum, or Literal types from the text it sees.</p>
+          <p>A mixed array such as [1, "A"] becomes list[Union[int, str]] in the Optional style and list[int | str] in the Python 3.10 style. An empty array becomes list[Any], because there is no element to inspect. A field that is only null becomes Optional[Any] or Any | None. Booleans stay bool, including when a nearby field is numeric. One object treats every key it contains as required. A key is optional only when an array of objects includes that key on some rows and omits it on others. Two objects with the same nested shape share one class. A second class with the same name gets a numeric suffix.</p>
+          <p>Python keywords and the soft keywords match and case get a trailing underscore: class becomes class_, from becomes from_, and a key that is already a legal snake_case name is left alone. A key that starts with a digit is prefixed with field_. Pydantic records the original key in Field(alias=...). A dataclass records it in metadata. A TypedDict cannot keep both names, so the escaped snake_case name is the key a type checker will require. Patterns and comments in the JSON are not part of JSON. If the text is not valid JSON, the Python box stays empty and the status line includes the parser message. Repair the text with the <a href="/json-validator/">JSON validator</a> before generating types again.</p>
+          <h2 id="faq-heading">FAQ</h2>
+          <h3>Does this JSON to Python converter upload my JSON?</h3>
+          <p>No. Parsing and Python generation run in this browser. The JSON is not sent to a server, and opening a local file reads it locally.</p>
+          <h3>When should I choose Pydantic, a dataclass, or a TypedDict?</h3>
+          <p>Choose Pydantic v2 when you want validation and Field aliases for camelCase JSON. Choose a dataclass when you want a simple value object and you will map keys yourself. Choose a TypedDict when you only need a static shape for a dict. TypedDict keys are snake_case and do not keep a separate alias.</p>
+          <h3>How are camelCase and kebab-case keys mapped?</h3>
+          <p>userName becomes user_name, and kebab-case becomes kebab_case. Pydantic writes Field(alias=...) and ConfigDict(populate_by_name=True) when any field name differs. A dataclass stores the original key in field metadata. A TypedDict uses the snake_case name as the dict key.</p>
+          <h3>How are nulls, missing keys, and lists written?</h3>
+          <p>A null value becomes Optional[T] or T | None, depending on the null style. Optional[T] needs typing.Optional. T | None needs Python 3.10 or newer. A key missing from some objects in an array becomes optional, with default None on models and dataclasses, and NotRequired on a TypedDict. Arrays become list[T]. An empty array becomes list[Any]. A mix such as 1 and A becomes list[Union[int, str]] or list[int | str].</p>
+          <h3>What happens when a JSON key is a Python keyword?</h3>
+          <p>class becomes class_, and from becomes from_. The trailing underscore makes a legal identifier. Pydantic keeps the original key as the alias. The same suffix is applied to dataclass fields and TypedDict keys.</p>
+          <h3>What are the limits of one JSON sample?</h3>
+          <p>One object marks every present key as required. Optional keys appear only when an array of objects disagrees. Dates stay str. The generator does not invent Enum classes, and it does not install pydantic. Integers larger than 2^53-1 can already change when the browser parses JSON. Each box stops at 12,000,000 characters.</p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3><p>Generate TypeScript interfaces from a JSON value in the browser.</p></article>
+<article class="step-card"><h3><a href="/json-to-zod-schema/">JSON to Zod</a></h3><p>Infer a Zod schema from one JSON value without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+      <footer class="footer">
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+        <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-schema-validator/">JSON Schema Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/jsonpath-tester/">JSONPath Tester</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/csv-to-json/">CSV to JSON</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/xml-to-json/">XML to JSON</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-python/" aria-current="page">JSON to Python</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-to-python/python.js"></script>
+    <script src="/json-to-python/script.js"></script>
+    <script src="/transfer.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/consent.js"></script>
+  </body>
+</html>
