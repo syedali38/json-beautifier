@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>XML to JSON Converter - Free, No Upload</title>
+    <meta name="description" content="Convert XML to JSON in your browser and see how attributes and repeated elements are mapped. Free, and nothing is uploaded." />
+    <link rel="canonical" href="https://jsonforgekit.com/xml-to-json/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="XML to JSON Converter - Free, No Upload" />
+    <meta property="og:description" content="Convert XML to JSON in your browser and see how attributes and repeated elements are mapped. Free, and nothing is uploaded." />
+    <meta property="og:url" content="https://jsonforgekit.com/xml-to-json/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/xml-to-json.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="XML to JSON. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="XML to JSON Converter - Free, No Upload" />
+    <meta name="twitter:description" content="Convert XML to JSON in your browser and see how attributes and repeated elements are mapped. Free, and nothing is uploaded." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/xml-to-json.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XML to JSON",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/xml-to-json/",
+  "description": "Convert XML to JSON in your browser and see how attributes and repeated elements are mapped. Free, and nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "XML to JSON",
+      "item": "https://jsonforgekit.com/xml-to-json/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this XML to JSON converter upload my file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Parsing, attribute mapping, copy, download, and opening a local file all use the browser's built-in DOMParser. The XML is not sent to a server, and the page does not request an external DTD or entity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are XML attributes written in the JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The attribute prefix is @ when the page opens, so id=\"7\" becomes the key @id. The value stays a string. Choose None to write the same attribute as id. Attribute order follows the document. If that name matches a child element or the text key, conversion stops and asks you to change the prefix or the text key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does a child element become an array?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One child with a given name stays a string or an object. A second sibling with the same name turns that property into an array, in document order. Turn on Force an array for repeated and single elements when a lone child should already be a one-item array."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are CDATA sections and namespaces mapped?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A CDATA section is copied as characters, so a < b & c is text and is not parsed as a tag. A prefixed element keeps its qualified name, such as dc:title. A default xmlns attribute does not rename the element. It is stored as an attribute, @xmlns, and the child keeps its own name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a malformed XML error look like?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A missing end tag, a mismatched tag, or a second root element leaves the JSON panel empty. The status line shows the parser message. When the parser includes a line and column, that position is included. The document is not partly converted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I check or convert the JSON next?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Format this JSON opens the formatter, Validate this JSON reports a line and column for a syntax error, and Convert this JSON to XML uses the same @ attribute prefix and #text key. Those links keep the result in this browser tab."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local JSON tool</p>
+        <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/csv-to-json/">CSV to JSON</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/xml-to-json/" aria-current="page">XML to JSON</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">XML to JSON</span></nav>
+<!-- /generated:crumbs -->
+<h1>XML to JSON Converter</h1>
+        <p class="subtitle">Convert XML to JSON in this browser. Attributes, text, CDATA, and repeated elements stay on this page. Nothing is uploaded.</p>
+      </header>
+      <main>
+        <section class="panel" aria-labelledby="input-heading">
+          <h2 id="input-heading">XML input</h2>
+          <label class="editor-label" for="xml-input">XML to convert</label>
+          <textarea id="xml-input" class="editor" spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder="&lt;user id=&quot;7&quot;&gt;Ada&lt;/user&gt;"></textarea>
+          <div class="actions" role="group" aria-label="XML input actions">
+            <label class="btn btn-secondary file-btn">Open .xml
+              <input id="file-input" class="file-input" type="file" accept=".xml,text/xml,application/xml,text/plain" aria-label="Open an XML file up to 12 MB. It is read in this browser." />
+            </label>
+            <button type="button" id="sample-btn" class="btn btn-secondary">Load sample XML</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="options-heading">
+          <h2 id="options-heading">Conversion options</h2>
+          <div class="options">
+            <div class="option">
+              <label class="editor-label" for="attribute-prefix">Attribute prefix</label>
+              <select id="attribute-prefix">
+                <option value="@" selected>@ prefix</option>
+                <option value="">None</option>
+              </select>
+            </div>
+            <div class="option">
+              <label class="editor-label" for="text-key">Text node key</label>
+              <input id="text-key" type="text" value="#text" spellcheck="false" autocomplete="off" />
+            </div>
+            <label class="check" for="force-array">
+              <input id="force-array" type="checkbox" />
+              Force an array for repeated and single elements
+            </label>
+          </div>
+          <p class="hint">The @ prefix writes id as @id. None writes id. Text beside an attribute, or mixed with child elements, uses the text node key. One child stays a value until a sibling repeats that name, unless the array option is on.</p>
+          <div class="actions" role="group" aria-label="JSON actions">
+            <button type="button" id="convert-btn" class="btn btn-primary">Convert to JSON</button>
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
+            <button type="button" id="download-btn" class="btn btn-secondary">Download JSON</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="preview-heading">
+          <div class="preview-head">
+            <h2 id="preview-heading">JSON result</h2>
+            <p id="preview-count" class="count">No JSON yet</p>
+          </div>
+          <label class="editor-label" for="json-output">Converted JSON</label>
+          <textarea id="json-output" class="editor" readonly spellcheck="false" autocomplete="off" aria-describedby="status-message" placeholder="The JSON object appears here."></textarea>
+          <nav class="workflow" aria-label="Next steps">
+            <span class="workflow-label">Next step</span>
+            <a href="/json-formatter/" data-transfer-source="json-output">Format this JSON</a>
+            <a href="/json-validator/" data-transfer-source="json-output">Validate this JSON</a>
+            <a href="/json-to-xml/" data-transfer-source="json-output">Convert this JSON to XML</a>
+          </nav>
+        </section>
+        <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"></aside>
+
+        <section class="info-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How this XML to JSON converter works</h2>
+          <p>This page turns one XML document into one JSON object. It calls the browser's built-in DOMParser with the type text/xml. No parser library is downloaded, and the document is not posted anywhere. DOMParser builds a tree of elements, attributes, text nodes, and CDATA sections. This page walks that tree from the root and writes JSON keys in document order.</p>
+          <p>The root element is the only key of the outer object. Its name is the qualified name. A prefix and a local name stay joined with a colon, so dc:title remains dc:title. An element with no prefix uses its local name. A default xmlns attribute does not rename the element or its children. The XML declaration is not a JSON key. Comments and processing instructions are skipped, so a comment inside a text-only element does not change the string.</p>
+          <p>Attributes are copied in the order they appear. The attribute prefix is @ when the page opens, so id="7" becomes the key @id. The value stays a string, even when it looks like a number or the word true. Choose None and the same attribute is the key id. An xmlns attribute is still an attribute. In a document that declares xmlns:dc, the declaration is stored as @xmlns:dc, and the child element keeps the key dc:title. The prefix is part of the element name. It is not moved into a separate namespace object.</p>
+          <p>Text nodes and CDATA sections are joined. A CDATA section is read as characters, so the markup characters inside it stay text and are not parsed as tags. Predefined entities such as &amp;lt; and &amp;amp; are decoded by DOMParser before this page reads the text. An element that holds only text, and has no attributes, becomes a JSON string. An empty element becomes an empty string. When the element has an attribute, or it mixes text with child elements, the joined text is stored under the text node key. That key is #text unless you type another name. The element user with id="7" and the text Ada becomes an object whose keys are @id and #text.</p>
+          <p>Child elements are grouped by qualified name. One child with a given name stays a string or an object. A second sibling with the same name turns that property into an array, and the items keep document order. Turn on Force an array for repeated and single elements when a lone child should already be a one-item array. That keeps the shape stable when a feed sometimes has one row and sometimes many. Whitespace made only of spaces, tabs, and line breaks between child elements is dropped, so indentation does not become a text value. Whitespace inside a text-only element is kept. Whitespace inside a CDATA section is kept even when that parent also has child elements.</p>
+          <h2 id="steps-heading">Convert an XML file, step by step</h2>
+          <p>Paste the XML into the input, or choose Open .xml to read a local file in this browser. The file stays on this computer. Leave Attribute prefix on @ prefix when you want the same names the <a href="/json-to-xml/">JSON to XML converter</a> writes, or choose None when the attribute name should stand alone. Leave Text node key as #text, or type another key for mixed content. Leave the array option off when a single child should stay a value. Turn it on when every group of sibling elements should be an array, including a group of one. Choose Convert to JSON. Copy JSON reads the result panel. Download JSON saves converted.json as UTF-8 without a byte-order mark. Both actions use the options selected at that moment.</p>
+          <p>After the object is ready, Format this JSON opens the formatter, Validate this JSON checks syntax and reports a line and column, and Convert this JSON to XML runs the reverse mapping. Those links keep the result in this browser tab. Use the <a href="/json-pretty-print/">JSON pretty print tool</a> when you want two-space, four-space, or tab indentation, and the <a href="/json-validator/">JSON validator</a> when you only want a yes or no on the syntax.</p>
+          <h2 id="examples-heading">Real input and output</h2>
+          <p>This element has one attribute and text. With the default prefix and the default text key, the text cannot collapse to a bare string, because the attribute also has to be stored.</p>
+          <pre class="json-example"><code>&lt;user id="7"&gt;Ada&lt;/user&gt;</code></pre>
+          <pre class="json-example"><code>{
+  "user": {
+    "@id": "7",
+    "#text": "Ada"
+  }
+}</code></pre>
+          <p>Choose None and the attribute key is id. The text key stays #text. Two sibling item elements become an array. One item element stays the string a, until the array option is on, and then it is a one-item array.</p>
+          <pre class="json-example"><code>&lt;list&gt;
+  &lt;item&gt;a&lt;/item&gt;
+  &lt;item&gt;b&lt;/item&gt;
+&lt;/list&gt;</code></pre>
+          <pre class="json-example"><code>{
+  "list": {
+    "item": [
+      "a",
+      "b"
+    ]
+  }
+}</code></pre>
+          <p>A CDATA section keeps the characters that would be markup in ordinary text. The result is one string, because the element has no attributes and no child elements.</p>
+          <pre class="json-example"><code>&lt;note&gt;&lt;![CDATA[a &lt; b &amp; c]]&gt;&lt;/note&gt;</code></pre>
+          <pre class="json-example"><code>{
+  "note": "a &lt; b &amp; c"
+}</code></pre>
+          <p>Repeated elements that also have attributes become an array of objects. Each object holds @id and #text. A prefixed child keeps its qualified name, and the namespace declaration stays an attribute. A default namespace does not rename title.</p>
+          <pre class="json-example"><code>&lt;rows&gt;
+  &lt;row id="1"&gt;a&lt;/row&gt;
+  &lt;row id="2"&gt;b&lt;/row&gt;
+&lt;/rows&gt;</code></pre>
+          <pre class="json-example"><code>{
+  "rows": {
+    "row": [
+      { "@id": "1", "#text": "a" },
+      { "@id": "2", "#text": "b" }
+    ]
+  }
+}</code></pre>
+          <pre class="json-example"><code>&lt;library xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+  &lt;dc:title&gt;JSON&lt;/dc:title&gt;
+&lt;/library&gt;</code></pre>
+          <pre class="json-example"><code>{
+  "library": {
+    "@xmlns:dc": "http://purl.org/dc/elements/1.1/",
+    "dc:title": "JSON"
+  }
+}</code></pre>
+          <h2 id="limits-heading">Browser limits and edge cases</h2>
+          <p>A paste longer than 12,000,000 characters is not converted. A file larger than 12,000,000 bytes is not read. DOMParser runs on the main thread, so a very large document can make the tab wait until the tree is built. The wait stays in this browser. The converter does not make a network call, and DOMParser does not request an external DTD or an external entity. A document that depends on a remote entity fails locally instead of fetching that file.</p>
+          <p>A missing end tag, a tag that closes a different name, or a second root element is a syntax error. The JSON panel stays empty. The status line shows the parser message, and it includes the line and column when the parser provides them. The page does not return a partial object for the markup that appeared before the error. An element whose name is parsererror, and that is not the browser's own error document, is converted as data.</p>
+          <p>Names have to stay unique inside one object. If the attribute prefix is None and a child element uses the same name as an attribute, conversion stops and names the colliding key. The same stop happens when the text node key matches an attribute key or a child name. Change the prefix or the text key so the names differ. An empty text node key is rejected before parsing. Mixed content such as Hello followed by an em element keeps the space in #text and stores the child under its own key. An empty element becomes an empty string, not null and not an empty object.</p>
+          <h2 id="faq-heading">FAQ</h2>
+          <h3>Does this XML to JSON converter upload my file?</h3>
+          <p>No. Parsing, attribute mapping, copy, download, and opening a local file all use the browser's built-in DOMParser. The XML is not sent to a server, and the page does not request an external DTD or entity.</p>
+          <h3>How are XML attributes written in the JSON?</h3>
+          <p>The attribute prefix is @ when the page opens, so id="7" becomes the key @id. The value stays a string. Choose None to write the same attribute as id. Attribute order follows the document. If that name matches a child element or the text key, conversion stops and asks you to change the prefix or the text key.</p>
+          <h3>When does a child element become an array?</h3>
+          <p>One child with a given name stays a string or an object. A second sibling with the same name turns that property into an array, in document order. Turn on Force an array for repeated and single elements when a lone child should already be a one-item array.</p>
+          <h3>How are CDATA sections and namespaces mapped?</h3>
+          <p>A CDATA section is copied as characters, so a &lt; b &amp; c is text and is not parsed as a tag. A prefixed element keeps its qualified name, such as dc:title. A default xmlns attribute does not rename the element. It is stored as an attribute, @xmlns, and the child keeps its own name.</p>
+          <h3>What does a malformed XML error look like?</h3>
+          <p>A missing end tag, a mismatched tag, or a second root element leaves the JSON panel empty. The status line shows the parser message. When the parser includes a line and column, that position is included. The document is not partly converted.</p>
+          <h3>Where can I check or convert the JSON next?</h3>
+          <p>Format this JSON opens the formatter, Validate this JSON reports a line and column for a syntax error, and Convert this JSON to XML uses the same @ attribute prefix and #text key. Those links keep the result in this browser tab.</p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/json-to-xml/">JSON to XML</a></h3><p>Convert JSON into indented XML and download the document.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+      <footer class="footer">
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+        <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/csv-to-json/">CSV to JSON</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/xml-to-json/" aria-current="page">XML to JSON</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/xml-to-json/convert.js"></script>
+    <script src="/xml-to-json/script.js"></script>
+    <script src="/transfer.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/consent.js"></script>
+  </body>
+</html>

@@ -187,6 +187,20 @@ const tools = [
     relatedUrls: ["/", "/json-to-html-table/", "/json-to-yaml/", "/json-to-csv/"]
   },
   {
+    url: "/xml-to-json/",
+    file: "xml-to-json/index.html",
+    name: "XML to JSON",
+    primaryQuery: "xml to json",
+    title: "XML to JSON Converter - Free, No Upload",
+    description: "Convert XML to JSON in your browser and see how attributes and repeated elements are mapped. Free, and nothing is uploaded.",
+    summary: "Convert XML to JSON and choose how attributes and repeated elements are written.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/xml-to-json.png",
+    ogImageAlt: "XML to JSON. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-validator/", "/json-to-xml/", "/json-pretty-print/"]
+  },
+  {
     url: "/json-to-html-table/",
     file: "json-to-html-table/index.html",
     name: "JSON to HTML Table",
