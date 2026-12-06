@@ -2,31 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jsonforgekit.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/about/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/compare-two-json-files-online/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/contact/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/csv-to-json/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/fix-trailing-comma-json/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-diff/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-escape-unescape/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-minifier/</loc>
@@ -34,7 +38,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-parse-error-unexpected-token/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-pretty-print/</loc>
@@ -42,31 +46,31 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-single-quotes-to-double-quotes/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-csv/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-html-table/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-typescript/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-xml/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-yaml/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-zod-schema/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-validator/</loc>
@@ -74,31 +78,31 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-viewer/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonformatter-org-alternative/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonlint-alternative/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jwt-decoder/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/remove-comments-from-json/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/sort-json-keys-alphabetically/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/tools/</loc>
@@ -106,6 +110,6 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/yaml-to-json/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

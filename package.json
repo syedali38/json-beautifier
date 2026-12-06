@@ -4,6 +4,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "seo-inventory": "node scripts/seo-inventory.js",
-    "seo-test": "node scripts/seo-test.js"
+    "seo-test": "node scripts/seo-test.js",
+    "test": "node --test tests/behavior"
   }
 }

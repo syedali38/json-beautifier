@@ -1,3 +1,5 @@
 # Cloudflare Pages already redirects a directory URL to its trailing slash
 # and serves /404.html with HTTP 404 when a path does not exist.
 # This file has no splat rule, so real files stay reachable.
+/json-formatter / 301
+/json-formatter/ / 301

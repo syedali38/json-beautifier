@@ -137,6 +137,20 @@ const tools = [
     relatedUrls: ["/", "/json-to-yaml/", "/json-to-html-table/", "/json-viewer/"]
   },
   {
+    url: "/csv-to-json/",
+    file: "csv-to-json/index.html",
+    name: "CSV to JSON",
+    primaryQuery: "csv to json",
+    title: "CSV to JSON Converter - Free, In Your Browser",
+    description: "Convert CSV to JSON with delimiter detection and header options. Runs in your browser, nothing is uploaded. Copy or download the result.",
+    summary: "Turn CSV rows into JSON with delimiter, header, and nesting options.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/csv-to-json.png",
+    ogImageAlt: "CSV to JSON. No upload, 100% in-browser.",
+    relatedUrls: ["/", "/json-validator/", "/json-to-csv/", "/json-pretty-print/"]
+  },
+  {
     url: "/json-to-yaml/",
     file: "json-to-yaml/index.html",
     name: "JSON to YAML",
