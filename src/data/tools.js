@@ -267,6 +267,20 @@ const tools = [
     relatedUrls: ["/json-to-typescript/", "/json-to-zod-schema/", "/json-validator/", "/json-pretty-print/"]
   },
   {
+    url: "/json-to-go/",
+    file: "json-to-go/index.html",
+    name: "JSON to Go",
+    primaryQuery: "json to go",
+    title: "JSON to Go Struct Converter - Generate Go Types Free",
+    description: "Convert JSON to Go structs with json tags, omitempty options, and nested type definitions in your browser. Free, instant, and nothing is uploaded.",
+    summary: "Generate Go structs with json tags from one JSON value.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/json-to-go.png",
+    ogImageAlt: "JSON to Go. No upload, 100% in-browser.",
+    relatedUrls: ["/json-to-typescript/", "/json-to-python/", "/json-validator/", "/json-pretty-print/"]
+  },
+  {
     url: "/json-to-zod-schema/",
     file: "json-to-zod-schema/index.html",
     name: "JSON to Zod",

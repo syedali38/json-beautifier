@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON to Go Struct Converter - Generate Go Types Free</title>
+    <meta name="description" content="Convert JSON to Go structs with json tags, omitempty options, and nested type definitions in your browser. Free, instant, and nothing is uploaded." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-to-go/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON to Go Struct Converter - Generate Go Types Free" />
+    <meta property="og:description" content="Convert JSON to Go structs with json tags, omitempty options, and nested type definitions in your browser. Free, instant, and nothing is uploaded." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-to-go/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-to-go.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON to Go. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON to Go Struct Converter - Generate Go Types Free" />
+    <meta name="twitter:description" content="Convert JSON to Go structs with json tags, omitempty options, and nested type definitions in your browser. Free, instant, and nothing is uploaded." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-to-go.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON to Go",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/json-to-go/",
+  "description": "Convert JSON to Go structs with json tags, omitempty options, and nested type definitions in your browser. Free, instant, and nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON to Go",
+      "item": "https://jsonforgekit.com/json-to-go/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this JSON to Go converter upload my JSON?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing and Go generation run in this browser. The JSON is not sent to a server, and opening a local file reads it locally." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does encoding/json use the struct tag?",
+      "acceptedAnswer": { "@type": "Answer", "text": "encoding/json matches the json tag, not the Go field name. The tag keeps the original key. A field named UserURL can carry the tag for user_url. Only exported fields are encoded, so every generated field starts with a capital letter." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between inline and named structs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Separate named structs give each nested object its own type, such as Profile. Inline writes the struct inside the parent field and does not declare that extra type. Use named types when you want to reuse a shape. Use inline when you want a single type declaration." }
+    },
+    {
+      "@type": "Question",
+      "name": "When is omitempty added?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With the option on, a null field or a key missing from some objects in an array gets omitempty in the tag. Null of unknown type becomes any. A known type that is sometimes null or missing becomes a pointer, such as a pointer to int64, so a present zero or false is not treated as empty. Turn the option off to keep the pointers but drop omitempty." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are numbers and timestamps mapped?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Whole numbers become int64. Any fraction in a field or array becomes float64. JSON numbers larger than 2^53-1 can already change when the browser parses them. A string that is an ISO-8601 date or timestamp becomes time.Time, and the file imports time. Other strings stay string." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a mixed array become?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A mix of types, including null mixed with a value, becomes a slice of any. Choose interface{} if you need the Go 1.17 spelling. An empty array is also a slice of any, because there is no element to inspect." }
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local JSON tool</p>
+        <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/jsonpath-tester/">JSONPath Tester</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/csv-to-json/">CSV to JSON</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/xml-to-json/">XML to JSON</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-python/">JSON to Python</a></li>
+<li><a href="/json-to-go/" aria-current="page">JSON to Go</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON to Go</span></nav>
+<!-- /generated:crumbs -->
+        <h1>JSON to Go</h1>
+        <p class="subtitle">Turn one JSON value into Go structs with json tags in this browser. Nested objects can be named types or inline structs. Nothing is uploaded.</p>
+      </header>
+      <main>
+        <section class="panel" aria-labelledby="options-heading">
+          <h2 id="options-heading">Go output</h2>
+          <div class="options">
+            <div class="option">
+              <label class="editor-label" for="root-name">Root struct name</label>
+              <input id="root-name" type="text" value="AutoGenerated" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="option option-wide">
+              <label class="editor-label" for="layout">Nested structs</label>
+              <select id="layout">
+                <option value="separate" selected>Separate named structs</option>
+                <option value="inline">Inline nested structs</option>
+              </select>
+            </div>
+            <div class="option">
+              <label class="editor-label" for="empty-type">Empty type</label>
+              <select id="empty-type">
+                <option value="any" selected>any (Go 1.18+)</option>
+                <option value="interface">interface{} (Go 1.17)</option>
+              </select>
+            </div>
+            <label class="check" for="omitempty"><input id="omitempty" type="checkbox" checked /> omitempty on null and optional fields</label>
+          </div>
+          <p id="mode-note" class="hint"></p>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn btn-secondary">Copy Go</button>
+            <button type="button" id="download-btn" class="btn btn-secondary">Download .go</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+            <label class="btn btn-secondary file-btn">Open .json
+              <input id="data-file" class="file-input" type="file" accept=".json,application/json,text/plain" aria-label="Open a JSON file up to 12 MB. It is read in this browser." />
+            </label>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="split">
+          <section class="panel" aria-labelledby="data-heading">
+            <h2 id="data-heading">JSON data</h2>
+            <label class="editor-label" for="json-input">Payload</label>
+            <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="status-message">{
+  "id": 7,
+  "user_url": "https://example.com/ada",
+  "apiKey": "secret",
+  "createdAt": "2026-12-06T09:00:00Z",
+  "profile": {
+    "displayName": "Ada",
+    "age": null
+  },
+  "tags": ["json", "go"],
+  "scores": [10, 9.5],
+  "items": [
+    { "sku": "A1", "qty": 2 },
+    { "sku": "B2" }
+  ],
+  "mixed": [1, "a"]
+}</textarea>
+          </section>
+          <section class="panel" aria-labelledby="go-heading">
+            <h2 id="go-heading">Go</h2>
+            <label class="editor-label" for="go-output">Generated file</label>
+            <textarea id="go-output" class="editor" readonly spellcheck="false" aria-label="Generated Go"></textarea>
+          </section>
+        </div>
+
+        <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-to-typescript/" data-transfer-source="json-input">Generate TypeScript from this JSON</a>
+          <a href="/json-to-python/" data-transfer-source="json-input">Generate Python from this JSON</a>
+          <a href="/json-validator/" data-transfer-source="json-input">Check this JSON syntax</a>
+        </nav>
+        <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"></aside>
+
+        <section class="info-section" aria-labelledby="tags-heading">
+          <h2 id="tags-heading">How encoding/json maps struct tags</h2>
+          <p>This page reads one JSON value and writes a Go file that starts with package main. The work stays in the browser. It does not compile the file, install packages, or send the JSON anywhere. encoding/json, when you later run the code, uses the json struct tag to find each key. The Go field name is for your program. The tag is for the JSON document. That is why a key user_url becomes the exported field UserURL and still carries the original key in the tag.</p>
+          <p>Every generated field is exported. encoding/json ignores names that start with a lowercase letter, so the converter never emits an unexported field. Words are split on underscores, hyphens, and camelCase boundaries, then joined in PascalCase. Five initialisms stay fully capitalized when they are a whole word: ID, URL, JSON, HTTP, and API. id becomes ID, user_url becomes UserURL, apiKey becomes APIKey, httpStatus becomes HTTPStatus, and a key named json becomes JSON. A word such as identifier is not treated as ID. Other acronyms, including HTML and UUID, are capitalized as ordinary words.</p>
+          <p>The root struct name defaults to AutoGenerated. Spaces and punctuation in the name box are turned into a single exported identifier. If the JSON value itself is an array, the result is a defined slice type, and an array of objects also declares an element struct. A root string or number becomes a defined type with that underlying type.</p>
+          <h2 id="nested-heading">Inline structs and separate named structs</h2>
+          <p>Separate named structs is the default. A nested object becomes its own type, declared before the parent. profile becomes type Profile, and the parent field has type Profile. An array of objects uses the field name plus Item, so items becomes []ItemsItem and type ItemsItem is declared once. Keys that appear on only some objects in that array are optional. Keys that appear on every object stay required. One object, by itself, marks every key it contains as present.</p>
+          <p>Inline nested structs writes the inner struct in the parent field and does not add a named type. The same profile object becomes a field whose type starts with struct and closes before the json tag. An array of objects becomes a slice of an inline struct. Choose inline when the shape is used in one place and you want a short file. Choose named structs when you want to mention Profile in a function signature or share it with another field. The same object shape is not deduplicated across unrelated keys. Each nested value gets the name of its key.</p>
+          <h2 id="types-heading">Integers, floats, timestamps, and empty values</h2>
+          <p>A JSON number with no fraction becomes int64. If any value for that field or array element has a fraction, the type is float64, and the integers in that same field widen to float64. JSON has one number type, and the browser parses it before this page sees it. Integers larger than 2^53-1 can already change in that parse, so the generated int64 is only as exact as the number JavaScript kept. Booleans stay bool. Ordinary strings stay string.</p>
+          <p>A string that is only an ISO-8601 date or timestamp becomes time.Time, and the file adds import "time". The accepted forms are a calendar date, or a date with hours, minutes, and seconds, an optional fraction of up to nine digits, and an optional Z or numeric offset. 2026-12-06 and 2026-12-06T09:00:00Z both qualify. A date that is not a real calendar day stays string, and a sentence that merely contains a date stays string. If one value for a field is a timestamp and another is ordinary text, the field stays string.</p>
+          <p>Null and mixed values use any by default, which is the Go 1.18 alias for interface{}. The empty-type menu switches the spelling to interface{} for older compilers. A field that is only null is any. A field that is sometimes a string and sometimes null is a pointer to string. A key missing from some objects in an array is also a pointer, so qty can be *int64. The pointer lets a present zero or false survive, which a bare int64 or bool with omitempty would drop. With the omitempty option on, those null and missing fields add omitempty to the tag. Turn the option off and the pointers remain, but the tag is only the original key. encoding/json treats 0, false, and an empty string as empty when omitempty is set on a non-pointer, which is why this page uses pointers for optional known types.</p>
+          <p>A homogeneous array becomes a slice of that element type: []string, []int64, []float64, or []time.Time. An array of objects becomes a slice of the merged struct. A mix of kinds, such as a number and a string, or null beside a value, becomes []any. An empty array is []any because no element shows the type. Go has no union type, so a field that is sometimes a string and sometimes a number is any as well.</p>
+          <h2 id="steps-heading">Generate the file, step by step</h2>
+          <p>Leave the root name as AutoGenerated or type another exported name. Choose separate named structs or inline nested structs. Leave omitempty on if you want null and missing keys marked, or clear it if every tag should be the key alone. Pick any or interface{} for empty and mixed values. Paste JSON on the left, or open a local .json file. The Go on the right updates as you type. Copy Go puts the file on the clipboard. Download .go saves a file named from the root struct, such as auto_generated.go. The download is created in this browser.</p>
+          <p>Check this JSON syntax opens the <a href="/json-validator/">JSON validator</a> when the text will not parse. Generate TypeScript from this JSON opens the <a href="/json-to-typescript/">JSON to TypeScript</a> tool with the same payload. Generate Python from this JSON opens the <a href="/json-to-python/">JSON to Python</a> tool. The <a href="/">JSON formatter</a> and the <a href="/json-pretty-print/">JSON pretty print tool</a> are the places to fix indentation before you generate types.</p>
+          <h2 id="examples-heading">A real payload and the structs it produces</h2>
+          <p>This object has an id, a snake_case URL, a camelCase API key, an ISO-8601 timestamp, a nested profile whose age is null, a string array, a number array with a fraction, an array of objects where qty is missing on the second row, and a mixed array.</p>
+          <pre class="json-example"><code>{
+  "id": 7,
+  "user_url": "https://example.com/ada",
+  "apiKey": "secret",
+  "createdAt": "2026-12-06T09:00:00Z",
+  "profile": { "displayName": "Ada", "age": null },
+  "tags": ["json", "go"],
+  "scores": [10, 9.5],
+  "items": [{ "sku": "A1", "qty": 2 }, { "sku": "B2" }],
+  "mixed": [1, "a"]
+}</code></pre>
+          <p>With named structs, omitempty on, and any, the file imports time and declares Profile, ItemsItem, and AutoGenerated. id is ID with the tag for id. user_url is UserURL. apiKey is APIKey. createdAt is time.Time. age is any with omitempty because the only value is null. qty is a pointer to int64 with omitempty because the second object omits it. scores is []float64. mixed is []any. tags is []string. sku stays Sku, because SKU is not one of the five initialisms this page rewrites.</p>
+          <pre class="json-example"><code>type AutoGenerated struct {
+    ID        int64       `json:"id"`
+    UserURL   string      `json:"user_url"`
+    APIKey    string      `json:"apiKey"`
+    CreatedAt time.Time   `json:"createdAt"`
+    Profile   Profile     `json:"profile"`
+    Tags      []string    `json:"tags"`
+    Scores    []float64   `json:"scores"`
+    Items     []ItemsItem `json:"items"`
+    Mixed     []any       `json:"mixed"`
+}</code></pre>
+          <p>Switch nested structs to inline and Profile disappears as a named type. The profile field contains the display name and age directly. Clear omitempty and the age tag keeps the key age without omitempty, while the field type stays any. Switch the empty type to interface{} and mixed becomes a slice of interface{}.</p>
+          <h2 id="limits-heading">Limits of one sample</h2>
+          <p>Each box stops at 12,000,000 characters, and a local file larger than 12,000,000 bytes is not read. Duplicate keys keep the last value, because that is what JSON.parse does. The generator does not invent enums, maps with a known value type, or json.Number. An object used as a map of arbitrary keys becomes a struct of the keys that appear in the sample, not map[string]any. Comments and trailing commas are not valid JSON. If the text does not parse, the Go box stays empty and the status line includes the parser message. Repair it with the <a href="/json-validator/">JSON validator</a> before generating again.</p>
+          <h2 id="faq-heading">FAQ</h2>
+          <h3>Does this JSON to Go converter upload my JSON?</h3>
+          <p>No. Parsing and Go generation run in this browser. The JSON is not sent to a server, and opening a local file reads it locally.</p>
+          <h3>How does encoding/json use the struct tag?</h3>
+          <p>encoding/json matches the json tag, not the Go field name. The tag keeps the original key. A field named UserURL can carry the tag for user_url. Only exported fields are encoded, so every generated field starts with a capital letter.</p>
+          <h3>What is the difference between inline and named structs?</h3>
+          <p>Separate named structs give each nested object its own type, such as Profile. Inline writes the struct inside the parent field and does not declare that extra type. Use named types when you want to reuse a shape. Use inline when you want a single type declaration.</p>
+          <h3>When is omitempty added?</h3>
+          <p>With the option on, a null field or a key missing from some objects in an array gets omitempty in the tag. Null of unknown type becomes any. A known type that is sometimes null or missing becomes a pointer, such as a pointer to int64, so a present zero or false is not treated as empty. Turn the option off to keep the pointers but drop omitempty.</p>
+          <h3>How are numbers and timestamps mapped?</h3>
+          <p>Whole numbers become int64. Any fraction in a field or array becomes float64. JSON numbers larger than 2^53-1 can already change when the browser parses them. A string that is an ISO-8601 date or timestamp becomes time.Time, and the file imports time. Other strings stay string.</p>
+          <h3>What does a mixed array become?</h3>
+          <p>A mix of types, including null mixed with a value, becomes a slice of any. Choose interface{} if you need the Go 1.17 spelling. An empty array is also a slice of any, because there is no element to inspect.</p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3><p>Generate TypeScript interfaces from a JSON value in the browser.</p></article>
+<article class="step-card"><h3><a href="/json-to-python/">JSON to Python</a></h3><p>Generate a Pydantic model, dataclass, or TypedDict from one JSON value.</p></article>
+<article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+      <footer class="footer">
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+        <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-schema-validator/">JSON Schema Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/jsonpath-tester/">JSONPath Tester</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/csv-to-json/">CSV to JSON</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/xml-to-json/">XML to JSON</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-python/">JSON to Python</a>
+<a href="/json-to-go/" aria-current="page">JSON to Go</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-to-go/go.js"></script>
+    <script src="/json-to-go/script.js"></script>
+    <script src="/transfer.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/consent.js"></script>
+  </body>
+</html>
