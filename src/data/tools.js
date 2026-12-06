@@ -35,6 +35,20 @@ const tools = [
     relatedUrls: ["/", "/json-pretty-print/", "/json-minifier/", "/json-parse-error-unexpected-token/", "/fix-trailing-comma-json/"]
   },
   {
+    url: "/json-schema-validator/",
+    file: "json-schema-validator/index.html",
+    name: "JSON Schema Validator",
+    primaryQuery: "json schema validator",
+    title: "JSON Schema Validator - Validate JSON Online, Free",
+    description: "Validate JSON payloads against JSON Schema (Draft-07 and Draft 2020-12) in your browser with exact error paths. Free, no upload.",
+    summary: "Check a JSON value against a Draft-07 or Draft 2020-12 schema.",
+    group: "Format & Validate",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/json-schema-validator.png",
+    ogImageAlt: "JSON Schema Validator. No upload, 100% in-browser.",
+    relatedUrls: ["/json-validator/", "/json-to-zod-schema/", "/", "/json-pretty-print/"]
+  },
+  {
     url: "/json-minifier/",
     file: "json-minifier/index.html",
     name: "JSON Minifier",

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>JSON Schema Validator - Validate JSON Online, Free</title>
+    <meta name="description" content="Validate JSON payloads against JSON Schema (Draft-07 and Draft 2020-12) in your browser with exact error paths. Free, no upload." />
+    <link rel="canonical" href="https://jsonforgekit.com/json-schema-validator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JSON Schema Validator - Validate JSON Online, Free" />
+    <meta property="og:description" content="Validate JSON payloads against JSON Schema (Draft-07 and Draft 2020-12) in your browser with exact error paths. Free, no upload." />
+    <meta property="og:url" content="https://jsonforgekit.com/json-schema-validator/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/json-schema-validator.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JSON Schema Validator. No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Schema Validator - Validate JSON Online, Free" />
+    <meta name="twitter:description" content="Validate JSON payloads against JSON Schema (Draft-07 and Draft 2020-12) in your browser with exact error paths. Free, no upload." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/json-schema-validator.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Schema Validator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://jsonforgekit.com/json-schema-validator/",
+  "description": "Validate JSON payloads against JSON Schema (Draft-07 and Draft 2020-12) in your browser with exact error paths. Free, no upload.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON Schema Validator",
+      "item": "https://jsonforgekit.com/json-schema-validator/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this JSON Schema validator upload my data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing, schema checks, and opening a local file all run in this browser. The payload and the schema are not sent to a server, and external $ref URLs are not fetched." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which JSON Schema drafts does this page check?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The selector offers Draft-07 and Draft 2020-12. The note under the selector lists the keywords that draft actually checks. A $schema URL inside the document does not switch drafts. Draft-04 boolean exclusiveMinimum is not accepted." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did an email format pass on Draft 2020-12?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Draft 2020-12 does not enforce format on this page. Draft-07 checks email, date, date-time, uri, uuid, and ipv4. Any other format name is ignored in both drafts. The email check is a practical pattern, not the full email specification." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read an error path and keyword?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each error has a JSON Pointer, the keyword that failed, and a sentence. /user/email is the email property inside user. / is the whole document. required means a property is missing. type, minimum, pattern, and enum name the other common failures." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the JSON validator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The JSON validator checks that the text is syntactically valid JSON and reports a line and column. This page checks a value against a schema: required properties, types, ranges, patterns, and enums. Use the JSON validator when the text does not parse, and this page when the shape is wrong." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with broken JSON or a remote $ref?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If the data or the schema is not valid JSON, the banner says which one failed and includes the parser message. No partial schema result is shown. A $ref must start with # and point inside this document. A URL is reported as unsupported and is not downloaded." }
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local JSON tool</p>
+        <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-schema-validator/" aria-current="page">JSON Schema Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/jsonpath-tester/">JSONPath Tester</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/csv-to-json/">CSV to JSON</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/xml-to-json/">XML to JSON</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON Schema Validator</span></nav>
+<!-- /generated:crumbs -->
+<h1>JSON Schema Validator</h1>
+        <p class="subtitle">Check a JSON value against Draft-07 or Draft 2020-12 in this browser. Every failure names the path, the keyword, and the reason. Nothing is uploaded.</p>
+      </header>
+      <main>
+        <section class="panel" aria-labelledby="draft-heading">
+          <h2 id="draft-heading">Schema draft</h2>
+          <div class="options">
+            <div class="option">
+              <label class="editor-label" for="draft">Draft</label>
+              <select id="draft">
+                <option value="draft-07" selected>Draft-07</option>
+                <option value="2020-12">Draft 2020-12</option>
+              </select>
+            </div>
+          </div>
+          <p id="draft-note" class="hint"></p>
+          <div class="actions" role="group" aria-label="Sample payloads">
+            <button type="button" id="valid-sample" class="btn btn-secondary">Valid payload</button>
+            <button type="button" id="invalid-sample" class="btn btn-secondary">Invalid payload</button>
+          </div>
+          <p id="status-message" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="split">
+          <section class="panel" aria-labelledby="data-heading">
+            <h2 id="data-heading">JSON data</h2>
+            <label class="editor-label" for="json-input">Payload</label>
+            <textarea id="json-input" class="editor" spellcheck="false" autocomplete="off" data-accept-transfer aria-describedby="result-banner"></textarea>
+            <div class="actions">
+              <label class="btn btn-secondary file-btn">Open .json
+                <input id="data-file" class="file-input" type="file" accept=".json,application/json,text/plain" aria-label="Open a JSON data file up to 12 MB. It is read in this browser." />
+              </label>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="schema-heading">
+            <h2 id="schema-heading">JSON Schema</h2>
+            <label class="editor-label" for="schema-input">Schema</label>
+            <textarea id="schema-input" class="editor" spellcheck="false" autocomplete="off" aria-describedby="draft-note"></textarea>
+            <div class="actions">
+              <label class="btn btn-secondary file-btn">Open .json
+                <input id="schema-file" class="file-input" type="file" accept=".json,application/json,text/plain" aria-label="Open a JSON Schema file up to 12 MB. It is read in this browser." />
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <div id="result-banner" class="banner" role="status" aria-live="polite" hidden></div>
+        <nav class="workflow" aria-label="Next steps">
+          <span class="workflow-label">Next step</span>
+          <a href="/json-validator/" data-transfer-source="json-input">Check this JSON syntax</a>
+          <a href="/json-to-zod-schema/" data-transfer-source="json-input">Generate a Zod schema from this JSON</a>
+          <a href="/json-formatter/" data-transfer-source="json-input">Format this JSON</a>
+        </nav>
+        <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"></aside>
+
+        <section class="info-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How this JSON Schema validator works</h2>
+          <p>This page compares one JSON value with one JSON Schema and lists every failure. Both documents are parsed in this browser. The checker does not call a server, and it does not download a schema that a <code>$ref</code> points at on the web. A reference is accepted only when it starts with <code>#</code> and names a schema inside the same document, such as <code>#/$defs/user</code> or <code>#/definitions/user</code>.</p>
+          <p>The Draft menu is the dialect. It offers Draft-07 and Draft 2020-12, and the sentence under the menu is the list of keywords that choice actually checks. A <code>$schema</code> URL written inside the schema does not change the menu. Draft-04, Draft-06, and the older boolean form of <code>exclusiveMinimum</code> are not options here. If that keyword is a boolean, the schema itself is reported as not valid for these two drafts.</p>
+          <p>Each data error has three parts. The instance path is a JSON Pointer. <code>/</code> is the whole document, and <code>/user/email</code> is the email property of user. The keyword is the schema rule that failed, such as <code>type</code>, <code>required</code>, <code>minimum</code>, <code>pattern</code>, or <code>enum</code>. The sentence says what was expected. The banner keeps every error from the walk, so a missing email and a string age both appear.</p>
+          <h2 id="keywords-heading">Keywords these drafts enforce</h2>
+          <p>Both drafts enforce <code>type</code>, <code>enum</code>, <code>const</code>, numeric bounds, string length and <code>pattern</code>, array size and <code>uniqueItems</code>, object <code>properties</code>, <code>patternProperties</code>, <code>additionalProperties</code>, <code>required</code>, property counts, <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code>, <code>not</code>, and <code>if</code>, <code>then</code>, and <code>else</code>. <code>type</code> accepts one name or an array of names. The names are string, number, integer, boolean, null, object, and array. An integer is a number with no fraction. A JSON number such as 36 is an integer. <code>minimum</code> and <code>maximum</code> are inclusive. <code>exclusiveMinimum</code> and <code>exclusiveMaximum</code> must be numbers.</p>
+          <p>Draft-07 treats <code>items</code> as the schema for every array element, or as an array of schemas for a tuple. Extra tuple items use <code>additionalItems</code>. In Draft-07, a schema that contains <code>$ref</code> ignores keywords sitting beside that <code>$ref</code>. Draft 2020-12 uses <code>prefixItems</code> for the tuple and <code>items</code> for anything after those positions. <code>items</code> must be a schema or a boolean in that draft, not an array. Keywords beside <code>$ref</code> are checked as well. <code>dependentRequired</code> is the 2020-12 form of the property list that Draft-07 calls <code>dependencies</code>. A keyword from the other draft is ignored, which is why the note names prefixItems, additionalItems, dependencies, and dependentRequired separately.</p>
+          <p>Format is the sharp difference. Draft-07 asserts six formats on strings: email, date, date-time, uri, uuid, and ipv4. A format name outside that list does not fail the value. Draft 2020-12 does not assert <code>format</code> on this page at all, because the format-assertion vocabulary is not turned on. An address that is not an email can still be valid under Draft 2020-12 when the only extra rule is <code>format</code>. Switch the menu to Draft-07 when you want those six formats checked.</p>
+          <h2 id="steps-heading">Validate a payload, step by step</h2>
+          <p>Choose Draft-07 or Draft 2020-12 and read the note so the dialect matches the schema you pasted. Put the value in JSON data and the schema in JSON Schema. The banner updates as you type. Valid payload fills both boxes with a user object that satisfies the sample schema. Invalid payload uses the same schema and a user whose age is the string thirty and whose email is missing. Open .json on either pane reads a local file in this browser. Check this JSON syntax opens the <a href="/json-validator/">JSON validator</a> when the text itself will not parse. Generate a Zod schema from this JSON opens the <a href="/json-to-zod-schema/">JSON to Zod schema</a> tool with the payload. Format this JSON opens the <a href="/">JSON formatter</a>. The <a href="/json-pretty-print/">JSON pretty print tool</a> is the place to change indentation after the shape is settled.</p>
+          <h2 id="examples-heading">A real schema, a valid value, and the errors</h2>
+          <p>This schema requires a user object. That object requires email and age. Email is a string. Age is an integer from 0 through 120. Other properties on user are rejected.</p>
+          <pre class="json-example"><code>{
+  "type": "object",
+  "required": ["user"],
+  "properties": {
+    "user": {
+      "type": "object",
+      "required": ["email", "age"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "age": { "type": "integer", "minimum": 0, "maximum": 120 }
+      },
+      "additionalProperties": false
+    }
+  }
+}</code></pre>
+          <p>The valid sample is a user named by email ada@example.com with age 36. Both drafts report no errors. The invalid sample is the object below.</p>
+          <pre class="json-example"><code>{
+  "user": {
+    "age": "thirty"
+  }
+}</code></pre>
+          <p>The banner lists two errors. <code>/user</code> with keyword <code>required</code> says the email property is missing. <code>/user/age</code> with keyword <code>type</code> says an integer was expected and a string was received. <code>minimum</code> does not also fire, because a string is not a number, and numeric keywords apply only to numbers.</p>
+          <p>A second value, <code>{"role":"guest","age":10,"code":"ab"}</code>, against a schema whose role is an enum of admin or member, whose age has minimum 18, and whose code has pattern <code>^[A-Z]{3}$</code>, produces three errors at once: <code>enum</code> at <code>/role</code>, <code>minimum</code> at <code>/age</code>, and <code>pattern</code> at <code>/code</code>. Patterns are not anchored unless you write <code>^</code> and <code>$</code>. The pattern <code>a</code> matches the letter inside banana.</p>
+          <h2 id="limits-heading">Browser limits and format caveats</h2>
+          <p>Each box rejects more than 12,000,000 characters, and a local file larger than 12,000,000 bytes is not read. Checking runs on the main thread. A nested <code>$ref</code> stops after 32 steps so a loop cannot run without a bound. A pattern uses this browser's regular expressions. A pattern that takes a very long time to test can make the tab wait. That wait stays on this computer.</p>
+          <p>The email format is a practical check for one @ and a dot in the domain. It is not the full email specification, so some unusual addresses fail and some technically invalid ones pass. date must be a real YYYY-MM-DD calendar day. date-time must look like 2026-12-06T09:00:00Z, with an optional fraction and a Z or numeric offset. Leap seconds are not accepted. uri uses the browser URL parser and requires a scheme. uuid is the 8-4-4-4-12 hexadecimal form. ipv4 is four decimal bytes without leading zeros. Unknown format names are ignored. Draft 2020-12 ignores format entirely.</p>
+          <p><code>multipleOf</code> uses ordinary division, so a decimal such as 0.1 can miss by a tiny fraction and fail a value that looks exact on paper. Prefer integers in the schema when the bound must be exact. <code>==</code> style deep checks for <code>enum</code> and <code>const</code> compare structure and values, not key order. Broken JSON in either box stops the schema walk. The banner names JSON data or JSON schema and includes the parser message. A schema whose <code>type</code> is not one of the seven names is rejected as a schema error, not as a data error.</p>
+          <h2 id="faq-heading">FAQ</h2>
+          <h3>Does this JSON Schema validator upload my data?</h3>
+          <p>No. Parsing, schema checks, and opening a local file all run in this browser. The payload and the schema are not sent to a server, and external $ref URLs are not fetched.</p>
+          <h3>Which JSON Schema drafts does this page check?</h3>
+          <p>The selector offers Draft-07 and Draft 2020-12. The note under the selector lists the keywords that draft actually checks. A $schema URL inside the document does not switch drafts. Draft-04 boolean exclusiveMinimum is not accepted.</p>
+          <h3>Why did an email format pass on Draft 2020-12?</h3>
+          <p>Draft 2020-12 does not enforce format on this page. Draft-07 checks email, date, date-time, uri, uuid, and ipv4. Any other format name is ignored in both drafts. The email check is a practical pattern, not the full email specification.</p>
+          <h3>How do I read an error path and keyword?</h3>
+          <p>Each error has a JSON Pointer, the keyword that failed, and a sentence. /user/email is the email property inside user. / is the whole document. required means a property is missing. type, minimum, pattern, and enum name the other common failures.</p>
+          <h3>How is this different from the JSON validator?</h3>
+          <p>The JSON validator checks that the text is syntactically valid JSON and reports a line and column. This page checks a value against a schema: required properties, types, ranges, patterns, and enums. Use the JSON validator when the text does not parse, and this page when the shape is wrong.</p>
+          <h3>What happens with broken JSON or a remote $ref?</h3>
+          <p>If the data or the schema is not valid JSON, the banner says which one failed and includes the parser message. No partial schema result is shown. A $ref must start with # and point inside this document. A URL is reported as unsupported and is not downloaded.</p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/json-to-zod-schema/">JSON to Zod</a></h3><p>Infer a Zod schema from one JSON value without uploading it.</p></article>
+<article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+      <footer class="footer">
+        <p class="footer-note">Your JSON stays in this browser. No uploads. No accounts.</p>
+        <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-schema-validator/" aria-current="page">JSON Schema Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/jsonpath-tester/">JSONPath Tester</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/csv-to-json/">CSV to JSON</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/xml-to-json/">XML to JSON</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/json-schema-validator/schema.js"></script>
+    <script src="/json-schema-validator/script.js"></script>
+    <script src="/transfer.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/consent.js"></script>
+  </body>
+</html>
