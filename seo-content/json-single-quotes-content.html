@@ -1,0 +1,135 @@
+<!-- =========================================================
+  JSONForgeKit — /json-single-quotes-to-double-quotes/ page content (v1)
+  Matched to the shared Auto-Fix behavior in json-repair.js.
+  DO NOT change the URL.
+
+  META (put in src/data/tools.js; the build writes the tags):
+    title:        Python Dict to JSON: Single Quotes to Double Quotes      [51 chars]
+    description:  Convert a Python dict or single-quoted JSON to valid JSON online. Fixes quotes, True/False/None, trailing commas and comments in one click, in your browser.   [156 chars]
+    primaryQuery: python dict to json
+
+  Keep the canonical, WebApplication and BreadcrumbList JSON-LD (build-generated).
+  Replace only the FAQPage JSON-LD. Keep the generated related-tools block.
+========================================================= -->
+
+<!-- ===================== FAQPage JSON-LD ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Can I convert a Python dict to JSON online?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste the printed dict and click Auto-Fix Errors. Single quotes become double quotes, True, False and None become true, false and null, and the result is formatted as valid JSON." } },
+    { "@type": "Question", "name": "Why does JSON not allow single quotes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The JSON standard (RFC 8259) only allows double quotes around keys and strings. Parsers such as JSON.parse and Python's json.loads reject single-quoted text with an error." } },
+    { "@type": "Question", "name": "What happens to True, False and None?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The exact words True, False and None outside of strings become true, false and null. The same words inside a string are not changed." } },
+    { "@type": "Question", "name": "What if my string contains an apostrophe?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Inside a single-quoted string, an apostrophe must be written as \\'. Python already does this when it prints a dict, and it uses double quotes for strings like \"It's\", so normal Python output converts correctly." } },
+    { "@type": "Question", "name": "Are single quotes inside double-quoted strings changed?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Text that is already inside a double-quoted string is kept exactly as it is, including any apostrophes." } },
+    { "@type": "Question", "name": "What can't be fixed automatically?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NaN, Infinity, undefined, tuples, byte strings, datetime objects, # comments and unquoted string values are not converted. Replace them with valid JSON values, or convert the data in Python with json.dumps." } },
+    { "@type": "Question", "name": "Is my data uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion runs entirely in your browser. Uploaded files are read on your device and never sent to a server." } }
+  ]
+}
+</script>
+
+
+<!-- ===================== ABOVE THE TOOL ===================== -->
+<h1>Convert Python Dict to JSON (Single Quotes to Double Quotes)</h1>
+<p>Paste a Python dict, a JavaScript object or any single-quoted JSON and click <strong>Auto-Fix Errors</strong>. Single quotes become double quotes, <code>True</code>, <code>False</code> and <code>None</code> become <code>true</code>, <code>false</code> and <code>null</code>, and trailing commas and comments are removed. Everything runs <strong>100% in your browser</strong>.</p>
+
+
+<!-- ===================== BELOW THE TOOL ===================== -->
+<section>
+  <h2>How to Convert a Python Dict to JSON</h2>
+  <ol>
+    <li><strong>Add your data.</strong> Paste it into the editor, drag in or click <em>Upload .json</em> to open a file (up to 10 MB), or click <em>Load example</em>.</li>
+    <li><strong>Click Auto-Fix Errors</strong> or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>. The status line tells you exactly what was fixed.</li>
+    <li><strong>Choose an indentation</strong> (2 spaces, 4 spaces or tab), then click <em>Copy JSON</em> or <em>Download .json</em>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Example: Python Dict to Valid JSON</h2>
+  <p>This printed Python dict is not valid JSON:</p>
+<pre><code>{'name': 'Ali', 'active': True, 'score': None, 'tags': ['dev', 'json'],}</code></pre>
+  <p>After Auto-Fix it becomes:</p>
+<pre><code>{
+  "name": "Ali",
+  "active": true,
+  "score": null,
+  "tags": [
+    "dev",
+    "json"
+  ]
+}</code></pre>
+  <p>The single quotes, the Python literals and the trailing comma were all fixed in one click.</p>
+</section>
+
+<section>
+  <h2>What Auto-Fix Repairs</h2>
+  <p>One click applies every repair below, so you can fix data copied from Python, JavaScript, config files or logs:</p>
+  <ul>
+    <li><strong>Single-quoted keys and strings</strong> are rewritten with double quotes. Double quotes inside them are escaped as <code>\"</code>.</li>
+    <li><strong>Python literals:</strong> <code>True</code>, <code>False</code> and <code>None</code> become <code>true</code>, <code>false</code> and <code>null</code>.</li>
+    <li><strong>Trailing commas</strong> before <code>}</code> or <code>]</code> are removed.</li>
+    <li><strong>Comments:</strong> <code>//</code> line comments and <code>/* */</code> block comments are removed. A <code>//</code> inside a string, such as a URL, is kept.</li>
+    <li><strong>Unquoted keys</strong> like <code>{name: 'Ali'}</code> or number keys like <code>{1: 'a'}</code> get double quotes.</li>
+    <li><strong>A byte-order mark</strong> at the start of the text is removed.</li>
+  </ul>
+  <p>If your JSON is already valid, Auto-Fix simply formats it.</p>
+</section>
+
+<section>
+  <h2>What Auto-Fix Cannot Convert</h2>
+  <p>Some Python and JavaScript values have no JSON equivalent. Replace them before converting, or convert the data in code instead:</p>
+  <ul>
+    <li><code>NaN</code>, <code>Infinity</code> and <code>undefined</code>: use <code>null</code> or a number.</li>
+    <li><strong>Tuples</strong> such as <code>(1, 2)</code>: change them to lists <code>[1, 2]</code>.</li>
+    <li><strong>Byte strings</strong> such as <code>b'data'</code>, <strong>datetime objects</strong> and other Python objects: convert them to plain strings.</li>
+    <li><strong><code>#</code> comments</strong>: delete them; only <code>//</code> and <code>/* */</code> comments are removed.</li>
+    <li><strong>Unquoted string values</strong> such as <code>{"status": active}</code>: add the quotes yourself.</li>
+    <li><strong>Uppercase variants</strong> such as <code>TRUE</code> or <code>NONE</code>: only the exact Python words are converted.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Convert a Dict to JSON in Python</h2>
+  <p>If you have access to the code, let Python write the JSON for you:</p>
+<pre><code>import json
+
+data = {'name': 'Ali', 'active': True, 'score': None}
+print(json.dumps(data, indent=2))</code></pre>
+  <p>If you only have the printed text, for example from a log, you can parse it safely with <code>ast.literal_eval</code> and then dump it as JSON:</p>
+<pre><code>import ast, json
+
+text = "{'name': 'Ali', 'active': True, 'score': None}"
+print(json.dumps(ast.literal_eval(text), indent=2))</code></pre>
+  <p>In JavaScript, use <code>JSON.stringify(obj, null, 2)</code> to turn an object into valid JSON.</p>
+</section>
+
+<section>
+  <h2>Why Single Quotes Break JSON</h2>
+  <p>Python and JavaScript accept both single and double quotes, but the JSON standard (RFC 8259) allows only double quotes. That is why <code>JSON.parse</code> fails with an “Unexpected token” error and Python's <code>json.loads</code> reports “Expecting property name enclosed in double quotes” when it sees single-quoted text. For other parse errors, see <a href="/json-parse-error-unexpected-token/">how to fix JSON parse errors</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Can I convert a Python dict to JSON online?</h3>
+  <p>Yes. Paste the printed dict and click Auto-Fix Errors. Single quotes become double quotes, True, False and None become true, false and null, and the result is formatted as valid JSON.</p>
+  <h3>Why does JSON not allow single quotes?</h3>
+  <p>The JSON standard (RFC 8259) only allows double quotes around keys and strings. Parsers such as JSON.parse and Python's json.loads reject single-quoted text with an error.</p>
+  <h3>What happens to True, False and None?</h3>
+  <p>The exact words True, False and None outside of strings become true, false and null. The same words inside a string are not changed.</p>
+  <h3>What if my string contains an apostrophe?</h3>
+  <p>Inside a single-quoted string, an apostrophe must be written as \'. Python already does this when it prints a dict, and it uses double quotes for strings like "It's", so normal Python output converts correctly.</p>
+  <h3>Are single quotes inside double-quoted strings changed?</h3>
+  <p>No. Text that is already inside a double-quoted string is kept exactly as it is, including any apostrophes.</p>
+  <h3>What can't be fixed automatically?</h3>
+  <p>NaN, Infinity, undefined, tuples, byte strings, datetime objects, # comments and unquoted string values are not converted. Replace them with valid JSON values, or convert the data in Python with json.dumps.</p>
+  <h3>Is my data uploaded?</h3>
+  <p>No. The conversion runs entirely in your browser. Uploaded files are read on your device and never sent to a server.</p>
+</section>

@@ -1,0 +1,158 @@
+<!-- =========================================================
+  JSONForgeKit — /json-to-csv/ page content (v2)
+  Matched to the converter behavior reported from json-to-csv/script.js.
+
+  META (put in src/data/tools.js; the build writes the tags):
+    title:       JSON to CSV Converter Online (Free, No Upload)        [46 chars]
+    description: Convert JSON to CSV free online. Flattens nested objects, turns nested arrays into rows and downloads Excel-ready CSV. Runs 100% in your browser.   [145 chars]
+
+  Keep the existing canonical, WebApplication and BreadcrumbList JSON-LD
+  (the build regenerates them). Replace only the FAQPage JSON-LD.
+  The page's existing generated "related tools" block stays; no related
+  section is included here.
+========================================================= -->
+
+<!-- ===================== FAQPage JSON-LD ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this JSON to CSV converter free and safe?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The converter is free and runs entirely in your browser. Even when you upload a .json file, it is read on your device and never sent to a server, so it is safe to use with private or production data." } },
+    { "@type": "Question", "name": "Can I convert a JSON file to CSV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click Upload JSON and choose a .json file up to 12 MB, or paste the JSON into the input box. Then convert and download the CSV." } },
+    { "@type": "Question", "name": "What happens to nested JSON objects?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nested objects are flattened into dot-notation columns, so address.city becomes its own column. An empty nested object is written as {}." } },
+    { "@type": "Question", "name": "How do I turn a nested array into CSV rows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If your JSON contains an array of objects inside other objects, such as data.users, select it in the Rows from option. Each object in that array becomes one CSV row. Fields outside the selected array are not included." } },
+    { "@type": "Question", "name": "Why are some cells empty in my CSV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CSV needs the same columns in every row. If some JSON objects are missing a key that other objects have, that cell is left empty." } },
+    { "@type": "Question", "name": "Why does the preview show only 100 rows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The preview is limited to 100 rows to keep the page fast. Copy CSV and Download CSV always include every row." } },
+    { "@type": "Question", "name": "What is spreadsheet-safe export?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is an optional setting that adds an apostrophe before cells starting with =, +, -, @, a tab or a carriage return, so Excel and Google Sheets treat them as text instead of formulas. It protects against CSV formula injection and is off by default." } },
+    { "@type": "Question", "name": "Can I convert CSV back to JSON?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the free CSV to JSON converter on JSONForgeKit." } }
+  ]
+}
+</script>
+
+
+<!-- ===================== ABOVE THE TOOL ===================== -->
+<h1>JSON to CSV Converter</h1>
+<p>Paste or upload JSON and get a clean CSV file you can open in Excel, Google Sheets or any database tool. Nested objects are flattened automatically, and nested arrays can be turned into rows. Everything runs <strong>100% in your browser</strong>, so your data never leaves your device.</p>
+
+
+<!-- ===================== BELOW THE TOOL ===================== -->
+<section>
+  <h2>How to Convert JSON to CSV</h2>
+  <ol>
+    <li><strong>Add your JSON.</strong> Paste it into the input box, click <em>Upload JSON</em> to open a .json file (up to 12 MB), or click <em>Load sample JSON</em> to try it out.</li>
+    <li><strong>Choose your options.</strong> Pick a delimiter, choose whether to include a header row, and use <em>Rows from</em> if the records you want are inside a nested array.</li>
+    <li><strong>Click Convert</strong> and check the preview of the first 100 rows.</li>
+    <li><strong>Copy CSV or Download CSV.</strong> The download is saved as <code>converted-data.csv</code> and always contains every row.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Example: JSON Input and CSV Output</h2>
+  <p>This JSON array of users:</p>
+<pre><code>[
+  { "id": 1, "name": "Alice", "email": "alice@example.com", "address": { "city": "Berlin" } },
+  { "id": 2, "name": "Bob", "email": "bob@example.com", "address": { "city": "Lahore" } }
+]</code></pre>
+  <p>becomes this CSV:</p>
+<pre><code>id,name,email,address.city
+1,Alice,alice@example.com,Berlin
+2,Bob,bob@example.com,Lahore</code></pre>
+  <p>A single JSON object works too: it becomes one CSV row.</p>
+</section>
+
+<section>
+  <h2>How Nested Objects and Arrays Are Handled</h2>
+  <p>CSV is a flat format, while JSON can be deeply nested. The converter keeps every value by following these rules:</p>
+  <ul>
+    <li><strong>Nested objects</strong> are flattened into dot-notation columns. <code>{"address": {"city": "Berlin"}}</code> becomes a column named <code>address.city</code>. An empty nested object is written as <code>{}</code>.</li>
+    <li><strong>Arrays of values</strong>, such as <code>"roles": ["admin", "editor"]</code>, stay in a single cell as JSON text, so each record is still one row.</li>
+    <li><strong>Arrays of objects inside your data</strong> can become rows. For JSON like <code>{"data": {"users": [ ... ]}}</code>, choose <code>data.users</code> under <em>Rows from</em> and each user becomes its own row. Fields outside that array are not included.</li>
+    <li><strong>Column name conflicts:</strong> if two different paths would create the same column name, the converter stops and tells you, instead of silently mixing values. Rename one of the keys and convert again.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>CSV Options Explained</h2>
+  <ul>
+    <li><strong>Delimiter:</strong> use commas for most tools, or switch delimiters when your spreadsheet or region expects something else.</li>
+    <li><strong>Header row:</strong> include column names as the first line, or turn it off when appending to an existing CSV.</li>
+    <li><strong>Spreadsheet-safe export:</strong> adds an apostrophe before cells that start with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or a carriage return, so Excel and Google Sheets show them as text instead of running them as formulas. This protects against CSV formula injection. It is off by default and only changes the exported CSV.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Open Your CSV in Excel or Google Sheets</h2>
+  <ul>
+    <li><strong>Excel:</strong> <em>Download CSV</em> saves the file as UTF-8 with a byte-order mark, so accented and non-English characters display correctly when you double-click the file.</li>
+    <li><strong>Pasted CSV:</strong> <em>Copy CSV</em> does not include that byte-order mark. If you paste the text into your own .csv file and characters look garbled in Excel, use <em>Data → From Text/CSV</em> and choose <em>UTF-8</em>, or use <em>Download CSV</em> instead.</li>
+    <li><strong>Semicolon regions:</strong> some European versions of Excel expect semicolons. Pick the semicolon delimiter before downloading, or choose the delimiter in Excel's import dialog.</li>
+    <li><strong>Google Sheets:</strong> use <em>File → Import → Upload</em> and keep the separator on <em>Detect automatically</em>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Common JSON to CSV Errors and How to Fix Them</h2>
+  <ul>
+    <li><strong>Invalid JSON:</strong> single quotes, unquoted keys or trailing commas break parsing. Repair them with the <a href="/json-single-quotes-to-double-quotes/">JSON Auto-Fixer</a> or <a href="/fix-trailing-comma-json/">Fix Trailing Commas</a>, or read <a href="/json-parse-error-unexpected-token/">how to fix “Unexpected token” errors</a>.</li>
+    <li><strong>Empty array or empty object:</strong> there are no columns to create. Add at least one record with at least one key.</li>
+    <li><strong>Plain string, number, true, false or null:</strong> CSV needs records with fields. Wrap your values in objects first.</li>
+    <li><strong>Mixed array:</strong> a top-level array that mixes objects with plain values cannot become a table. Make every item an object.</li>
+    <li><strong>Empty cells:</strong> some objects are missing keys that others have. This is expected; missing values become empty cells.</li>
+    <li><strong>Preview did not change:</strong> after editing your JSON, click <em>Convert</em> again. Editing also resets <em>Rows from</em> to the whole JSON.</li>
+    <li><strong>Commas, quotes, line breaks or extra spaces in values:</strong> handled automatically. These fields are wrapped in double quotes and inner quotes are doubled, following the CSV standard (RFC 4180).</li>
+  </ul>
+  <p>Working with a large or deeply nested file? Explore it first in the <a href="/json-viewer/">JSON Viewer</a> to find the array you want to convert.</p>
+</section>
+
+<section>
+  <h2>Convert JSON to CSV in JavaScript and Python</h2>
+  <p>Need to automate the conversion? Here are minimal examples.</p>
+  <h3>JavaScript</h3>
+<pre><code>function jsonToCsv(rows) {
+  const headers = [...new Set(rows.flatMap(Object.keys))];
+  const cell = v => {
+    const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [headers.join(','), ...rows.map(r => headers.map(h => cell(r[h])).join(','))].join('\r\n');
+}</code></pre>
+  <h3>Python</h3>
+<pre><code>import json
+import pandas as pd
+
+with open("data.json", encoding="utf-8") as f:
+    rows = json.load(f)
+
+# json_normalize flattens nested objects into dot-notation columns
+pd.json_normalize(rows).to_csv("data.csv", index=False, encoding="utf-8-sig")</code></pre>
+  <p>For a step-by-step walkthrough, read <a href="https://dev.to/syed_fahadali/how-to-convert-json-to-csv-in-javascript-with-examples-40hg">How to Convert JSON to CSV in JavaScript</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Is this JSON to CSV converter free and safe?</h3>
+  <p>Yes. The converter is free and runs entirely in your browser. Even when you upload a .json file, it is read on your device and never sent to a server, so it is safe to use with private or production data.</p>
+  <h3>Can I convert a JSON file to CSV?</h3>
+  <p>Yes. Click <em>Upload JSON</em> and choose a .json file up to 12 MB, or paste the JSON into the input box. Then convert and download the CSV.</p>
+  <h3>What happens to nested JSON objects?</h3>
+  <p>Nested objects are flattened into dot-notation columns, so <code>address.city</code> becomes its own column. An empty nested object is written as <code>{}</code>.</p>
+  <h3>How do I turn a nested array into CSV rows?</h3>
+  <p>If your JSON contains an array of objects inside other objects, such as <code>data.users</code>, select it in the <em>Rows from</em> option. Each object in that array becomes one CSV row. Fields outside the selected array are not included.</p>
+  <h3>Why are some cells empty in my CSV?</h3>
+  <p>CSV needs the same columns in every row. If some JSON objects are missing a key that other objects have, that cell is left empty.</p>
+  <h3>Why does the preview show only 100 rows?</h3>
+  <p>The preview is limited to 100 rows to keep the page fast. <em>Copy CSV</em> and <em>Download CSV</em> always include every row.</p>
+  <h3>What is spreadsheet-safe export?</h3>
+  <p>It is an optional setting that adds an apostrophe before cells starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or a carriage return, so Excel and Google Sheets treat them as text instead of formulas. It protects against CSV formula injection and is off by default.</p>
+  <h3>Can I convert CSV back to JSON?</h3>
+  <p>Yes. Use the free <a href="/csv-to-json/">CSV to JSON converter</a>.</p>
+</section>
