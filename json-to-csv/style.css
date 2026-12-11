@@ -186,6 +186,16 @@ select, .file-input { padding: 12px 14px; }
 .info-section p, .step-card p { margin: 0 0 12px; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 .info-section h3 { margin: 16px 0 8px; color: var(--purple-700); font-size: 1.05rem; }
 .info-section a { color: var(--purple-700); font-weight: 700; }
+.info-section ul,
+.info-section ol { margin: 0 0 12px; padding-left: 1.3rem; }
+.info-section li { margin: 0 0 12px; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+.info-section li:last-child { margin-bottom: 0; }
+.info-section :not(pre) > code,
+.subtitle code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+.subtitle strong { color: var(--purple-900); }
 .step-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .step-card { padding: 20px; }
 .step-card h3 { margin: 0 0 8px; color: var(--purple-700); font-size: 1.05rem; }
@@ -206,8 +216,15 @@ select, .file-input { padding: 12px 14px; }
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.92rem;
   line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.json-example code {
+  display: block;
+  font: inherit;
+  white-space: pre;
 }
 
 .footer { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }

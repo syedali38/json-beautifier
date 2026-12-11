@@ -164,7 +164,7 @@ function applyPage(rel, html) {
 
 function walkHtml(dir, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (entry) {
-    if (dir === ROOT && [".git", "docs", "scripts", "src", "node_modules", "dist"].includes(entry.name)) return;
+    if (dir === ROOT && [".git", "docs", "scripts", "src", "node_modules", "dist", "seo-content"].includes(entry.name)) return;
     const abs = path.join(dir, entry.name);
     if (entry.isDirectory()) walkHtml(abs, out);
     else if (entry.name.endsWith(".html")) out.push(path.relative(ROOT, abs).split(path.sep).join("/"));
@@ -193,7 +193,7 @@ function writeSitemap() {
 
 function copyPublish(src, dest, top) {
   fs.mkdirSync(dest, { recursive: true });
-  const skipDirs = new Set([".git", "docs", "scripts", "src", "node_modules", "dist"]);
+  const skipDirs = new Set([".git", "docs", "scripts", "src", "node_modules", "dist", "seo-content"]);
   const skipFiles = new Set(["package.json", "package-lock.json", "PRD.md", "README.md"]);
   fs.readdirSync(src, { withFileTypes: true }).forEach(function (entry) {
     if (top && (entry.name.startsWith(".") || skipDirs.has(entry.name) || skipFiles.has(entry.name))) return;
