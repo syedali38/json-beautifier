@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jsonforgekit.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/about/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/fix-trailing-comma-json/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-diff/</loc>
@@ -34,15 +34,15 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-minifier/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-parse-error-unexpected-token/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-pretty-print/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-schema-validator/</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-single-quotes-to-double-quotes/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-csv/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-validator/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-viewer/</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonformatter-org-alternative/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonlint-alternative/</loc>
@@ -114,11 +114,11 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/remove-comments-from-json/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/sort-json-keys-alphabetically/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/tools/</loc>

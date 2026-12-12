@@ -133,9 +133,15 @@
     return base;
   }
 
-  function renderOutput(generated, rootName, withZod, withInterfaces) {
+  function renderOutput(generated, rootName, withZod, withInterfaces, withInfer) {
     if (withInterfaces === undefined) withInterfaces = true;
     var lines = [];
+    var emitInfer = !!(withZod && withInfer && !withInterfaces);
+    function pushInfer(typeName, schemaName) {
+      if (!emitInfer) return;
+      lines.push("export type " + typeName + " = z.infer<typeof " + schemaName + ">;");
+      lines.push("");
+    }
     if (withZod) lines.push('import { z } from "zod";', "");
     if (withInterfaces) {
       generated.interfaces.forEach(function (entry) {
@@ -160,13 +166,19 @@
         });
         lines.push("});");
         lines.push("");
+        pushInfer(entry.name, entry.name + "Schema");
       });
       if (generated.root !== rootName) {
         lines.push("export const " + rootName + "Schema = " + zodOf(generated.root, false) + ";");
         lines.push("");
+        pushInfer(rootName, rootName + "Schema");
       }
     }
     return lines.join("\n").replace(/\n+$/, "\n");
+  }
+
+  function downloadFileName(mode) {
+    return mode && mode.zod && !mode.interfaces ? "schema.ts" : "types.ts";
   }
 
   function mount() {
@@ -179,18 +191,31 @@
     var nameInput = document.getElementById("root-name");
     var zodBox = document.getElementById("zod-output");
     var interfacesBox = document.getElementById("ts-output-toggle");
+    var inferBox = document.getElementById("zod-infer");
     var statusMessage = document.getElementById("status-message");
     if (!editor || !output || !button) return;
 
     function outputMode() {
       return {
         zod: !!(zodBox && zodBox.checked),
-        interfaces: interfacesBox ? interfacesBox.checked : true
+        interfaces: interfacesBox ? interfacesBox.checked : true,
+        infer: !!(inferBox && inferBox.checked)
       };
+    }
+
+    function syncInferBox() {
+      if (!inferBox) return;
+      var zodOn = !!(zodBox && zodBox.checked);
+      var interfacesOn = !!(interfacesBox && interfacesBox.checked);
+      inferBox.disabled = !zodOn || interfacesOn;
+      if (!zodOn) inferBox.title = "Turn on Zod schema to add z.infer types.";
+      else if (interfacesOn) inferBox.title = "z.infer types use the same names as the TypeScript interfaces, so they are left out while that option is on.";
+      else inferBox.title = "Append export type Name = z.infer<typeof NameSchema> for each schema.";
     }
 
     function outputLabel(mode) {
       if (mode.zod && mode.interfaces) return "Zod schema and TypeScript";
+      if (mode.zod && mode.infer) return "Zod schema and inferred types";
       if (mode.zod) return "Zod schema";
       return "TypeScript";
     }
@@ -230,10 +255,16 @@
         return;
       }
       var name = rootName();
-      output.value = renderOutput(generateTypes(value, name), name, mode.zod, mode.interfaces);
-      showStatus(outputLabel(mode) + " generated in this browser. Nothing was uploaded.", "success");
+      output.value = renderOutput(generateTypes(value, name), name, mode.zod, mode.interfaces, mode.infer);
+      var skipped = mode.zod && mode.interfaces && mode.infer
+        ? " z.infer types were left out so they do not reuse the interface names."
+        : "";
+      showStatus(outputLabel(mode) + " generated in this browser." + skipped + " Nothing was uploaded.", "success");
     }
 
+    syncInferBox();
+    if (zodBox) zodBox.addEventListener("change", syncInferBox);
+    if (interfacesBox) interfacesBox.addEventListener("change", syncInferBox);
     button.addEventListener("click", generate);
     if (copyButton) {
       copyButton.addEventListener("click", function () {
@@ -263,7 +294,7 @@
         var url = URL.createObjectURL(blob);
         var link = document.createElement("a");
         link.href = url;
-        link.download = mode.zod && !mode.interfaces ? "schema.ts" : "types.ts";
+        link.download = downloadFileName(mode);
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -287,5 +318,5 @@
     });
   }
 
-  return { generateTypes: generateTypes, renderOutput: renderOutput, mount: mount };
+  return { generateTypes: generateTypes, renderOutput: renderOutput, downloadFileName: downloadFileName, mount: mount };
 });

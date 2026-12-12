@@ -31,22 +31,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON to Zod Schema - Generate Zod from JSON Free</title>
-    <meta name="description" content="Generate a Zod schema from one JSON value in your browser, then copy the result. Inference runs locally. Nothing is uploaded." />
+    <title>JSON to Zod Schema Generator Online (with z.infer Types)</title>
+    <meta name="description" content="Generate a Zod schema and z.infer TypeScript types from JSON online. Handles nested objects, arrays, optional fields and unions. Runs in your browser." />
     <link rel="canonical" href="https://jsonforgekit.com/json-to-zod-schema/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSONForgeKit" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="JSON to Zod Schema - Generate Zod from JSON Free" />
-    <meta property="og:description" content="Generate a Zod schema from one JSON value in your browser, then copy the result. Inference runs locally. Nothing is uploaded." />
+    <meta property="og:title" content="JSON to Zod Schema Generator Online (with z.infer Types)" />
+    <meta property="og:description" content="Generate a Zod schema and z.infer TypeScript types from JSON online. Handles nested objects, arrays, optional fields and unions. Runs in your browser." />
     <meta property="og:url" content="https://jsonforgekit.com/json-to-zod-schema/" />
     <meta property="og:image" content="https://jsonforgekit.com/og/json-to-zod-schema.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="JSON to Zod schema generator. No upload, 100% in-browser." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="JSON to Zod Schema - Generate Zod from JSON Free" />
-    <meta name="twitter:description" content="Generate a Zod schema from one JSON value in your browser, then copy the result. Inference runs locally. Nothing is uploaded." />
+    <meta name="twitter:title" content="JSON to Zod Schema Generator Online (with z.infer Types)" />
+    <meta name="twitter:description" content="Generate a Zod schema and z.infer TypeScript types from JSON online. Handles nested objects, arrays, optional fields and unions. Runs in your browser." />
     <meta name="twitter:image" content="https://jsonforgekit.com/og/json-to-zod-schema.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
@@ -60,7 +60,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://jsonforgekit.com/json-to-zod-schema/",
-  "description": "Generate a Zod schema from one JSON value in your browser, then copy the result. Inference runs locally. Nothing is uploaded.",
+  "description": "Generate a Zod schema and z.infer TypeScript types from JSON online. Handles nested objects, arrays, optional fields and unions. Runs in your browser.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -105,39 +105,63 @@
       "name": "Does the Zod generator upload my JSON?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The schema is built from JSON.parse in this browser. The result stays in the text box until you copy or download it."
+        "text": "No. The schema is generated entirely in your browser. Your JSON is never sent to a server."
       }
     },
     {
       "@type": "Question",
-      "name": "Is the Zod schema turned on by default?",
+      "name": "What does the Add z.infer types option do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The Zod schema checkbox starts checked, so Generate writes z.object schemas and the Zod import. You can turn it off."
+        "text": "It adds a TypeScript type for every generated schema using z.infer, for example export type Root = z.infer<typeof RootSchema>. You get both runtime validation and a static type from one definition."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I also get TypeScript interfaces?",
+      "name": "Why are the z.infer types missing when I also select TypeScript interfaces?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Turn on TypeScript interfaces. The same sample then writes exported interfaces next to the Zod schema. Leave it off for a schema-only file."
+        "text": "The interfaces and the inferred types would use the same names, such as Root, which TypeScript does not allow. When both are selected the interfaces are kept and the z.infer lines are left out."
       }
     },
     {
       "@type": "Question",
-      "name": "What does a field in the schema look like?",
+      "name": "How are nested objects converted?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each object key becomes a Zod field. Strings, numbers, booleans, null, arrays, and nested objects map to the matching z method. A missing key in an array of objects is optional."
+        "text": "Each nested object gets its own exported schema, named from the parent and the key. A profile object inside Root becomes RootProfileSchema and is referenced from the parent schema. Repeated names get a numeric suffix."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this page install the zod package?",
+      "name": "How does the generator find optional fields?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It only writes TypeScript source that imports zod. You install the package in your own project. The generator never runs a network request for the JSON."
+        "text": "Only from arrays of objects. When a key is missing from some objects in an array, that field is marked .optional(). A single object cannot show which fields are optional, so all its fields are required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it detect emails, UUIDs or dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every string becomes z.string(). If you need stricter checks, add them yourself, for example an email, UUID or minimum-length rule, after copying the schema."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is null generated as z.null() instead of nullable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A null value in your sample is written as z.null() because the real type of the field is unknown. If the field can also hold a string or number, change it to something like z.string().nullable(). Inside arrays of objects, values that differ are combined with z.union."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this page install Zod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When Zod schema is checked, the generated file starts with import { z } from \"zod\". Install the package in your project with npm install zod."
       }
     }
   ]
@@ -205,7 +229,7 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON to Zod</span></nav>
 <!-- /generated:crumbs -->
 <h1>JSON to Zod Schema Generator Online</h1>
-        <p class="subtitle">Paste JSON, or use the sample already in the editor. Zod output is on. Turn on TypeScript interfaces only if you want them too. Generation stays in this browser.</p>
+        <p class="subtitle">Paste a JSON sample and get a ready-to-use <strong>Zod schema</strong> with matching <code>z.infer</code> TypeScript types. Nested objects, arrays, optional fields and unions are handled automatically. Everything runs <strong>100% in your browser</strong>, so your JSON never leaves your device.</p>
       </header>
       <main>
         <section class="card" aria-label="JSON to Zod schema">
@@ -215,7 +239,10 @@
   "name": "Ada Lovelace",
   "active": true,
   "score": null,
-  "tags": ["json", "zod"]
+  "tags": ["json", "zod"],
+  "profile": {
+    "city": "London"
+  }
 }</textarea>
           <div class="actions" role="group" aria-label="Zod actions">
             <button type="button" id="generate-btn" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter">Generate Zod schema</button>
@@ -223,6 +250,7 @@
               <input id="root-name" class="field-input" type="text" value="Root" autocomplete="off" spellcheck="false" />
             </label>
             <label class="check" for="zod-output"><input id="zod-output" type="checkbox" checked /> Zod schema</label>
+            <label class="check" for="zod-infer"><input id="zod-infer" type="checkbox" checked /> Add z.infer types</label>
             <label class="check" for="ts-output-toggle"><input id="ts-output-toggle" type="checkbox" /> TypeScript interfaces</label>
             <button type="button" id="copy-btn" class="btn btn-secondary">Copy schema</button>
             <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download schema file">Download .ts</button>
@@ -241,27 +269,135 @@
           <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
         </section>
         <p id="fix-toast" class="toast" hidden></p>
-        <section class="info-section" aria-labelledby="rules-heading">
-          <h2 id="rules-heading">A sample object becomes a Zod schema</h2>
-          <p>This page uses the same generator as <a href="/json-to-typescript/">JSON to TypeScript</a>. Here the Zod checkbox starts checked, and TypeScript interfaces stay off until you turn them on. The result begins with <code>import { z } from "zod"</code> and an <code>export const RootSchema = z.object(...)</code> built from the sample.</p>
-          <h3>What each JSON value becomes</h3>
-          <p>A string becomes <code>z.string()</code>, a number becomes <code>z.number()</code>, a boolean becomes <code>z.boolean()</code>, and null becomes <code>z.null()</code>. Nested objects become their own <code>z.object</code> schemas. An array of objects uses one object schema, and a key missing from some rows is <code>.optional()</code>.</p>
-          <h3>Example</h3>
-          <p>Input: <code>{"name":"Ada","active":true,"tags":["json"]}</code>. The schema requires <code>name</code> as a string, <code>active</code> as a boolean, and <code>tags</code> as an array of strings. The generator does not install Zod and does not upload the JSON. If JSON.parse rejects the sample, repair it first on the <a href="/">formatter</a>.</p>
+        <section class="info-section" aria-labelledby="how-to-heading">
+          <h2 id="how-to-heading">How to Generate a Zod Schema from JSON</h2>
+          <ol>
+            <li><strong>Paste your JSON</strong> into the input box. A sample is already loaded so you can see how it works.</li>
+            <li><strong>Set the options.</strong> Choose a <em>Root name</em> (default <code>Root</code>), keep <em>Zod schema</em> and <em>Add z.infer types</em> checked, and turn on <em>TypeScript interfaces</em> only if you also want plain interfaces.</li>
+            <li><strong>Click Generate Zod schema</strong>, or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd> while the cursor is in the input box.</li>
+            <li><strong>Copy schema or Download .ts.</strong> Zod-only output downloads as <code>schema.ts</code>; when interfaces are included it downloads as <code>types.ts</code>.</li>
+          </ol>
         </section>
+
+        <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Example: JSON to Zod Schema With z.infer Types</h2>
+          <p>This JSON sample:</p>
+          <pre class="json-example"><code>{
+  "name": "Ada Lovelace",
+  "active": true,
+  "score": null,
+  "tags": ["json", "zod"],
+  "profile": {
+    "city": "London"
+  }
+}</code></pre>
+          <p>becomes this TypeScript file:</p>
+          <pre class="json-example"><code>import { z } from "zod";
+
+export const RootProfileSchema = z.object({
+  "city": z.string(),
+});
+
+export type RootProfile = z.infer&lt;typeof RootProfileSchema&gt;;
+
+export const RootSchema = z.object({
+  "name": z.string(),
+  "active": z.boolean(),
+  "score": z.null(),
+  "tags": z.array(z.string()),
+  "profile": RootProfileSchema,
+});
+
+export type Root = z.infer&lt;typeof RootSchema&gt;;</code></pre>
+          <p>The nested <code>profile</code> object got its own schema and type, and the root schema reuses it.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="values-heading">
+          <h2 id="values-heading">What Each JSON Value Becomes</h2>
+          <div class="table-wrap">
+            <table class="comparison">
+              <thead>
+                <tr><th scope="col">JSON value</th><th scope="col">Zod output</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>String</td><td><code>z.string()</code></td></tr>
+                <tr><td>Number</td><td><code>z.number()</code></td></tr>
+                <tr><td>Boolean</td><td><code>z.boolean()</code></td></tr>
+                <tr><td><code>null</code></td><td><code>z.null()</code></td></tr>
+                <tr><td>Object</td><td><code>z.object({ ... })</code>, exported as its own schema</td></tr>
+                <tr><td>Array of values</td><td><code>z.array(z.string())</code> and so on</td></tr>
+                <tr><td>Empty array</td><td><code>z.array(z.unknown())</code></td></tr>
+                <tr><td>Array of mixed values</td><td><code>z.array(z.union([ ... ]))</code></td></tr>
+                <tr><td>Array of objects</td><td>One object schema that merges every item</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="optional-heading">
+          <h2 id="optional-heading">Optional Fields and Unions From Arrays</h2>
+          <p>When your JSON contains an array of objects, the generator reads every item and builds one schema:</p>
+          <ul>
+            <li>A key that is missing from some items is marked <code>.optional()</code>.</li>
+            <li>A field whose type differs between items is combined with <code>z.union</code>, for example <code>z.union([z.string(), z.null()])</code>.</li>
+          </ul>
+          <p>A single object cannot show which fields are optional, so every field in it is required, even if its value is <code>null</code>. To get accurate optional fields, paste an array with several realistic objects.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="use-heading">
+          <h2 id="use-heading">Use the Generated Schema in TypeScript</h2>
+          <p>Install Zod in your project, save the generated file, and validate real data with it:</p>
+          <pre class="json-example"><code>npm install zod</code></pre>
+          <pre class="json-example"><code>import { RootSchema, type Root } from "./schema";
+
+const res = await fetch("/api/user");
+const result = RootSchema.safeParse(await res.json());
+
+if (result.success) {
+  const user: Root = result.data;   // typed and validated
+} else {
+  console.error(result.error);
+}</code></pre>
+          <p>The schema checks the data at runtime, and the <code>Root</code> type gives you autocomplete and compile-time checks from the same definition.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="infer-heading">
+          <h2 id="infer-heading">z.infer Types and TypeScript Interfaces</h2>
+          <p><strong>Add z.infer types</strong> is on by default and writes one type per schema. If you also tick <strong>TypeScript interfaces</strong>, the output contains <code>export interface Root</code>. The inferred <code>Root</code> type would use the same name, which TypeScript does not allow, so in that case the interfaces are kept and the <code>z.infer</code> lines are left out. The status message tells you when this happens.</p>
+          <p>Only need interfaces? Use the <a href="/json-to-typescript/">JSON to TypeScript</a> generator.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="limits-heading">
+          <h2 id="limits-heading">What This Generator Does Not Do</h2>
+          <p>The schema is inferred from one sample, so check it before you rely on it:</p>
+          <ul>
+            <li><strong>No format detection.</strong> Emails, UUIDs, dates and URLs are all <code>z.string()</code>. Add rules such as email, UUID or minimum length yourself.</li>
+            <li><strong><code>null</code> is <code>z.null()</code>.</strong> If the field can also hold a value, change it to something like <code>z.string().nullable()</code>.</li>
+            <li><strong>Integers are <code>z.number()</code>.</strong> Add an integer check if you need one.</li>
+            <li><strong>No enums or literals.</strong> A string field with a few repeated values stays <code>z.string()</code>.</li>
+            <li><strong>No JSON repair.</strong> The input must be valid JSON. Fix quotes, comments or trailing commas first with the <a href="/json-single-quotes-to-double-quotes/">JSON Auto-Fixer</a> or check it in the <a href="/json-validator/">JSON Validator</a>.</li>
+          </ul>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
           <h3>Does the Zod generator upload my JSON?</h3>
-          <p>No. The schema is built from JSON.parse in this browser. The result stays in the text box until you copy or download it.</p>
-          <h3>Is the Zod schema turned on by default?</h3>
-          <p>Yes. The Zod schema checkbox starts checked, so Generate writes z.object schemas and the Zod import. You can turn it off.</p>
-          <h3>Can I also get TypeScript interfaces?</h3>
-          <p>Yes. Turn on TypeScript interfaces. The same sample then writes exported interfaces next to the Zod schema. Leave it off for a schema-only file.</p>
-          <h3>What does a field in the schema look like?</h3>
-          <p>Each object key becomes a Zod field. Strings, numbers, booleans, null, arrays, and nested objects map to the matching z method. A missing key in an array of objects is optional.</p>
-          <h3>Does this page install the zod package?</h3>
-          <p>No. It only writes TypeScript source that imports zod. You install the package in your own project. The generator never runs a network request for the JSON.</p>
+          <p>No. The schema is generated entirely in your browser. Your JSON is never sent to a server.</p>
+          <h3>What does the Add z.infer types option do?</h3>
+          <p>It adds a TypeScript type for every generated schema using z.infer, for example <code>export type Root = z.infer&lt;typeof RootSchema&gt;</code>. You get both runtime validation and a static type from one definition.</p>
+          <h3>Why are the z.infer types missing when I also select TypeScript interfaces?</h3>
+          <p>The interfaces and the inferred types would use the same names, such as Root, which TypeScript does not allow. When both are selected the interfaces are kept and the z.infer lines are left out.</p>
+          <h3>How are nested objects converted?</h3>
+          <p>Each nested object gets its own exported schema, named from the parent and the key. A profile object inside Root becomes RootProfileSchema and is referenced from the parent schema. Repeated names get a numeric suffix.</p>
+          <h3>How does the generator find optional fields?</h3>
+          <p>Only from arrays of objects. When a key is missing from some objects in an array, that field is marked .optional(). A single object cannot show which fields are optional, so all its fields are required.</p>
+          <h3>Does it detect emails, UUIDs or dates?</h3>
+          <p>No. Every string becomes z.string(). If you need stricter checks, add them yourself, for example an email, UUID or minimum-length rule, after copying the schema.</p>
+          <h3>Why is null generated as z.null() instead of nullable?</h3>
+          <p>A null value in your sample is written as z.null() because the real type of the field is unknown. If the field can also hold a string or number, change it to something like z.string().nullable(). Inside arrays of objects, values that differ are combined with z.union.</p>
+          <h3>Does this page install Zod?</h3>
+          <p>No. When Zod schema is checked, the generated file starts with <code>import { z } from "zod"</code>. Install the package in your project with <code>npm install zod</code>.</p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3><p>Generate TypeScript interfaces from a JSON value in the browser.</p></article>
