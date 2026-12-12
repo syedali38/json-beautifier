@@ -31,22 +31,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>Remove Comments from JSON - JSONC to JSON Free</title>
-    <meta name="description" content="Strip // and /* */ comments from JSONC in your browser and write strict JSON. Comments inside strings stay. Nothing is uploaded." />
+    <title>Remove Comments from JSON (JSONC to JSON) Online</title>
+    <meta name="description" content="Remove // and /* */ comments from JSON or JSONC files like tsconfig.json and convert them to strict JSON. Comments inside strings stay. Runs in your browser." />
     <link rel="canonical" href="https://jsonforgekit.com/remove-comments-from-json/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSONForgeKit" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Remove Comments from JSON - JSONC to JSON Free" />
-    <meta property="og:description" content="Strip // and /* */ comments from JSONC in your browser and write strict JSON. Comments inside strings stay. Nothing is uploaded." />
+    <meta property="og:title" content="Remove Comments from JSON (JSONC to JSON) Online" />
+    <meta property="og:description" content="Remove // and /* */ comments from JSON or JSONC files like tsconfig.json and convert them to strict JSON. Comments inside strings stay. Runs in your browser." />
     <meta property="og:url" content="https://jsonforgekit.com/remove-comments-from-json/" />
     <meta property="og:image" content="https://jsonforgekit.com/og/remove-comments-from-json.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Remove comments from JSON. No upload, 100% in-browser." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Remove Comments from JSON - JSONC to JSON Free" />
-    <meta name="twitter:description" content="Strip // and /* */ comments from JSONC in your browser and write strict JSON. Comments inside strings stay. Nothing is uploaded." />
+    <meta name="twitter:title" content="Remove Comments from JSON (JSONC to JSON) Online" />
+    <meta name="twitter:description" content="Remove // and /* */ comments from JSON or JSONC files like tsconfig.json and convert them to strict JSON. Comments inside strings stay. Runs in your browser." />
     <meta name="twitter:image" content="https://jsonforgekit.com/og/remove-comments-from-json.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
@@ -60,7 +60,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://jsonforgekit.com/remove-comments-from-json/",
-  "description": "Strip // and /* */ comments from JSONC in your browser and write strict JSON. Comments inside strings stay. Nothing is uploaded.",
+  "description": "Remove // and /* */ comments from JSON or JSONC files like tsconfig.json and convert them to strict JSON. Comments inside strings stay. Runs in your browser.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -105,15 +105,23 @@
       "name": "Why does JSON.parse reject comments?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RFC 8259 JSON has no comment syntax. A // or /* */ comment outside a string is invalid, even when TypeScript or an editor accepts that file as JSONC."
+        "text": "The JSON standard (RFC 8259) has no comment syntax, so JSON.parse fails with an error such as Unexpected token '/'. Files like tsconfig.json use a looser format called JSONC, which tools such as TypeScript and VS Code accept but strict parsers do not."
       }
     },
     {
       "@type": "Question",
-      "name": "Does removing comments upload the JSON?",
+      "name": "What is the difference between JSON and JSONC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The sample and anything you paste or open from a local .json file are repaired in this browser. Nothing is sent to a server."
+        "text": "JSONC is JSON with comments, and usually trailing commas, allowed. Strict JSON allows neither. This tool converts JSONC to strict JSON by removing the comments and trailing commas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I remove comments from tsconfig.json?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the file, click Auto-Fix Errors and copy the result. TypeScript itself accepts comments in tsconfig.json, so only remove them when another tool needs strict JSON, and keep your original file with its comments."
       }
     },
     {
@@ -121,23 +129,31 @@
       "name": "Which comments does Auto-Fix remove?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It removes // comments through the end of the line and /* */ block comments when those markers sit outside a string. Then it parses the result as JSON."
+        "text": "It removes // line comments and /* */ block comments that are outside of strings. # comments are not removed."
       }
     },
     {
       "@type": "Question",
-      "name": "Does a comment inside a string stay?",
+      "name": "Does a // inside a string stay?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Comment markers inside a quoted string stay part of that string. Only comments outside strings are stripped."
+        "text": "Yes. Text inside a quoted string is never treated as a comment, so a URL such as \"https://example.com\" stays exactly as it is."
       }
     },
     {
       "@type": "Question",
-      "name": "What is left after the comments are removed?",
+      "name": "Will my file keep its original layout?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A formatted JSON value that JSON.parse accepts. Keys, strings, numbers, arrays, and objects stay. The status line reports how many comments were removed."
+        "text": "No. The result is re-written as formatted JSON with the indentation you choose, so spacing and blank lines from the original file are not kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my JSON uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server."
       }
     }
   ]
@@ -204,8 +220,8 @@
         <!-- generated:crumbs -->
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Remove Comments from JSON</span></nav>
 <!-- /generated:crumbs -->
-<h1>Remove Comments from JSON Online</h1>
-        <p class="subtitle">A tsconfig-style JSONC sample is already in the editor. Auto-Fix strips <code>//</code> and <code>/* */</code> comments and writes JSON that JSON.parse accepts. Nothing is uploaded.</p>
+<h1>Remove Comments from JSON Online (JSONC to JSON)</h1>
+        <p class="subtitle">Paste JSON with comments, such as a <code>tsconfig.json</code> or VS Code <code>settings.json</code>, and click <strong>Auto-Fix Errors</strong>. Line comments (<code>//</code>) and block comments (<code>/* */</code>) are removed, and you get strict JSON that <code>JSON.parse</code> accepts. Everything runs <strong>100% in your browser</strong>.</p>
       </header>
       <main>
         <section class="card" aria-label="JSON editor" data-formatter data-primary-action="fix">
@@ -242,8 +258,8 @@
               </select>
             </label>
 
-            <label class="btn btn-secondary file-btn">Upload .json
-              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Upload a JSON file up to 10 MB" />
+            <label class="btn btn-secondary file-btn">Upload .json/.jsonc
+              <input id="file-input" class="file-input" type="file" accept=".json,.jsonc,application/json,text/json" aria-label="Upload a .json or .jsonc file up to 10 MB" />
             </label>
             <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download JSON file">Download .json</button>
             <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
@@ -280,28 +296,97 @@
           <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
         </section>
         <p id="fix-toast" class="toast" hidden></p>
-        <section class="info-section" aria-labelledby="rules-heading">
-          <h2 id="rules-heading">JSONC comments are not RFC 8259 JSON</h2>
-          <p>JSON.parse follows RFC 8259. A comment is not a value, so <code>// note</code> and <code>/* note */</code> outside a string make the text invalid JSON. TypeScript's <code>tsconfig.json</code>, VS Code settings, and JSONC files use those comments anyway. This page runs the same Auto-Fix scanner as the formatter and writes a comment-free result in the browser.</p>
-          <h3>Line comment</h3>
-          <p>Before: <code>{ // editor only\n  "strict": true }</code>. After Auto-Fix: <code>{\n  "strict": true\n}</code>. The scanner drops characters from <code>//</code> through the end of that line, then parses the rest.</p>
-          <h3>Block comment</h3>
-          <p>Before: <code>{ "target": "ES2022" /* emit modern JavaScript */ }</code>. After Auto-Fix the block comment is gone and the key stays. A comment marker inside a string, such as <code>"keep // this"</code>, stays part of the string.</p>
-          <p>Beautify still refuses the original JSONC and reports the line and column. Use Auto-Fix when you want the comments removed. Trailing commas and single quotes in the same file are repaired by the same pass. See <a href="/fix-trailing-comma-json/">Fix trailing comma in JSON</a> for that case on its own.</p>
+        <section class="info-section" aria-labelledby="how-to-heading">
+          <h2 id="how-to-heading">How to Remove Comments from JSON</h2>
+          <ol>
+            <li><strong>Add your file.</strong> Paste it into the editor, drag in or click <em>Upload .json/.jsonc</em> to open a .json or .jsonc file (up to 10 MB), or click <em>Load example</em>.</li>
+            <li><strong>Set Indentation</strong> to 2 Spaces, 4 Spaces, or Tab, then <strong>click Auto-Fix Errors</strong> or press <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>Enter</kbd>. The result uses that indentation. The status line reports what was fixed, including how many comments were removed.</li>
+            <li><strong>Copy JSON or Download .json.</strong> Download saves <code>formatted.json</code>. Changing the indentation after Auto-Fix does not reformat the result while the input is still the original text.</li>
+          </ol>
         </section>
+
+        <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Example: JSONC to Strict JSON</h2>
+          <p>This JSONC has three comments, a URL and a trailing comma:</p>
+          <pre class="json-example"><code>{
+  // Project settings
+  "name": "my-app", /* required */
+  "homepage": "https://example.com", // homepage URL
+  "strict": true,
+}</code></pre>
+          <p>After Auto-Fix it becomes valid JSON:</p>
+          <pre class="json-example"><code>{
+  "name": "my-app",
+  "homepage": "https://example.com",
+  "strict": true
+}</code></pre>
+          <p>The <code>// homepage URL</code> comment is removed. The URL stays because the <code>//</code> inside the string is not a comment.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="files-heading">
+          <h2 id="files-heading">Which Files Contain JSON Comments?</h2>
+          <p>Many developer tools use JSONC, which is JSON that allows comments. Common examples are:</p>
+          <ul>
+            <li><code>tsconfig.json</code> and <code>jsconfig.json</code></li>
+            <li>VS Code <code>settings.json</code>, <code>launch.json</code> and <code>tasks.json</code></li>
+            <li><code>devcontainer.json</code></li>
+            <li>Other configuration files copied from documentation or tutorials</li>
+          </ul>
+          <p>These tools accept comments, but APIs, <code>JSON.parse</code>, Python's <code>json.load</code> and many other parsers do not. That is when you need to remove the comments first.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="rules-heading">
+          <h2 id="rules-heading">What Gets Removed and What Stays</h2>
+          <ul>
+            <li><strong>Removed:</strong> <code>//</code> comments up to the end of the line, and <code>/* ... */</code> block comments, including multi-line ones.</li>
+            <li><strong>Kept:</strong> any <code>//</code> or <code>/*</code> inside a quoted string, such as URLs and glob patterns.</li>
+            <li><strong>Not removed:</strong> <code>#</code> comments. Delete those by hand.</li>
+            <li><strong>Unclosed block comment:</strong> a <code>/*</code> without a closing <code>*/</code> removes everything after it. If part of your file disappears, check for a missing <code>*/</code>.</li>
+            <li><strong>Layout changes:</strong> the output is formatted JSON with your chosen indentation, not your original spacing with only the comments deleted.</li>
+            <li><strong>Extra fixes:</strong> the same click also removes trailing commas, rewrites single quotes, quotes unquoted keys and converts Python <code>True</code>, <code>False</code> and <code>None</code>. Learn more in <a href="/json-single-quotes-to-double-quotes/">Python dict to JSON</a> and <a href="/fix-trailing-comma-json/">Fix Trailing Commas</a>.</li>
+          </ul>
+          <p>The Beautify, Minify and Validate buttons do not strip comments. They report the parse error instead, so use <em>Auto-Fix Errors</em> for comments.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="why-heading">
+          <h2 id="why-heading">Why JSON.parse Rejects Comments</h2>
+          <p>The JSON standard (RFC 8259) has no comment syntax. When a parser meets <code>//</code> or <code>/*</code>, it stops with an error such as <code>Unexpected token '/'</code>. If you see that message, your file is probably JSONC. For other parse errors, see <a href="/json-parse-error-unexpected-token/">how to fix JSON parse errors</a>.</p>
+          <p>Do not remove comments from a config file that its own tool reads, such as <code>tsconfig.json</code>. TypeScript and VS Code accept comments. Use this tool to create a strict-JSON copy when another program needs it.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Remove Comments from JSON in Code</h2>
+          <p>To handle JSONC automatically in your own project, use a parser that understands comments:</p>
+          <h3>JavaScript / Node.js</h3>
+          <pre class="json-example"><code>import stripJsonComments from "strip-json-comments";
+
+const data = JSON.parse(stripJsonComments(text));</code></pre>
+          <p>The <code>jsonc-parser</code> package, used by VS Code, can also parse and edit JSONC while keeping its comments.</p>
+          <h3>Python</h3>
+          <pre class="json-example"><code>import json5   # pip install json5
+
+with open("tsconfig.json", encoding="utf-8") as f:
+    data = json5.load(f)   # accepts comments and trailing commas</code></pre>
+          <p>Avoid removing comments with a simple regular expression. It can damage strings that contain <code>//</code>, such as URLs.</p>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
           <h3>Why does JSON.parse reject comments?</h3>
-          <p>RFC 8259 JSON has no comment syntax. A // or /* */ comment outside a string is invalid, even when TypeScript or an editor accepts that file as JSONC.</p>
-          <h3>Does removing comments upload the JSON?</h3>
-          <p>No. The sample and anything you paste or open from a local .json file are repaired in this browser. Nothing is sent to a server.</p>
+          <p>The JSON standard (RFC 8259) has no comment syntax, so JSON.parse fails with an error such as Unexpected token '/'. Files like tsconfig.json use a looser format called JSONC, which tools such as TypeScript and VS Code accept but strict parsers do not.</p>
+          <h3>What is the difference between JSON and JSONC?</h3>
+          <p>JSONC is JSON with comments, and usually trailing commas, allowed. Strict JSON allows neither. This tool converts JSONC to strict JSON by removing the comments and trailing commas.</p>
+          <h3>Can I remove comments from tsconfig.json?</h3>
+          <p>Yes. Paste the file, click Auto-Fix Errors and copy the result. TypeScript itself accepts comments in tsconfig.json, so only remove them when another tool needs strict JSON, and keep your original file with its comments.</p>
           <h3>Which comments does Auto-Fix remove?</h3>
-          <p>It removes // comments through the end of the line and /* */ block comments when those markers sit outside a string. Then it parses the result as JSON.</p>
-          <h3>Does a comment inside a string stay?</h3>
-          <p>Yes. Comment markers inside a quoted string stay part of that string. Only comments outside strings are stripped.</p>
-          <h3>What is left after the comments are removed?</h3>
-          <p>A formatted JSON value that JSON.parse accepts. Keys, strings, numbers, arrays, and objects stay. The status line reports how many comments were removed.</p>
+          <p>It removes // line comments and /* */ block comments that are outside of strings. # comments are not removed.</p>
+          <h3>Does a // inside a string stay?</h3>
+          <p>Yes. Text inside a quoted string is never treated as a comment, so a URL such as "https://example.com" stays exactly as it is.</p>
+          <h3>Will my file keep its original layout?</h3>
+          <p>No. The result is re-written as formatted JSON with the indentation you choose, so spacing and blank lines from the original file are not kept.</p>
+          <h3>Is my JSON uploaded?</h3>
+          <p>No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server.</p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></h3><p>Repair trailing commas and check the JSON in the browser.</p></article>

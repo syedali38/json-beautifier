@@ -348,9 +348,9 @@
     if (!file) return;
     var name = file.name || "file";
     var type = file.type || "";
-    var isJson = /\.json$/i.test(name) || type === "application/json" || type === "text/json";
+    var isJson = /\.jsonc?$/i.test(name) || type === "application/json" || type === "text/json";
     if (!isJson) {
-      showStatus("Choose a .json file. Nothing was uploaded.", "error");
+      showStatus("Choose a .json or .jsonc file. Nothing was uploaded.", "error");
       return;
     }
     if (file.size > MAX_FILE_BYTES) {

@@ -212,8 +212,8 @@
               </select>
             </label>
 
-            <label class="btn btn-secondary file-btn">Upload .json
-              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Upload a JSON file up to 10 MB" />
+            <label class="btn btn-secondary file-btn">Upload .json/.jsonc
+              <input id="file-input" class="file-input" type="file" accept=".json,.jsonc,application/json,text/json" aria-label="Upload a .json or .jsonc file up to 10 MB" />
             </label>
             <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download JSON file">Download .json</button>
             <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
@@ -249,7 +249,7 @@
         <section class="info-section" aria-labelledby="how-dict-heading">
           <h2 id="how-dict-heading">How to Convert a Python Dict to JSON</h2>
           <ol>
-            <li><strong>Add your data.</strong> Paste it into the editor, drag in or click <em>Upload .json</em> to open a file (up to 10 MB), or click <em>Load example</em>.</li>
+            <li><strong>Add your data.</strong> Paste it into the editor, drag in or click <em>Upload .json/.jsonc</em> to open a .json or .jsonc file (up to 10 MB), or click <em>Load example</em>.</li>
             <li><strong>Set Indentation</strong> to 2 Spaces, 4 Spaces, or Tab, then <strong>click Auto-Fix Errors</strong> or press <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>Enter</kbd>. The result uses that indentation. The status line reports what was fixed.</li>
             <li><strong>Copy JSON or Download .json.</strong> Download saves <code>formatted.json</code>. Changing the indentation after Auto-Fix does not reformat the result while the input is still the original text.</li>
           </ol>

@@ -203,8 +203,8 @@
                 <option value="tab">Tab</option>
               </select>
             </label>
-            <label class="btn btn-secondary file-btn">Upload .json
-              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Upload a JSON file up to 10 MB" />
+            <label class="btn btn-secondary file-btn">Upload .json/.jsonc
+              <input id="file-input" class="file-input" type="file" accept=".json,.jsonc,application/json,text/json" aria-label="Upload a .json or .jsonc file up to 10 MB" />
             </label>
             <button type="button" id="download-btn" class="btn btn-secondary" aria-label="Download JSON file">Download .json</button>
             <button type="button" id="copy-btn" class="btn btn-secondary">Copy JSON</button>
@@ -434,7 +434,7 @@
                 Paste one JSON value into JSON input. An object, array, string,
                 number, boolean, or null is accepted. Leading and trailing
                 spaces are ignored. A box that contains only spaces is treated
-                as empty. You can also drop a .json file on the input, or choose Upload .json. Files up to 10 MB are read in this browser and are not uploaded.
+                as empty. You can also drop a .json or .jsonc file on the input, or choose Upload .json/.jsonc. Files up to 10 MB are read in this browser and are not uploaded.
               </p>
             </article>
             <article class="step-card">

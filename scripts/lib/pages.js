@@ -73,8 +73,8 @@ function toolCard(preset) {
                 <option value="tab">Tab</option>
               </select>
             </label>
-            <label class="btn btn-secondary file-btn">Open .json
-              <input id="file-input" class="file-input" type="file" accept=".json,application/json,text/json" aria-label="Open a JSON file up to 10 MB. It is read in this browser." />
+            <label class="btn btn-secondary file-btn">Open .json/.jsonc
+              <input id="file-input" class="file-input" type="file" accept=".json,.jsonc,application/json,text/json" aria-label="Open a .json or .jsonc file up to 10 MB. It is read in this browser." />
             </label>
             ${button("download-btn", "Download .json", false)}
             ${button("copy-btn", "Copy JSON", false)}
