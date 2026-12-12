@@ -31,22 +31,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JWT Decoder Online - Read Header and Payload Locally</title>
-    <meta name="description" content="Decode a JWT header and payload in your browser and read the exp time. The signature is not verified here. The token is not uploaded." />
+    <title>JWT Decoder Online: Decode Token and Check Expiry</title>
+    <meta name="description" content="Decode a JWT header and payload online and see if the token has expired. Shows exp, iat and nbf in local time and UTC. Runs in your browser." />
     <link rel="canonical" href="https://jsonforgekit.com/jwt-decoder/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSONForgeKit" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="JWT Decoder Online - Read Header and Payload Locally" />
-    <meta property="og:description" content="Decode a JWT header and payload in your browser and read the exp time. The signature is not verified here. The token is not uploaded." />
+    <meta property="og:title" content="JWT Decoder Online: Decode Token and Check Expiry" />
+    <meta property="og:description" content="Decode a JWT header and payload online and see if the token has expired. Shows exp, iat and nbf in local time and UTC. Runs in your browser." />
     <meta property="og:url" content="https://jsonforgekit.com/jwt-decoder/" />
     <meta property="og:image" content="https://jsonforgekit.com/og/jwt-decoder.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="JWT Decoder. No upload, 100% in-browser." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="JWT Decoder Online - Read Header and Payload Locally" />
-    <meta name="twitter:description" content="Decode a JWT header and payload in your browser and read the exp time. The signature is not verified here. The token is not uploaded." />
+    <meta name="twitter:title" content="JWT Decoder Online: Decode Token and Check Expiry" />
+    <meta name="twitter:description" content="Decode a JWT header and payload online and see if the token has expired. Shows exp, iat and nbf in local time and UTC. Runs in your browser." />
     <meta name="twitter:image" content="https://jsonforgekit.com/og/jwt-decoder.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
@@ -60,7 +60,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://jsonforgekit.com/jwt-decoder/",
-  "description": "Decode a JWT header and payload in your browser and read the exp time. The signature is not verified here. The token is not uploaded.",
+  "description": "Decode a JWT header and payload online and see if the token has expired. Shows exp, iat and nbf in local time and UTC. Runs in your browser.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -96,52 +96,76 @@
 }
 </script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does the JWT decoder upload my token?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Header, payload, and expiration are decoded in your browser. The token never leaves this page unless you copy it yourself."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does this page verify the signature?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. It decodes the header and payload and shows the signature text. It does not check the signature and it does not send the token to a verification service."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is exp shown?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A numeric exp claim is converted to your local time and to UTC. The page also says whether that time is already in the past."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if I paste Bearer in front of the token?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A leading Bearer prefix is ignored. The three dot-separated parts are what get decoded."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I open the payload in another tool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The next-step links store the decoded payload JSON in this browser tab. They do not store the raw token."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the JWT decoder upload my token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The header and payload are decoded in your browser and the token is never sent to a server."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this page verify the JWT signature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It decodes the header and payload and shows the raw signature, but it does not check the signature. Verifying needs the secret or public key and should be done on your server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the exp claim shown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A numeric exp value is shown as \"Expired.\" or \"Not expired.\", followed by the local time and the UTC time. If the payload has no exp claim, the note says \"This payload has no exp claim.\""
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I paste Bearer in front of the token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One leading Bearer prefix is removed automatically, so you can paste a full Authorization header value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I decode an expired JWT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Decoding does not depend on the expiry time. The tool decodes the token and tells you that it is expired."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I get the error that a JWT has three parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A signed JWT is three sections separated by dots: header, payload and signature. This error means the text has a different number of parts, for example because it was cut off, contains extra text, or is an encrypted token (JWE) with five parts, which cannot be decoded without a key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the JWT payload encrypted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A normal signed JWT is only base64url encoded, so anyone who has the token can read its payload. Never store passwords or other secrets in it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open the payload in another tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The next-step links open the decoded payload in the JSON Viewer, JSON to YAML, JSON to CSV, or JSON to TypeScript tool. Only the decoded payload is passed on, not the token, and it stays in your browser tab."
+      }
+    }
+  ]
+}
     </script>
   </head>
   <body>
@@ -204,8 +228,8 @@
         <!-- generated:crumbs -->
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JWT Decoder</span></nav>
 <!-- /generated:crumbs -->
-<h1>JWT Decoder Online — 100% Client-Side</h1>
-        <p class="subtitle">Paste a JWT. The header and payload are decoded in this browser, and exp is shown in your local time and in UTC. The token is not uploaded. The signature is not verified.</p>
+<h1>JWT Decoder Online: Decode Token and Check Expiry</h1>
+        <p class="subtitle">Paste a JSON Web Token to read its header and payload and see whether it has expired. The <code>exp</code>, <code>nbf</code> and <code>iat</code> claims are shown in your local time and in UTC. Decoding runs <strong>100% in your browser</strong>, so your token is never uploaded. The signature is not verified.</p>
       </header>
       <main>
         <section class="card" aria-label="JWT decoder">
@@ -241,24 +265,133 @@
           </nav>
           <aside class="ad-slot ad-slot-leaderboard" data-ad-slot="below-output" aria-hidden="true"><!-- AdSense leaderboard. display:none until AdSense is activated. --></aside>
         </section>
-        <section class="info-section" aria-labelledby="what-heading">
-          <h2 id="what-heading">What this client-side JWT decoder does</h2>
-          <p>A JWT is three base64url parts: header, payload, and signature. This page decodes the first two and pretty-prints them when they are JSON. A numeric exp, nbf, or iat claim is shown in local time and UTC. A leading Bearer prefix is ignored.</p>
-          <p>The signature is displayed and not checked. Checking a signature needs a secret or a public key and is a different job. This page never sends the token to a server. Clear removes it from the boxes on this page. Do not paste a live production token into a site you do not trust. On this site the decode step stays in the browser.</p>
+        <section class="info-section" aria-labelledby="how-to-heading">
+          <h2 id="how-to-heading">How to Decode a JWT</h2>
+          <ol>
+            <li><strong>Paste your token</strong> into the token box. A leading <code>Bearer </code> prefix is removed for you.</li>
+            <li><strong>Click Decode JWT</strong>, or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd> while the cursor is in the token box. Decoding does not run while you type.</li>
+            <li><strong>Read the result.</strong> The Header and Payload boxes show formatted JSON, the Signature box shows the raw third part, and the note under the boxes says Expired. or Not expired. with your local time and the UTC time.</li>
+            <li><strong>Click Clear</strong> to remove the token from the page.</li>
+          </ol>
         </section>
+
+        <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Example: Decode a JWT</h2>
+          <p>This sample token is made up and uses a fake secret:</p>
+          <pre class="json-example"><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsaSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxOTAwMDAwMDAwfQ.yyrtYgLsYl8DbuFaqUdHqHXpRIeYFj7FFd2dLE__oBo</code></pre>
+          <p>Header:</p>
+          <pre class="json-example"><code>{
+  "alg": "HS256",
+  "typ": "JWT"
+}</code></pre>
+          <p>Payload:</p>
+          <pre class="json-example"><code>{
+  "sub": "1234567890",
+  "name": "Ali",
+  "iat": 1700000000,
+  "exp": 1900000000
+}</code></pre>
+          <p>The note under the boxes reads “Not expired. exp is ” plus your browser’s local time plus “ local time (Sun, 17 Mar 2030 17:46:40 GMT). Issued at ” plus the local issued time plus “ local time (Tue, 14 Nov 2023 22:13:20 GMT). The signature was not checked. Nothing was uploaded.”</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="parts-heading">
+          <h2 id="parts-heading">What Is Inside a JWT?</h2>
+          <p>A JSON Web Token has three sections separated by dots:</p>
+          <pre class="json-example"><code>header.payload.signature</code></pre>
+          <ul>
+            <li><strong>Header:</strong> the token type and the signing algorithm, such as <code>HS256</code> or <code>RS256</code>.</li>
+            <li><strong>Payload:</strong> the claims, which are the data the token carries.</li>
+            <li><strong>Signature:</strong> proof that the token was not changed. Only the server that holds the key can check it.</li>
+          </ul>
+          <p>The header and payload are base64url-encoded JSON. That is encoding, not encryption, so anyone with the token can read them.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="claims-heading">
+          <h2 id="claims-heading">Common JWT Claims</h2>
+          <div class="table-wrap">
+            <table class="comparison">
+              <thead>
+                <tr><th scope="col">Claim</th><th scope="col">Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>iss</code></td><td>Issuer: who created the token</td></tr>
+                <tr><td><code>sub</code></td><td>Subject: who the token is about, often a user ID</td></tr>
+                <tr><td><code>aud</code></td><td>Audience: who the token is meant for</td></tr>
+                <tr><td><code>exp</code></td><td>Expiration time as a Unix timestamp in seconds</td></tr>
+                <tr><td><code>nbf</code></td><td>Not before: the token is not valid until this time</td></tr>
+                <tr><td><code>iat</code></td><td>Issued at: when the token was created</td></tr>
+                <tr><td><code>jti</code></td><td>JWT ID: a unique identifier for the token</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>This decoder shows extra information for the three time claims. A numeric <code>exp</code> is "Expired." or "Not expired." A numeric <code>nbf</code> is "nbf is already in the past" or "nbf is still in the future". A numeric <code>iat</code> starts with "Issued at" and then gives the local time and the UTC time.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="expiry-heading">
+          <h2 id="expiry-heading">How to Check JWT Expiration</h2>
+          <p>The <code>exp</code> claim is a Unix timestamp in <strong>seconds</strong>. Paste your token and the decoder shows the expiry in your local time and in UTC, and whether it has passed. To convert it yourself:</p>
+          <pre class="json-example"><code>// JavaScript (multiply by 1000: Date uses milliseconds)
+new Date(1900000000 * 1000).toISOString();   // "2030-03-17T17:46:40.000Z"</code></pre>
+          <pre class="json-example"><code># Python
+from datetime import datetime, timezone
+datetime.fromtimestamp(1900000000, tz=timezone.utc)</code></pre>
+          <p>A common bug is treating <code>exp</code> as milliseconds, which puts the date thousands of years in the future. If the payload has no <code>exp</code> claim, the note says “This payload has no exp claim.”</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="safe-heading">
+          <h2 id="safe-heading">Is It Safe to Paste a JWT Here?</h2>
+          <p>This page decodes the token in your browser and does not upload it. Still, treat a real access token like a password: anyone who has it can use it until it expires. Prefer expired tokens or test tokens when you can, and never paste production tokens into tools you do not trust.</p>
+          <p>Because the payload is readable by anyone, never put passwords, API keys or other secrets inside a JWT.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="verify-heading">
+          <h2 id="verify-heading">Decoding Is Not Verifying</h2>
+          <p>This tool does not check the signature. A decoded token proves nothing about whether it is genuine, since anyone can create a token with any payload. Your server must verify the signature with the secret or public key and check <code>exp</code>, <code>iss</code> and <code>aud</code> before it trusts a token.</p>
+          <h3>Verify a JWT in Node.js</h3>
+          <pre class="json-example"><code>import { jwtVerify } from "jose";
+
+const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+const { payload } = await jwtVerify(token, secret);   // throws if invalid or expired</code></pre>
+          <h3>Verify a JWT in Python</h3>
+          <pre class="json-example"><code>import jwt   # pip install PyJWT
+
+payload = jwt.decode(token, key, algorithms=["HS256"])   # raises if invalid or expired
+
+# Read the claims WITHOUT verifying (debugging only)
+claims = jwt.decode(token, options={"verify_signature": False})</code></pre>
+        </section>
+
+        <section class="info-section" aria-labelledby="errors-heading">
+          <h2 id="errors-heading">Common JWT Decode Errors and How to Fix Them</h2>
+          <ul>
+            <li><strong>“A JWT has three parts separated by dots. Nothing was uploaded.”</strong> The token is cut off, has extra text, or is an encrypted JWE token with five parts. Copy the full token again without quotes or line breaks.</li>
+            <li><strong>“The header or payload is not valid base64url. Nothing was uploaded.”</strong> Characters were lost or changed while copying. Check that the token was not shortened, and that it does not contain spaces.</li>
+            <li><strong>“The JWT header is not JSON. Nothing was uploaded.” or “The JWT payload is not JSON. Nothing was uploaded.”</strong> The section decoded, but its content is not valid JSON. Whatever could be decoded is still shown so you can see where it breaks.</li>
+            <li><strong>“That token is too long to decode here. Nothing was uploaded.”</strong> The token is over 100,000 characters. Real JWTs are much shorter, so check that you pasted the right text.</li>
+            <li><strong>“Decoded payload has no object claims.”</strong> The payload is valid JSON, but it is an array or a plain value. The payload box still shows that JSON. The time note does not list exp, nbf, or iat.</li>
+          </ul>
+          <p>The next-step links under the result open the decoded payload in the <a href="/json-viewer/">JSON Viewer</a>, <a href="/json-to-yaml/">JSON to YAML</a>, <a href="/json-to-csv/">JSON to CSV</a>, or <a href="/json-to-typescript/">JSON to TypeScript</a> tool.</p>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
           <h3>Does the JWT decoder upload my token?</h3>
-          <p>No. Header, payload, and expiration are decoded in your browser. The token never leaves this page unless you copy it yourself.</p>
-          <h3>Does this page verify the signature?</h3>
-          <p>No. It decodes the header and payload and shows the signature text. It does not check the signature and it does not send the token to a verification service.</p>
-          <h3>How is exp shown?</h3>
-          <p>A numeric exp claim is converted to your local time and to UTC. The page also says whether that time is already in the past.</p>
+          <p>No. The header and payload are decoded in your browser and the token is never sent to a server.</p>
+          <h3>Does this page verify the JWT signature?</h3>
+          <p>No. It decodes the header and payload and shows the raw signature, but it does not check the signature. Verifying needs the secret or public key and should be done on your server.</p>
+          <h3>How is the exp claim shown?</h3>
+          <p>A numeric exp value is shown as "Expired." or "Not expired.", followed by the local time and the UTC time. If the payload has no exp claim, the note says "This payload has no exp claim."</p>
           <h3>What if I paste Bearer in front of the token?</h3>
-          <p>A leading Bearer prefix is ignored. The three dot-separated parts are what get decoded.</p>
+          <p>One leading Bearer prefix is removed automatically, so you can paste a full Authorization header value.</p>
+          <h3>Can I decode an expired JWT?</h3>
+          <p>Yes. Decoding does not depend on the expiry time. The tool decodes the token and tells you that it is expired.</p>
+          <h3>Why do I get the error that a JWT has three parts?</h3>
+          <p>A signed JWT is three sections separated by dots: header, payload and signature. This error means the text has a different number of parts, for example because it was cut off, contains extra text, or is an encrypted token (JWE) with five parts, which cannot be decoded without a key.</p>
+          <h3>Is the JWT payload encrypted?</h3>
+          <p>No. A normal signed JWT is only base64url encoded, so anyone who has the token can read its payload. Never store passwords or other secrets in it.</p>
           <h3>Can I open the payload in another tool?</h3>
-          <p>Yes. The next-step links store the decoded payload JSON in this browser tab. They do not store the raw token.</p>
+          <p>Yes. The next-step links open the decoded payload in the <a href="/json-viewer/">JSON Viewer</a>, <a href="/json-to-yaml/">JSON to YAML</a>, <a href="/json-to-csv/">JSON to CSV</a>, or <a href="/json-to-typescript/">JSON to TypeScript</a> tool. Only the decoded payload is passed on, not the token, and it stays in your browser tab.</p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>

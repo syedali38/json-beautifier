@@ -269,6 +269,7 @@ h1 {
   padding: 16px;
   overflow-x: auto;
   max-width: 100%;
+  min-width: 0;
   border: 1px solid #eadcff;
   border-radius: 14px;
   background: #fdfbff;
