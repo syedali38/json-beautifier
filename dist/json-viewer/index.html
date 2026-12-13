@@ -31,22 +31,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
-    <title>JSON Viewer Online - Expand, Search, and Copy Paths</title>
-    <meta name="description" content="Open JSON as an expandable tree, search keys and values, and copy a path. The tree is built in your browser. Nothing is uploaded." />
+    <title>JSON Viewer Online: Tree View, Search &amp; Fix Broken JSON</title>
+    <meta name="description" content="View JSON as an expandable tree, search keys, copy paths and fix broken JSON first. Handles Python dicts, comments and trailing commas in your browser." />
     <link rel="canonical" href="https://jsonforgekit.com/json-viewer/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSONForgeKit" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="JSON Viewer Online - Expand, Search, and Copy Paths" />
-    <meta property="og:description" content="Open JSON as an expandable tree, search keys and values, and copy a path. The tree is built in your browser. Nothing is uploaded." />
+    <meta property="og:title" content="JSON Viewer Online: Tree View, Search &amp; Fix Broken JSON" />
+    <meta property="og:description" content="View JSON as an expandable tree, search keys, copy paths and fix broken JSON first. Handles Python dicts, comments and trailing commas in your browser." />
     <meta property="og:url" content="https://jsonforgekit.com/json-viewer/" />
     <meta property="og:image" content="https://jsonforgekit.com/og/json-viewer.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="JSON Viewer. No upload, 100% in-browser." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="JSON Viewer Online - Expand, Search, and Copy Paths" />
-    <meta name="twitter:description" content="Open JSON as an expandable tree, search keys and values, and copy a path. The tree is built in your browser. Nothing is uploaded." />
+    <meta name="twitter:title" content="JSON Viewer Online: Tree View, Search &amp; Fix Broken JSON" />
+    <meta name="twitter:description" content="View JSON as an expandable tree, search keys, copy paths and fix broken JSON first. Handles Python dicts, comments and trailing commas in your browser." />
     <meta name="twitter:image" content="https://jsonforgekit.com/og/json-viewer.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
@@ -60,7 +60,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://jsonforgekit.com/json-viewer/",
-  "description": "Open JSON as an expandable tree, search keys and values, and copy a path. The tree is built in your browser. Nothing is uploaded.",
+  "description": "View JSON as an expandable tree, search keys, copy paths and fix broken JSON first. Handles Python dicts, comments and trailing commas in your browser.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -153,7 +153,7 @@
             "name": "Why did the viewer refuse my text?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The text is not valid JSON. The status line includes the parser message. Trailing commas, comments, and single quotes are common reasons JSON is rejected."
+              "text": "The text is not valid JSON. The status line includes the parser message. Trailing commas, comments and single quotes are common reasons JSON is rejected. Click Fix & View JSON to repair these automatically."
             }
           },
           {
@@ -170,6 +170,46 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A large array or object shows its children in batches of up to 50. Choose Show more for the next batch. The remaining values are still in the JSON; they are only waiting to be drawn. Expand All can also stop before every branch is open. The status line then tells you to use Show more or open a branch for the rest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this JSON viewer fix invalid JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fix & View JSON repairs single quotes, trailing commas, comments, unquoted keys and Python True, False and None, then builds the tree. The View JSON button does not repair anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between View JSON and Fix & View JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "View JSON parses the editor text exactly as it is and shows an error if it is invalid. Fix & View JSON runs the repair first. When the text needs a repair, it replaces the editor text with the repaired JSON at 2-space indentation and then builds the tree. When the text already parses, it builds the tree and leaves the editor unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the viewer keep large numbers exact?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Numbers are read as JavaScript numbers, so integers above 9,007,199,254,740,991 lose precision. If you have large IDs, store them as strings in your JSON."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to duplicate keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If an object contains the same key more than once, the last value is kept and shown in the tree. Key order is preserved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I open a .jsonc file or drag and drop a file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can drop a .json or .jsonc file onto the editor or choose it with the open button. Files up to 5 MiB are accepted and nothing is uploaded. Comments in a .jsonc file are rejected by View JSON but are removed by Fix & View JSON."
             }
           }
         ]
@@ -236,11 +276,12 @@
         <!-- generated:crumbs -->
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">JSON Viewer</span></nav>
 <!-- /generated:crumbs -->
-<h1>JSON Viewer Online — Free Tree Viewer, Search &amp; Copy Path</h1>
+<h1>JSON Viewer Online: Tree View, Search, Copy Path and Fix</h1>
         <p class="subtitle">
-          Paste JSON, then explore it as a tree. Expand nested objects and arrays,
-          search keys and values, and copy a path to any property. Everything stays
-          in your browser.
+          Paste JSON, then explore it as an expandable tree. Search keys and values,
+          copy the path to any property, and use <strong>Fix &amp; View JSON</strong> to repair
+          broken JSON (single quotes, trailing commas, comments and Python dicts) before
+          viewing it. Everything stays <strong>100% in your browser</strong>.
         </p>
       </header>
 
@@ -268,10 +309,11 @@
           </div>
           <div class="actions" role="group" aria-label="Editor actions">
             <label class="btn btn-secondary file-btn">
-              Open JSON File
-              <input id="file-input" class="file-input" type="file" accept=".json,application/json" />
+              Open .json/.jsonc
+              <input id="file-input" class="file-input" type="file" accept=".json,.jsonc,application/json,text/json" aria-label="Open a .json or .jsonc file up to 5 MiB. It is read in this browser." />
             </label>
             <button type="button" id="view-btn" class="btn btn-primary">View JSON</button>
+            <button type="button" id="fix-view-btn" class="btn btn-secondary">Fix &amp; View JSON</button>
             <button type="button" id="copy-json-btn" class="btn btn-secondary">Copy formatted JSON</button>
             <button type="button" id="sample-btn" class="btn btn-secondary">Load Sample JSON</button>
             <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
@@ -344,17 +386,11 @@
         <div class="step-grid">
           <article class="step-card">
             <h3>Step 1: Paste your JSON</h3>
-            <p>Paste an object, array, or single value into the editor. Line numbers track each line as you type or scroll. Alternatively, click Open JSON File to load a .json file directly in your browser.</p>
+            <p>Paste an object, array, or single value into the editor, or drag a .json or .jsonc file onto it. You can also click <em>Open .json/.jsonc</em> to load a file (up to 5 MiB). Line numbers track each line as you type or scroll.</p>
           </article>
           <article class="step-card">
             <h3>Step 2: View the tree</h3>
-            <p>
-              Open JSON File and Load Sample JSON build the tree as soon as the JSON is valid.
-              Pasted JSON needs View JSON.
-              Editing the editor does not change an existing tree.
-              View JSON rebuilds the tree from the current editor.
-              Invalid JSON stays in the editor, and an older tree is left as it was.
-            </p>
+            <p>Click <em>View JSON</em> to build the tree from valid JSON. If your text has single quotes, trailing commas, comments or Python values, click <em>Fix &amp; View JSON</em> instead: it repairs the text first, then builds the tree. <em>Open .json/.jsonc</em> and Load Sample JSON build the tree as soon as the JSON is valid. Editing the editor does not change an existing tree until you click View JSON or Fix &amp; View JSON again.</p>
           </article>
           <article class="step-card">
             <h3>Step 3: Expand branches</h3>
@@ -372,6 +408,26 @@
             </p>
           </article>
         </div>
+      </section>
+
+      <section class="info-section" aria-labelledby="fix-view-heading">
+        <h2 id="fix-view-heading">Fix and View Broken JSON</h2>
+        <p>Most JSON viewers stop with an error when the text is not valid JSON. <strong>Fix &amp; View JSON</strong> runs the Auto-Fix repair first and then builds the tree, so you can inspect data copied from Python, JavaScript, config files or logs without cleaning it by hand.</p>
+        <p>This Python dict is not valid JSON:</p>
+        <pre class="json-example"><code>{'name': 'Ali', 'active': True, 'score': None, 'tags': ['dev', 'json'],}</code></pre>
+        <p>After <em>Fix &amp; View JSON</em> the status line reports what was repaired:</p>
+        <pre class="json-example"><code>Fixed 1 trailing comma, 7 single-quoted strings, and 2 Python literals. JSON tree updated.</code></pre>
+        <p>The editor now contains valid JSON with 2-space indentation, and the tree shows the root object with <code>name</code>, <code>active</code>, <code>score</code> and <code>tags</code>.</p>
+        <h3>What Fix &amp; View repairs</h3>
+        <ul>
+          <li>Single-quoted keys and strings</li>
+          <li>Python <code>True</code>, <code>False</code> and <code>None</code></li>
+          <li>Trailing commas before <code>}</code> or <code>]</code></li>
+          <li><code>//</code> and <code>/* */</code> comments (JSONC files such as <code>tsconfig.json</code>)</li>
+          <li>Unquoted keys and a leading byte-order mark</li>
+        </ul>
+        <p><strong>View JSON</strong> never repairs anything. If the text is invalid, it shows the parser error and leaves your current tree as it was. If Fix &amp; View cannot repair the text, it shows that same parser error followed by “Auto-fix could not repair this JSON.” or by “Auto-fix tried:” and the fixes it counted. The editor text and the current tree stay unchanged.</p>
+        <p>Want to see the repair on its own? Try <a href="/json-single-quotes-to-double-quotes/">Python Dict to JSON</a>, <a href="/remove-comments-from-json/">Remove Comments from JSON</a> or <a href="/fix-trailing-comma-json/">Fix Trailing Commas</a>.</p>
       </section>
 
       <section class="how-to-section" aria-labelledby="features-heading">
@@ -425,6 +481,24 @@
         </p>
       </section>
 
+      <section class="info-section" aria-labelledby="copy-path-heading">
+        <h2 id="copy-path-heading">Copy the Path to Any JSON Value</h2>
+        <p>Every row has a <em>Copy path</em> button. Paths start at <code>$</code>, the root, and use this format:</p>
+        <div class="table-wrap">
+          <table class="comparison">
+            <thead>
+              <tr><th>Path</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>$.owner.name</code></td><td>The <code>name</code> property inside <code>owner</code></td></tr>
+              <tr><td><code>$.tags[0]</code></td><td>The first item of the <code>tags</code> array</td></tr>
+              <tr><td><code>$["user-id"]</code></td><td>A key that is not a simple name, written in brackets</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Copy path copies only the address, not the key or value. In code you can read the same value without the <code>$</code>, for example <code>data.owner.name</code> and <code>data.tags[0]</code> in JavaScript, or <code>data["owner"]["name"]</code> and <code>data["tags"][0]</code> in Python. To run filters and wildcard queries on a document, use the <a href="/jsonpath-tester/">JSONPath Tester</a>.</p>
+      </section>
+
       <section class="info-section" aria-labelledby="when-heading">
         <h2 id="when-heading">When to Use a JSON Viewer Instead of a Formatter</h2>
         <p>
@@ -449,6 +523,18 @@
           If you need to escape or unescape a JSON string rather than inspect a tree,
           use the <a href="/json-escape-unescape/">JSON Escape and Unescape</a> tool.
         </p>
+      </section>
+
+      <section class="info-section" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Viewing Large JSON: Limits and Behavior</h2>
+        <p>The viewer is built to stay responsive with big documents, and it is open about its limits:</p>
+        <ul>
+          <li><strong>Search:</strong> it stops after 100 matches or 40,000 visited nodes.</li>
+          <li><strong>Expand All:</strong> it opens the branches already drawn, then at most 400 more nodes.</li>
+          <li><strong>Large numbers:</strong> integers above 9,007,199,254,740,991 (2<sup>53</sup>&nbsp;&minus;&nbsp;1) lose precision, because numbers become JavaScript numbers. Keep such IDs as strings in your JSON.</li>
+          <li><strong>Duplicate keys:</strong> if an object repeats a key, the last value wins. Key order is kept as written.</li>
+        </ul>
+        <p>Need to check that a document is valid first? Use the <a href="/json-validator/">JSON Validator</a>.</p>
       </section>
 
       <section class="info-section" aria-labelledby="examples-heading">
@@ -554,7 +640,8 @@
         <h3>Why did the viewer refuse my text?</h3>
         <p>
           The text is not valid JSON. The status line includes the parser message.
-          Trailing commas, comments, and single quotes are common reasons JSON is rejected.
+          Trailing commas, comments and single quotes are common reasons JSON is rejected.
+          Click Fix &amp; View JSON to repair these automatically.
         </p>
         <h3>Can search miss a match?</h3>
         <p>
@@ -572,6 +659,16 @@
           is open. The status line then tells you to use Show more or open a
           branch for the rest.
         </p>
+        <h3>Can this JSON viewer fix invalid JSON?</h3>
+        <p>Yes. Fix &amp; View JSON repairs single quotes, trailing commas, comments, unquoted keys and Python True, False and None, then builds the tree. The View JSON button does not repair anything.</p>
+        <h3>What is the difference between View JSON and Fix &amp; View JSON?</h3>
+        <p>View JSON parses the editor text exactly as it is and shows an error if it is invalid. Fix &amp; View JSON runs the repair first. When the text needs a repair, it replaces the editor text with the repaired JSON at 2-space indentation and then builds the tree. When the text already parses, it builds the tree and leaves the editor unchanged.</p>
+        <h3>Does the viewer keep large numbers exact?</h3>
+        <p>No. Numbers are read as JavaScript numbers, so integers above 9,007,199,254,740,991 lose precision. If you have large IDs, store them as strings in your JSON.</p>
+        <h3>What happens to duplicate keys?</h3>
+        <p>If an object contains the same key more than once, the last value is kept and shown in the tree. Key order is preserved.</p>
+        <h3>Can I open a .jsonc file or drag and drop a file?</h3>
+        <p>Yes. You can drop a .json or .jsonc file onto the editor or choose it with the open button. Files up to 5 MiB are accepted and nothing is uploaded. Comments in a .jsonc file are rejected by View JSON but are removed by Fix &amp; View JSON.</p>
       </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
@@ -640,6 +737,8 @@
     </div>
     <script src="/nav.js" defer></script>
     <script src="/consent.js" defer></script>
+    <script src="/json-repair.js" defer></script>
+    <script src="fix-view.js" defer></script>
     <script src="script.js" defer></script>
       <script src="/transfer.js" defer></script>
   </body>

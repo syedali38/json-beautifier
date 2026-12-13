@@ -616,7 +616,22 @@ function collapseAll() {
   showStatus("Collapsed the tree.", "success");
 }
 
+function fixAndView() {
+  const plan = window.JSONForgeViewerFix.planFixView(editor.value, window.JSONForgeRepair);
+  if (!plan.ok) {
+    showStatus(plan.status, "error");
+    return;
+  }
+  if (!plan.alreadyValid) {
+    editor.value = plan.text;
+    renderLineNumbers();
+  }
+  viewJson();
+  if (!plan.alreadyValid) showStatus(plan.status, "success");
+}
+
 document.getElementById("view-btn").addEventListener("click", viewJson);
+document.getElementById("fix-view-btn").addEventListener("click", fixAndView);
 document.getElementById("expand-btn").addEventListener("click", expandAll);
 document.getElementById("collapse-btn").addEventListener("click", collapseAll);
 document.getElementById("sample-btn").addEventListener("click", function () {
@@ -639,10 +654,12 @@ document.getElementById("clear-btn").addEventListener("click", function () {
   editor.focus();
 });
 
-fileInput.addEventListener("change", function () {
-  const file = fileInput.files && fileInput.files[0];
-  resetFileInput();
+function loadFile(file) {
   if (!file) return;
+  if (!window.JSONForgeViewerFix.isAcceptedJsonFile(file)) {
+    showStatus("Choose a .json or .jsonc file. Nothing was uploaded.", "error");
+    return;
+  }
   if (file.size === 0) {
     showStatus("This file is empty. Choose a JSON file with content.", "error");
     return;
@@ -669,9 +686,33 @@ fileInput.addEventListener("change", function () {
     viewJson();
   };
   reader.onerror = function () {
-    showStatus("The file could not be read. Choose a .json text file and try again.", "error");
+    showStatus("The file could not be read. Choose a .json or .jsonc text file and try again.", "error");
   };
   reader.readAsText(file);
+}
+
+fileInput.addEventListener("change", function () {
+  const file = fileInput.files && fileInput.files[0];
+  resetFileInput();
+  if (file) loadFile(file);
+});
+
+const editorShell = editor.parentElement;
+["dragenter", "dragover"].forEach(function (type) {
+  editorShell.addEventListener(type, function (event) {
+    event.preventDefault();
+    editorShell.classList.add("dragover");
+  });
+});
+editorShell.addEventListener("dragleave", function (event) {
+  if (editorShell.contains(event.relatedTarget)) return;
+  editorShell.classList.remove("dragover");
+});
+editorShell.addEventListener("drop", function (event) {
+  event.preventDefault();
+  editorShell.classList.remove("dragover");
+  const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+  if (file) loadFile(file);
 });
 document.getElementById("copy-json-btn").addEventListener("click", function () {
   const result = readJson();
