@@ -1,0 +1,139 @@
+<!-- =========================================================
+  JSONForgeKit — /remove-comments-from-json/ page content (v1)
+  Matched to the shared Auto-Fix behavior in json-repair.js.
+  DO NOT change the URL.
+
+  NOTE: the copy says the page accepts .json AND .jsonc files.
+  That is only true after the ".jsonc upload" change in the Cursor prompt.
+
+  META (put in src/data/tools.js; the build writes the tags):
+    title:        Remove Comments from JSON (JSONC to JSON) Online      [48 chars]
+    description:  Remove // and /* */ comments from JSON or JSONC files like tsconfig.json and convert them to strict JSON. Comments inside strings stay. Runs in your browser.   [157 chars]
+    primaryQuery: remove comments from json
+
+  Keep the canonical, WebApplication and BreadcrumbList JSON-LD (build-generated).
+  Replace only the FAQPage JSON-LD. Keep the generated related-tools block.
+========================================================= -->
+
+<!-- ===================== FAQPage JSON-LD ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Why does JSON.parse reject comments?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The JSON standard (RFC 8259) has no comment syntax, so JSON.parse fails with an error such as Unexpected token '/'. Files like tsconfig.json use a looser format called JSONC, which tools such as TypeScript and VS Code accept but strict parsers do not." } },
+    { "@type": "Question", "name": "What is the difference between JSON and JSONC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "JSONC is JSON with comments, and usually trailing commas, allowed. Strict JSON allows neither. This tool converts JSONC to strict JSON by removing the comments and trailing commas." } },
+    { "@type": "Question", "name": "Can I remove comments from tsconfig.json?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste the file, click Auto-Fix Errors and copy the result. TypeScript itself accepts comments in tsconfig.json, so only remove them when another tool needs strict JSON, and keep your original file with its comments." } },
+    { "@type": "Question", "name": "Which comments does Auto-Fix remove?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It removes // line comments and /* */ block comments that are outside of strings. # comments are not removed." } },
+    { "@type": "Question", "name": "Does a // inside a string stay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Text inside a quoted string is never treated as a comment, so a URL such as \"https://example.com\" stays exactly as it is." } },
+    { "@type": "Question", "name": "Will my file keep its original layout?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The result is re-written as formatted JSON with the indentation you choose, so spacing and blank lines from the original file are not kept." } },
+    { "@type": "Question", "name": "Is my JSON uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server." } }
+  ]
+}
+</script>
+
+
+<!-- ===================== ABOVE THE TOOL ===================== -->
+<h1>Remove Comments from JSON Online (JSONC to JSON)</h1>
+<p>Paste JSON with comments, such as a <code>tsconfig.json</code> or VS Code <code>settings.json</code>, and click <strong>Auto-Fix Errors</strong>. Line comments (<code>//</code>) and block comments (<code>/* */</code>) are removed, and you get strict JSON that <code>JSON.parse</code> accepts. Everything runs <strong>100% in your browser</strong>.</p>
+
+
+<!-- ===================== BELOW THE TOOL ===================== -->
+<section>
+  <h2>How to Remove Comments from JSON</h2>
+  <ol>
+    <li><strong>Add your file.</strong> Paste it into the editor, drag in or click <em>Upload .json</em> to open a .json or .jsonc file (up to 10 MB), or click <em>Load example</em>.</li>
+    <li><strong>Click Auto-Fix Errors</strong> or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>. The status line shows how many comments were removed.</li>
+    <li><strong>Choose an indentation</strong> (2 spaces, 4 spaces or tab), then click <em>Copy JSON</em> or <em>Download .json</em>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Example: JSONC to Strict JSON</h2>
+  <p>This JSONC has two comments, a URL and a trailing comma:</p>
+<pre><code>{
+  // Project settings
+  "name": "my-app", /* required */
+  "homepage": "https://example.com", // homepage URL
+  "strict": true,
+}</code></pre>
+  <p>After Auto-Fix it becomes valid JSON:</p>
+<pre><code>{
+  "name": "my-app",
+  "homepage": "https://example.com",
+  "strict": true
+}</code></pre>
+  <p>The <code>// homepage URL</code> comment is removed. The URL stays because the <code>//</code> inside the string is not a comment.</p>
+</section>
+
+<section>
+  <h2>Which Files Contain JSON Comments?</h2>
+  <p>Many developer tools use JSONC, which is JSON that allows comments. Common examples are:</p>
+  <ul>
+    <li><code>tsconfig.json</code> and <code>jsconfig.json</code></li>
+    <li>VS Code <code>settings.json</code>, <code>launch.json</code> and <code>tasks.json</code></li>
+    <li><code>devcontainer.json</code></li>
+    <li>Other configuration files copied from documentation or tutorials</li>
+  </ul>
+  <p>These tools accept comments, but APIs, <code>JSON.parse</code>, Python's <code>json.load</code> and many other parsers do not. That is when you need to remove the comments first.</p>
+</section>
+
+<section>
+  <h2>What Gets Removed and What Stays</h2>
+  <ul>
+    <li><strong>Removed:</strong> <code>//</code> comments up to the end of the line, and <code>/* ... */</code> block comments, including multi-line ones.</li>
+    <li><strong>Kept:</strong> any <code>//</code> or <code>/*</code> inside a quoted string, such as URLs and glob patterns.</li>
+    <li><strong>Not removed:</strong> <code>#</code> comments. Delete those by hand.</li>
+    <li><strong>Unclosed block comment:</strong> a <code>/*</code> without a closing <code>*/</code> removes everything after it. If part of your file disappears, check for a missing <code>*/</code>.</li>
+    <li><strong>Layout changes:</strong> the output is formatted JSON with your chosen indentation, not your original spacing with only the comments deleted.</li>
+    <li><strong>Extra fixes:</strong> the same click also removes trailing commas, rewrites single quotes, quotes unquoted keys and converts Python <code>True</code>, <code>False</code> and <code>None</code>. Learn more in <a href="/json-single-quotes-to-double-quotes/">Python dict to JSON</a> and <a href="/fix-trailing-comma-json/">Fix Trailing Commas</a>.</li>
+  </ul>
+  <p>The Beautify, Minify and Validate buttons do not strip comments. They report the parse error instead, so use <em>Auto-Fix Errors</em> for comments.</p>
+</section>
+
+<section>
+  <h2>Why JSON.parse Rejects Comments</h2>
+  <p>The JSON standard (RFC 8259) has no comment syntax. When a parser meets <code>//</code> or <code>/*</code>, it stops with an error such as <code>Unexpected token '/'</code>. If you see that message, your file is probably JSONC. For other parse errors, see <a href="/json-parse-error-unexpected-token/">how to fix JSON parse errors</a>.</p>
+  <p>Do not remove comments from a config file that its own tool reads, such as <code>tsconfig.json</code>. TypeScript and VS Code accept comments. Use this tool to create a strict-JSON copy when another program needs it.</p>
+</section>
+
+<section>
+  <h2>Remove Comments from JSON in Code</h2>
+  <p>To handle JSONC automatically in your own project, use a parser that understands comments:</p>
+  <h3>JavaScript / Node.js</h3>
+<pre><code>import stripJsonComments from "strip-json-comments";
+
+const data = JSON.parse(stripJsonComments(text));</code></pre>
+  <p>The <code>jsonc-parser</code> package, used by VS Code, can also parse and edit JSONC while keeping its comments.</p>
+  <h3>Python</h3>
+<pre><code>import json5   # pip install json5
+
+with open("tsconfig.json", encoding="utf-8") as f:
+    data = json5.load(f)   # accepts comments and trailing commas</code></pre>
+  <p>Avoid removing comments with a simple regular expression. It can damage strings that contain <code>//</code>, such as URLs.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why does JSON.parse reject comments?</h3>
+  <p>The JSON standard (RFC 8259) has no comment syntax, so JSON.parse fails with an error such as Unexpected token '/'. Files like tsconfig.json use a looser format called JSONC, which tools such as TypeScript and VS Code accept but strict parsers do not.</p>
+  <h3>What is the difference between JSON and JSONC?</h3>
+  <p>JSONC is JSON with comments, and usually trailing commas, allowed. Strict JSON allows neither. This tool converts JSONC to strict JSON by removing the comments and trailing commas.</p>
+  <h3>Can I remove comments from tsconfig.json?</h3>
+  <p>Yes. Paste the file, click Auto-Fix Errors and copy the result. TypeScript itself accepts comments in tsconfig.json, so only remove them when another tool needs strict JSON, and keep your original file with its comments.</p>
+  <h3>Which comments does Auto-Fix remove?</h3>
+  <p>It removes // line comments and /* */ block comments that are outside of strings. # comments are not removed.</p>
+  <h3>Does a // inside a string stay?</h3>
+  <p>Yes. Text inside a quoted string is never treated as a comment, so a URL such as "https://example.com" stays exactly as it is.</p>
+  <h3>Will my file keep its original layout?</h3>
+  <p>No. The result is re-written as formatted JSON with the indentation you choose, so spacing and blank lines from the original file are not kept.</p>
+  <h3>Is my JSON uploaded?</h3>
+  <p>No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server.</p>
+</section>

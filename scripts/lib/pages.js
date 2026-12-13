@@ -180,7 +180,7 @@ function renderFocused(root, tool) {
     '<script src="/formatter.js" defer></script>',
     '<script src="/transfer.js" defer></script>',
     '<script src="/nav.js" defer></script>',
-    '<script src="/consent.js" defer></script>'
+    '<script src="/consent.js" defer></script><script src="/chat.js" defer></script>'
   ].join("\n"), consent);
   return doc.replace("</head>", scripts + "\n  </head>");
 }
@@ -193,7 +193,7 @@ function renderHub(root, tool) {
     lede: "Format, convert, compare, and decode JSON without sending it to a server."
   }), main, [
     '<script src="/nav.js" defer></script>',
-    '<script src="/consent.js" defer></script>'
+    '<script src="/consent.js" defer></script><script src="/chat.js" defer></script>'
   ].join("\n"), consent);
   const scripts = [
     jsonLdScript({
