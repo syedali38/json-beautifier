@@ -292,7 +292,21 @@ const tools = [
     kind: "tool",
     ogImage: "https://jsonforgekit.com/og/json-to-csharp.png",
     ogImageAlt: "JSON to C#. No upload, 100% in-browser.",
-    relatedUrls: ["/json-to-typescript/", "/json-to-go/", "/json-to-python/", "/json-validator/"]
+    relatedUrls: ["/json-to-java/", "/json-to-typescript/", "/json-to-go/", "/json-validator/"]
+  },
+  {
+    url: "/json-to-java/",
+    file: "json-to-java/index.html",
+    name: "JSON to Java",
+    primaryQuery: "json to java",
+    title: "JSON to Java Class Converter - Generate POJOs Free",
+    description: "Convert JSON to Java POJOs, Lombok classes, or records with Jackson or Gson annotations and nested types in your browser. Free, instant, nothing is uploaded.",
+    summary: "Generate Java POJOs, Lombok classes, or records from one JSON value.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/json-to-java.png",
+    ogImageAlt: "JSON to Java. No upload, 100% in-browser.",
+    relatedUrls: ["/json-to-csharp/", "/json-to-typescript/", "/json-to-go/", "/json-validator/"]
   },
   {
     url: "/json-to-zod-schema/",
