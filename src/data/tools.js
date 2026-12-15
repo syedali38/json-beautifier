@@ -278,7 +278,21 @@ const tools = [
     kind: "tool",
     ogImage: "https://jsonforgekit.com/og/json-to-go.png",
     ogImageAlt: "JSON to Go. No upload, 100% in-browser.",
-    relatedUrls: ["/json-to-typescript/", "/json-to-python/", "/json-validator/", "/json-pretty-print/"]
+    relatedUrls: ["/json-to-typescript/", "/json-to-python/", "/json-to-csharp/", "/json-validator/"]
+  },
+  {
+    url: "/json-to-csharp/",
+    file: "json-to-csharp/index.html",
+    name: "JSON to C#",
+    primaryQuery: "json to c#",
+    title: "JSON to C# Class Converter - Generate C# Models Free",
+    description: "Convert JSON to C# classes or records with System.Text.Json or Newtonsoft attributes, nullable types, and nested models in your browser. Free, nothing uploaded.",
+    summary: "Generate C# classes or records with JSON attributes from one JSON value.",
+    group: "Convert",
+    kind: "tool",
+    ogImage: "https://jsonforgekit.com/og/json-to-csharp.png",
+    ogImageAlt: "JSON to C#. No upload, 100% in-browser.",
+    relatedUrls: ["/json-to-typescript/", "/json-to-go/", "/json-to-python/", "/json-validator/"]
   },
   {
     url: "/json-to-zod-schema/",
