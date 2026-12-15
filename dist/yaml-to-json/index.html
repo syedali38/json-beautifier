@@ -32,13 +32,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-3484730538241255">
     <title>YAML to JSON Converter - Turn YML into JSON Free</title>
-    <meta name="description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <meta name="description" content="Convert YAML or YML to JSON in your browser. Expands &lt;&lt; merge keys, handles multi-document files and keeps yes/no as strings. Nothing is uploaded." />
     <link rel="canonical" href="https://jsonforgekit.com/yaml-to-json/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSONForgeKit" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="YAML to JSON Converter - Turn YML into JSON Free" />
-    <meta property="og:description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <meta property="og:description" content="Convert YAML or YML to JSON in your browser. Expands &lt;&lt; merge keys, handles multi-document files and keeps yes/no as strings. Nothing is uploaded." />
     <meta property="og:url" content="https://jsonforgekit.com/yaml-to-json/" />
     <meta property="og:image" content="https://jsonforgekit.com/og/yaml-to-json.png" />
     <meta property="og:image:width" content="1200" />
@@ -46,7 +46,7 @@
     <meta property="og:image:alt" content="YAML to JSON. No upload, 100% in-browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="YAML to JSON Converter - Turn YML into JSON Free" />
-    <meta name="twitter:description" content="Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded." />
+    <meta name="twitter:description" content="Convert YAML or YML to JSON in your browser. Expands &lt;&lt; merge keys, handles multi-document files and keeps yes/no as strings. Nothing is uploaded." />
     <meta name="twitter:image" content="https://jsonforgekit.com/og/yaml-to-json.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/consent.css" />
@@ -60,7 +60,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://jsonforgekit.com/yaml-to-json/",
-  "description": "Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded.",
+  "description": "Convert YAML or YML to JSON in your browser. Expands << merge keys, handles multi-document files and keeps yes/no as strings. Nothing is uploaded.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -138,6 +138,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Use the JSON to YAML converter when you already have JSON and need YAML, the JSON Beautifier to format JSON, or the JSON Viewer to inspect the tree."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a YAML file that uses << merge keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Keep the \"Expand << merge keys\" checkbox on, which is the default. The keys from the anchored block are copied into the block that merges it and the JSON contains no anchors. If you turn the checkbox off, the converter refuses a file that contains merge keys instead of guessing, and shows a message saying merge keys are not expanded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert a YAML file with several documents separated by ---?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn on \"Convert all documents to a JSON array\". Each document becomes one element of the array, in file order, and an empty document becomes null. With the box off, the converter converts only a single document and tells you when the file has more than one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did 007 become 7 in the JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This page reads YAML with the YAML 1.2 core schema, where 007 matches the rule for a decimal integer, so it is read as the number 7. The original spelling is not kept. If you need the text 007, write it in quotes in the YAML, as code: \"007\", and the JSON will contain the string \"007\"."
             }
           }
         ]
@@ -226,6 +250,16 @@
               aria-describedby="status-message"
               placeholder="Paste YAML here, for example: name: Ada"
             ></textarea>
+            <div class="yaml-options">
+              <label class="check" for="expand-merge-input">
+                <input id="expand-merge-input" type="checkbox" checked />
+                Expand &lt;&lt; merge keys (used by docker-compose and GitLab CI)
+              </label>
+              <label class="check" for="all-documents-input">
+                <input id="all-documents-input" type="checkbox" />
+                Convert all documents to a JSON array
+              </label>
+            </div>
             <div class="actions" role="group" aria-label="YAML input actions">
               <label class="btn btn-secondary file-btn">
                 Open YAML File
@@ -260,10 +294,11 @@
 <section class="info-section" aria-labelledby="what-heading">
           <h2 id="what-heading">What Is YAML to JSON Conversion?</h2>
           <p>
-            This converter reads the editor with a YAML parseDocument step, using YAML 1.2
-            and the core schema. It then turns that document into a JavaScript value and
-            writes JSON with JSON.stringify and two-space indentation. It converts one
-            YAML document. The JSON is a new document, not a restyle of the YAML source.
+            This converter reads the editor with YAML 1.2 and the core schema. It then
+            turns that value into JSON with JSON.stringify and two-space indentation.
+            By default it converts one YAML document. Convert all documents to a JSON
+            array writes every document into one JSON array, and an empty document stays
+            null. The JSON is a new document, not a restyle of the YAML source.
           </p>
           <p>
             Unquoted yes, no, on, and off stay strings. true and false become booleans.
@@ -320,7 +355,7 @@
           <h2 id="read-heading">How This Converter Reads YAML</h2>
           <p>
             After a successful parse, the page writes pretty-printed JSON from the JavaScript
-            value. It does not support every YAML feature. Custom tags, merge keys, binary
+            value. It does not support every YAML feature. Custom tags, binary
             data, and circular aliases are rejected instead of being rewritten into a different JSON value.
           </p>
           <h3>YAML 1.2 core schema</h3>
@@ -343,13 +378,86 @@
           <p>
             An alias that simply repeats a value is written out in full in the JSON.
             The JSON does not keep YAML anchors. A circular alias is rejected.
-            Merge keys such as &lt;&lt; are not expanded.
+            Expand &lt;&lt; merge keys is on by default. A plain &lt;&lt; key is written into
+            that mapping, and the status line adds Merge keys expanded. Turn the checkbox
+            off and conversion stops with: This YAML cannot be converted to JSON. Merge keys are not expanded.
           </p>
           <h3>JSON formatting and download</h3>
           <p>
             Successful output is JSON.stringify with two-space indentation.
             Download JSON saves converted-data.json.
           </p>
+        </section>
+
+        <section class="info-section" aria-labelledby="merge-keys-heading">
+          <h2 id="merge-keys-heading">Expand Merge Keys (&lt;&lt;) in Config Files</h2>
+          <p>Many YAML config files reuse a block with an anchor (<code>&amp;a</code>) and pull it into other blocks with a merge key (<code>&lt;&lt;: *a</code>). Docker Compose files and CI pipeline files commonly use this pattern. Merge keys come from YAML 1.1, and strict YAML 1.2 does not define them, so some converters either fail or leave <code>&lt;&lt;</code> as an ordinary key.</p>
+          <p>This converter has a checkbox, <strong>Expand &lt;&lt; merge keys</strong>, that is on by default. With it on, the keys from the anchored block are copied into the block that merges it, and the JSON has no anchors or merge keys left.</p>
+          <pre class="json-example"><code>defaults: &amp;a
+  role: admin
+user:
+  &lt;&lt;: *a
+  name: Ada</code></pre>
+          <p>With the box on, the JSON is:</p>
+          <pre class="json-example"><code>{
+  "defaults": {
+    "role": "admin"
+  },
+  "user": {
+    "role": "admin",
+    "name": "Ada"
+  }
+}</code></pre>
+          <p>The status line adds <em>Merge keys expanded</em> when this happened. With the box off, the converter does not guess: it stops with the message "This YAML cannot be converted to JSON. Merge keys are not expanded." and clears the JSON panel.</p>
+          <pre class="json-example"><code>defaults: &amp;a
+  role: admin
+user:
+  &lt;&lt;: *a
+  role: guest</code></pre>
+          <p>With the box on, the JSON is:</p>
+          <pre class="json-example"><code>{
+  "defaults": {
+    "role": "admin"
+  },
+  "user": {
+    "role": "guest"
+  }
+}</code></pre>
+          <p>A key written directly in the block wins over the same key from the merged block.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="multi-doc-heading">
+          <h2 id="multi-doc-heading">Convert a Multi-Document YAML File</h2>
+          <p>One file can hold several YAML documents separated by <code>---</code>. Kubernetes-style manifests often do this, with one resource per document. JSON has no equivalent of a document separator, so the converter gives you a choice.</p>
+          <ul>
+            <li><strong>Default (box off):</strong> only one document is converted. If the file has more than one, the converter stops with "Only one YAML document can be converted. Turn on 'Convert all documents' to get an array."</li>
+            <li><strong>Convert all documents to a JSON array (box on):</strong> every document becomes one element of a JSON array, in file order.</li>
+          </ul>
+          <pre class="json-example"><code>---
+name: one
+---
+name: two</code></pre>
+          <p>With the box on, the JSON is:</p>
+          <pre class="json-example"><code>[
+  {
+    "name": "one"
+  },
+  {
+    "name": "two"
+  }
+]</code></pre>
+          <p>An empty document becomes <code>null</code> in the array. This file is one document followed by a trailing separator:</p>
+          <pre class="json-example"><code>---
+name: one
+---</code></pre>
+          <p>With the box on, the JSON is:</p>
+          <pre class="json-example"><code>[
+  {
+    "name": "one"
+  },
+  null
+]</code></pre>
+          <p>Check for a stray trailing <code>---</code> if you see an unexpected <code>null</code>.</p>
         </section>
 
         <section class="info-section" aria-labelledby="examples-heading">
@@ -483,7 +591,7 @@ stripped: |-
           <p>
             YAML is turned into a JavaScript value before JSON is written. JSON.stringify
             then prints that value. This is not JSON.parse. The JSON shows the number and
-            key order JavaScript kept.
+            key order JavaScript kept. Unquoted 007 becomes 7 under the core schema.
           </p>
           <h3>1.0 becomes 1</h3>
           <p>A trailing .0 is not kept in the JSON.</p>
@@ -579,8 +687,10 @@ name: Ada
           </p>
           <h3>Multiple YAML documents</h3>
           <p>
-            Two documents separated by --- are rejected. A single --- at the start of one
-            document is allowed. Status: Only one YAML document can be converted.
+            Convert all documents to a JSON array is off by default. Two documents separated
+            by --- then stop conversion. A single --- at the start of one document is allowed.
+            Status: Only one YAML document can be converted. Turn on 'Convert all documents' to get an array.
+            With the checkbox on, each document becomes one array element, and an empty document stays null.
           </p>
           <pre class="json-example"><code>a: 1
 ---
@@ -591,8 +701,12 @@ b: 2
           <pre class="json-example"><code>role: reader
 role: admin
 </code></pre>
-          <h3>Unsupported merge keys</h3>
-          <p>Status: This YAML cannot be converted to JSON. Merge keys are not expanded.</p>
+          <h3>Merge keys with the checkbox off</h3>
+          <p>
+            Expand &lt;&lt; merge keys is on by default, so a plain &lt;&lt; key is written into the mapping
+            and the status line adds Merge keys expanded. Turn the checkbox off and conversion stops.
+            Status: This YAML cannot be converted to JSON. Merge keys are not expanded.
+          </p>
           <pre class="json-example"><code>a: 1
 &lt;&lt;: { b: 2 }
 </code></pre>
@@ -660,6 +774,12 @@ role: admin
             and need YAML, the <a href="/">JSON Beautifier</a> to format JSON, or the
             <a href="/json-viewer/">JSON Viewer</a> to inspect the tree.
           </p>
+          <h3>Can I convert a YAML file that uses &lt;&lt; merge keys?</h3>
+          <p>Yes. Keep the "Expand &lt;&lt; merge keys" checkbox on, which is the default. The keys from the anchored block are copied into the block that merges it and the JSON contains no anchors. If you turn the checkbox off, the converter refuses a file that contains merge keys instead of guessing, and shows a message saying merge keys are not expanded.</p>
+          <h3>How do I convert a YAML file with several documents separated by ---?</h3>
+          <p>Turn on "Convert all documents to a JSON array". Each document becomes one element of the array, in file order, and an empty document becomes <code>null</code>. With the box off, the converter converts only a single document and tells you when the file has more than one.</p>
+          <h3>Why did 007 become 7 in the JSON?</h3>
+          <p>This page reads YAML with the YAML 1.2 core schema, where 007 matches the rule for a decimal integer, so it is read as the number 7. The original spelling is not kept. If you need the text 007, write it in quotes in the YAML, as <code>code: "007"</code>, and the JSON will contain the string "007".</p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-yaml/">JSON to YAML</a></h3><p>Write a YAML or YML document from JSON in the browser.</p></article>

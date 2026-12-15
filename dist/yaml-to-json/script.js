@@ -1,15 +1,20 @@
-import { isMap, isPair, isScalar, isSeq, parseDocument } from "../json-to-yaml/vendor/yaml.js";
+import { isMap, isPair, isScalar, isSeq, parseAllDocuments, parseDocument } from "../json-to-yaml/vendor/yaml.js";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_INPUT_CHARS = 5000000;
-const PARSE_OPTIONS = {
-  version: "1.2",
-  schema: "core",
-  logLevel: "error",
-  uniqueKeys: true,
-  maxAliasCount: 100,
-  intAsBigInt: false
-};
+
+function parseOptionsFor(expandMerges) {
+  const options = {
+    version: "1.2",
+    schema: "core",
+    logLevel: "error",
+    uniqueKeys: true,
+    maxAliasCount: 100,
+    intAsBigInt: false
+  };
+  if (expandMerges) options.merge = true;
+  return options;
+}
 
 const SAMPLE = [
   "name: Ada",
@@ -24,25 +29,71 @@ const SAMPLE = [
   "code: \"01\""
 ].join("\n");
 
-export function convertYaml(text) {
-  if (!text.trim()) {
+export function convertYaml(text, options) {
+  const settings = options || {};
+  const expandMerges = settings.expandMerges !== false;
+  const allDocuments = settings.allDocuments === true;
+  if (!String(text || "").trim()) {
     return { ok: false, message: "Paste YAML or open a .yaml or .yml file first." };
   }
   if (text.length > MAX_INPUT_CHARS) {
     return { ok: false, message: "This YAML is longer than 5,000,000 characters and was not converted." };
   }
+  const parseOptions = parseOptionsFor(expandMerges);
+  if (allDocuments) return convertAllDocuments(text, parseOptions, expandMerges);
+  return convertOneDocument(text, parseOptions, expandMerges);
+}
 
+function convertOneDocument(text, parseOptions, expandMerges) {
   let doc;
   try {
-    doc = parseDocument(text, PARSE_OPTIONS);
+    doc = parseDocument(text, parseOptions);
   } catch (error) {
     return { ok: false, message: "This YAML cannot be converted to JSON." };
   }
+  const finished = finishDocument(doc, expandMerges, false);
+  if (!finished.ok) return finished;
+  return stringifyValue(finished.value, finished.mergesExpanded);
+}
 
+function convertAllDocuments(text, parseOptions, expandMerges) {
+  let docs;
+  try {
+    docs = parseAllDocuments(text, parseOptions);
+  } catch (error) {
+    return { ok: false, message: "This YAML cannot be converted to JSON." };
+  }
+  if (!docs.length) {
+    return { ok: false, message: "Paste YAML or open a .yaml or .yml file first." };
+  }
+  const values = [];
+  let mergesExpanded = false;
+  for (let i = 0; i < docs.length; i += 1) {
+    const finished = finishDocument(docs[i], expandMerges, true);
+    if (!finished.ok) return finished;
+    if (finished.mergesExpanded) mergesExpanded = true;
+    values.push(finished.value);
+  }
+  return stringifyValue(values, mergesExpanded);
+}
+
+function stringifyValue(value, mergesExpanded) {
+  try {
+    const json = JSON.stringify(value, null, 2);
+    if (typeof json !== "string") {
+      return { ok: false, message: "This YAML cannot be converted to JSON." };
+    }
+    return { ok: true, json: json, mergesExpanded: !!mergesExpanded };
+  } catch (error) {
+    return { ok: false, message: "This YAML cannot be converted to JSON." };
+  }
+}
+
+function finishDocument(doc, expandMerges, allowEmpty) {
   if (doc.errors.length > 0) {
     const failure = doc.errors[0];
     if (failure.code === "MULTIPLE_DOCS") {
-      return { ok: false, message: "Only one YAML document can be converted." };
+      return { ok: false, message: "Only one YAML document can be converted. Turn on 'Convert all documents' to get an array." };
     }
     if (failure.code === "DUPLICATE_KEY") {
       return { ok: false, message: "YAML mapping keys must be unique." };
@@ -58,9 +109,11 @@ export function convertYaml(text) {
     return { ok: false, message: "This YAML cannot be converted to JSON. An unsupported tag was found." };
   }
   if (doc.contents == null) {
+    if (allowEmpty) return { ok: true, value: null, mergesExpanded: false };
     return { ok: false, message: "Paste YAML or open a .yaml or .yml file first." };
   }
-  if (containsMergeKey(doc.contents, new Set())) {
+  const sawMerge = containsMergeKey(doc.contents, new Set());
+  if (sawMerge && !expandMerges) {
     return { ok: false, message: "This YAML cannot be converted to JSON. Merge keys are not expanded." };
   }
 
@@ -76,16 +129,7 @@ export function convertYaml(text) {
 
   const problem = findNonJsonValue(value, new Set());
   if (problem) return { ok: false, message: problem };
-
-  try {
-    const json = JSON.stringify(value, null, 2);
-    if (typeof json !== "string") {
-      return { ok: false, message: "This YAML cannot be converted to JSON." };
-    }
-    return { ok: true, json: json };
-  } catch (error) {
-    return { ok: false, message: "This YAML cannot be converted to JSON." };
-  }
+  return { ok: true, value: value, mergesExpanded: sawMerge && expandMerges };
 }
 
 function containsMergeKey(node, seen) {
@@ -103,7 +147,10 @@ function containsMergeKey(node, seen) {
 }
 
 function isPlainMerge(node) {
-  return isScalar(node) && node.value === "<<" && (!node.type || node.type === "PLAIN");
+  if (!isScalar(node)) return false;
+  if (node.type && node.type !== "PLAIN") return false;
+  if (node.value === "<<") return true;
+  return typeof node.value === "symbol" && node.value.description === "<<";
 }
 
 function findNonJsonValue(value, seen) {
@@ -179,15 +226,26 @@ if (typeof document !== "undefined") {
     jsonEmpty.hidden = false;
   }
 
+  function yamlOptions() {
+    return {
+      expandMerges: document.getElementById("expand-merge-input").checked,
+      allDocuments: document.getElementById("all-documents-input").checked
+    };
+  }
+
+  function successStatus(base, result) {
+    return result.mergesExpanded ? base + " Merge keys expanded." : base;
+  }
+
   function convertEditor() {
-    const result = convertYaml(editor.value);
+    const result = convertYaml(editor.value, yamlOptions());
     if (!result.ok) {
       clearOutput();
       showStatus(result.message, "error");
       return null;
     }
     showJson(result.json);
-    showStatus("YAML converted to JSON.", "success");
+    showStatus(successStatus("YAML converted to JSON.", result), "success");
     return result.json;
   }
 
@@ -254,8 +312,14 @@ if (typeof document !== "undefined") {
 
   document.getElementById("sample-btn").addEventListener("click", function () {
     editor.value = SAMPLE;
-    convertEditor();
-    if (currentJson) showStatus("Sample YAML loaded and converted.", "success");
+    const result = convertYaml(SAMPLE, yamlOptions());
+    if (!result.ok) {
+      clearOutput();
+      showStatus(result.message, "error");
+      return;
+    }
+    showJson(result.json);
+    showStatus(successStatus("Sample YAML loaded and converted.", result), "success");
   });
 
   document.getElementById("clear-btn").addEventListener("click", function () {
@@ -288,14 +352,14 @@ if (typeof document !== "undefined") {
     reader.onload = function () {
       const text = typeof reader.result === "string" ? reader.result : "";
       editor.value = text;
-      const result = convertYaml(text);
+      const result = convertYaml(text, yamlOptions());
       if (!result.ok) {
         clearOutput();
         showStatus(result.message, "error");
         return;
       }
       showJson(result.json);
-      showStatus("YAML file converted to JSON.", "success");
+      showStatus(successStatus("YAML file converted to JSON.", result), "success");
     };
     reader.onerror = function () {
       showStatus("The file could not be read. Choose a .yaml or .yml text file and try again.", "error");

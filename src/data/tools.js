@@ -162,7 +162,7 @@ const tools = [
     summary: "Flatten nested JSON into CSV rows and download the file.",
     group: "Convert",
     kind: "tool",
-    relatedUrls: ["/", "/json-to-yaml/", "/json-to-html-table/", "/json-viewer/"]
+    relatedUrls: ["/", "/csv-to-json/", "/json-to-yaml/", "/json-to-html-table/", "/json-viewer/"]
   },
   {
     url: "/csv-to-json/",
@@ -188,7 +188,7 @@ const tools = [
     summary: "Write a YAML or YML document from JSON in the browser.",
     group: "Convert",
     kind: "tool",
-    relatedUrls: ["/yaml-to-json/", "/", "/json-to-csv/", "/json-to-xml/"]
+    relatedUrls: ["/yaml-to-json/", "/", "/json-to-csv/", "/csv-to-json/", "/json-to-xml/"]
   },
   {
     url: "/yaml-to-json/",
@@ -196,7 +196,7 @@ const tools = [
     name: "YAML to JSON",
     primaryQuery: "yaml to json",
     title: "YAML to JSON Converter - Turn YML into JSON Free",
-    description: "Convert a YAML or YML document into JSON in your browser, then copy or download it. The YAML is parsed locally. Nothing is uploaded.",
+    description: "Convert YAML or YML to JSON in your browser. Expands << merge keys, handles multi-document files and keeps yes/no as strings. Nothing is uploaded.",
     summary: "Convert YAML or YML into JSON without uploading the file.",
     group: "Convert",
     kind: "tool",

@@ -37,7 +37,11 @@
     output.value = result.json;
     var noun = result.rows === 1 ? "object" : "objects";
     count.textContent = result.rows + " " + noun;
-    showStatus("Converted " + result.rows + " " + noun + " with a " + result.delimiterLabel + " delimiter. Nothing was uploaded.", "success");
+    var status = "Converted " + result.rows + " " + noun + " with a " + result.delimiterLabel + " delimiter. Nothing was uploaded.";
+    if (result.headerLooksLikeData) {
+      status += " The first row looks like data. Turn off Header row if your file has no header.";
+    }
+    showStatus(status, "success");
     return result;
   }
 

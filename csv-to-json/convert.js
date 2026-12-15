@@ -154,6 +154,14 @@
     return row.length === 1 && row[0] === "";
   }
 
+  function headerCellIsNumber(text) {
+    return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(String(text).trim());
+  }
+
+  function headersLookLikeData(row) {
+    return row.length > 0 && row.every(headerCellIsNumber);
+  }
+
   function rowsToValue(rows, options) {
     if (!rows.length) return { error: "This CSV has no rows." };
     var headers;
@@ -209,8 +217,9 @@
     var delimiter = requested === "auto" ? detectDelimiter(source) : requested;
     var parsed = parseCsv(source, delimiter);
     if (parsed.error) return { ok: false, error: parsed.error };
+    var useHeaders = settings.headers !== false;
     var built = rowsToValue(parsed.rows, {
-      headers: settings.headers !== false,
+      headers: useHeaders,
       inferTypes: settings.inferTypes === true,
       nestDots: settings.nestDots !== false
     });
@@ -220,6 +229,7 @@
       delimiter: delimiter,
       delimiterLabel: LABELS[delimiter],
       rows: built.objects.length,
+      headerLooksLikeData: useHeaders && headersLookLikeData(parsed.rows[0]),
       value: JSON.parse(JSON.stringify(built.objects)),
       json: JSON.stringify(built.objects, null, 2)
     };
