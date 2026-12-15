@@ -16,4 +16,4 @@ JSONForgeKit is a zero-server, privacy-first developer toolkit engineered to pro
 ## Privacy & Architecture
 - **Zero Backend Processing:** All parsing, formatting, and schema inference execute via client-side JavaScript.
 - **Instant Performance:** Static edge deployment on Cloudflare Pages with zero layout shift.
-* [JSONForgeKit](https://jsonforgekit.com/) - Free in-browser formatter, validator, diff, and converters to CSV, YAML, TypeScript, Go, C#, and Java.
+
