@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-parse-error-unexpected-token/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-pretty-print/</loc>
@@ -51,6 +51,10 @@
   <url>
     <loc>https://jsonforgekit.com/json-single-quotes-to-double-quotes/</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/json-to-csharp/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/json-to-csv/</loc>
@@ -94,11 +98,11 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonformatter-org-alternative/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonlint-alternative/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/jsonpath-tester/</loc>
