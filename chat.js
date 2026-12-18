@@ -36,7 +36,7 @@
   var inp = document.getElementById("jfk-inp");
 
   function linkify(text) {
-    var esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    var esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     return esc.replace(/https:\/\/jsonforgekit\.com[^\s)]*/g, function (u) {
       return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
     });
