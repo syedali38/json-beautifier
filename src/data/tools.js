@@ -419,6 +419,20 @@ const tools = [
     relatedUrls: ["/json-to-yaml/", "/yaml-to-json/", "/json-to-xml/", "/xml-to-json/", "/json-validator/"]
   },
   {
+    url: "/what-is-json/",
+    file: "what-is-json/index.html",
+    name: "What Is JSON?",
+    primaryQuery: "what is json",
+    title: "What Is JSON? A Plain Guide With Examples",
+    description: "Learn what JSON is, its six value types and syntax rules, with tested examples and the exact parser errors for common mistakes.",
+    summary: "What JSON is, its rules, and the errors you get when you break them.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    ogImage: "https://jsonforgekit.com/og/what-is-json.png",
+    ogImageAlt: "What Is JSON? No upload, 100% in-browser.",
+    relatedUrls: ["/json-validator/", "/", "/json-viewer/", "/json-vs-yaml-vs-xml/", "/json-parse-error-unexpected-token/"]
+  },
+  {
     url: "/tools/",
     file: "tools/index.html",
     name: "All JSON Tools",

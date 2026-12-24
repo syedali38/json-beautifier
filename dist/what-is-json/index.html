@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      window.loadGoogleAnalytics = function () {
+        if (window.__ga4Loaded) return;
+        window.__ga4Loaded = true;
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLZNPLNGX8';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-TLZNPLNGX8');
+      };
+      try {
+        if (localStorage.getItem('jsonforgekit-analytics-consent') === 'granted') {
+          window.loadGoogleAnalytics();
+        }
+      } catch (error) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-3484730538241255">
+    <title>What Is JSON? A Plain Guide With Examples</title>
+    <meta name="description" content="Learn what JSON is, its six value types and syntax rules, with tested examples and the exact parser errors for common mistakes." />
+    <link rel="canonical" href="https://jsonforgekit.com/what-is-json/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONForgeKit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="What Is JSON? A Plain Guide With Examples" />
+    <meta property="og:description" content="Learn what JSON is, its six value types and syntax rules, with tested examples and the exact parser errors for common mistakes." />
+    <meta property="og:url" content="https://jsonforgekit.com/what-is-json/" />
+    <meta property="og:image" content="https://jsonforgekit.com/og/what-is-json.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="What Is JSON? No upload, 100% in-browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Is JSON? A Plain Guide With Examples" />
+    <meta name="twitter:description" content="Learn what JSON is, its six value types and syntax rules, with tested examples and the exact parser errors for common mistakes." />
+    <meta name="twitter:image" content="https://jsonforgekit.com/og/what-is-json.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/consent.css" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="style.css" />
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What Is JSON? A Plain Guide With Examples",
+  "name": "What Is JSON?",
+  "description": "Learn what JSON is, its six value types and syntax rules, with tested examples and the exact parser errors for common mistakes.",
+  "url": "https://jsonforgekit.com/what-is-json/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "name": "JSONForgeKit",
+    "url": "https://jsonforgekit.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSONForgeKit",
+    "url": "https://jsonforgekit.com/"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jsonforgekit.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://jsonforgekit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What Is JSON?",
+      "item": "https://jsonforgekit.com/what-is-json/"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does JSON stand for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript Object Notation. It borrows its syntax from JavaScript object literals, but it is a separate text format that every major language can read and write."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is JSON a programming language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only describes data. It has no variables, loops or functions, which is why a JSON file cannot run anything by itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between JSON and a JavaScript object?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A JavaScript object lives in memory and can hold functions, undefined, dates and unquoted keys. JSON is text that only allows six value types and requires double-quoted keys. JSON.stringify turns an object into JSON text and JSON.parse turns it back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a JSON file contain just a string or a number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since RFC 8259, any JSON value is a valid document on its own, so \"hello\", 42 and null are all valid. Some older parsers still insist on an object or array at the top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are keys in JSON ordered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The format does not give object keys a meaning by order, so do not rely on it. Most tools keep the order they read, and the Sort JSON Keys tool can make the order predictable for diffs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my JSON fail even though it works in JavaScript code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript accepts single quotes, unquoted keys, trailing commas and comments in code. JSON accepts none of them. The Auto-Fix button on the formatter repairs these common cases."
+      }
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+                <!-- generated:nav -->
+<nav class="site-nav" aria-label="JSON tools">
+<a href="/">Formatter</a>
+<a href="/json-viewer/">Viewer</a>
+<a href="/json-diff/">Diff</a>
+<a href="/json-to-typescript/">TS/Zod</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/">Tools</a>
+<div class="nav-all">
+<button type="button" class="nav-all-toggle" aria-expanded="false" aria-controls="all-tools-menu" aria-haspopup="true">All Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div id="all-tools-menu" class="nav-all-menu" hidden>
+<div><p class="nav-all-heading" id="nav-format">Format &amp; Validate</p><ul aria-labelledby="nav-format">
+<li><a href="/">JSON Formatter</a></li>
+<li><a href="/json-validator/">JSON Validator</a></li>
+<li><a href="/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/json-minifier/">JSON Minifier</a></li>
+<li><a href="/json-pretty-print/">JSON Pretty Print</a></li>
+<li><a href="/json-viewer/">JSON Viewer</a></li>
+<li><a href="/jsonpath-tester/">JSONPath Tester</a></li>
+<li><a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a></li>
+<li><a href="/remove-comments-from-json/">Remove Comments from JSON</a></li>
+<li><a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a></li>
+<li><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-convert">Convert</p><ul aria-labelledby="nav-convert">
+<li><a href="/json-to-csv/">JSON to CSV</a></li>
+<li><a href="/csv-to-json/">CSV to JSON</a></li>
+<li><a href="/json-to-yaml/">JSON to YAML</a></li>
+<li><a href="/yaml-to-json/">YAML to JSON</a></li>
+<li><a href="/json-to-xml/">JSON to XML</a></li>
+<li><a href="/xml-to-json/">XML to JSON</a></li>
+<li><a href="/json-to-html-table/">JSON to HTML Table</a></li>
+<li><a href="/json-to-typescript/">JSON to TypeScript</a></li>
+<li><a href="/json-to-python/">JSON to Python</a></li>
+<li><a href="/json-to-go/">JSON to Go</a></li>
+<li><a href="/json-to-csharp/">JSON to C#</a></li>
+<li><a href="/json-to-java/">JSON to Java</a></li>
+<li><a href="/json-to-zod-schema/">JSON to Zod</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-compare">Compare &amp; Inspect</p><ul aria-labelledby="nav-compare">
+<li><a href="/json-diff/">JSON Diff</a></li>
+<li><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-dev">Developer Utilities</p><ul aria-labelledby="nav-dev">
+<li><a href="/json-escape-unescape/">JSON Escape and Unescape</a></li>
+<li><a href="/jwt-decoder/">JWT Decoder</a></li>
+</ul></div>
+<div><p class="nav-all-heading" id="nav-guides">Guides &amp; Comparisons</p><ul aria-labelledby="nav-guides">
+<li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
+<li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
+<li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+<li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
+<li><a href="/what-is-json/" aria-current="page">What Is JSON?</a></li>
+</ul></div>
+</div>
+</div>
+</nav>
+<!-- /generated:nav -->
+        <!-- generated:crumbs -->
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">What Is JSON?</span></nav>
+<!-- /generated:crumbs -->
+<h1>What Is JSON? A Plain Guide With Tested Examples</h1>
+        <p class="subtitle">
+          What JSON is, what it can hold, the rules it enforces and the exact errors you see when you break them.
+        </p>
+      </header>
+
+      <main>
+        <section class="info-section" aria-labelledby="intro-heading">
+          <h2 id="intro-heading">JSON in one paragraph</h2>
+          <p>JSON stands for JavaScript Object Notation. It is a plain-text format for describing data as named values, lists and simple types. It is defined in <a href="https://www.rfc-editor.org/rfc/rfc8259" rel="noopener">RFC 8259</a> and in the ECMA-404 standard, its media type is <code>application/json</code>, and its files usually end in <code>.json</code>. Web APIs, configuration files and many databases use it because every common language can read and write it. Per RFC 8259, JSON sent between systems must be encoded as UTF-8.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">A first example</h2>
+          <p>This record describes one person. It passes the <a href="/json-validator/">JSON Validator</a> with the message <code>Valid JSON. No errors found.</code></p>
+          <pre class="json-example"><code>{
+  "name": "Ada",
+  "age": 36,
+  "active": true,
+  "tags": ["math", "code"],
+  "spouse": null
+}</code></pre>
+          <ul>
+            <li>The whole thing is an <strong>object</strong>, wrapped in curly braces <code>{ }</code>. It holds <strong>members</strong>, each written as <code>"key": value</code> and separated by commas.</li>
+            <li>Every <strong>key</strong> is a string in double quotes.</li>
+            <li><code>"Ada"</code> is a string, <code>36</code> a number, <code>true</code> a boolean, <code>["math", "code"]</code> an array and <code>null</code> an empty value.</li>
+          </ul>
+          <p>Paste it into the <a href="/">JSON Formatter</a> to see it indented, or into the <a href="/json-viewer/">JSON Viewer</a> to open it as a tree.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="types-heading">
+          <h2 id="types-heading">The six value types</h2>
+          <div class="table-wrap" tabindex="0">
+            <table class="comparison">
+              <caption>Every JSON value is one of these six types.</caption>
+              <thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">String</th><td><code>"hello"</code></td><td>Always double quotes. Special characters use a backslash, such as <code>\n</code> for a new line, <code>\"</code> for a quote and <code>\u00e9</code> for é.</td></tr>
+                <tr><th scope="row">Number</th><td><code>42</code>, <code>-3.5</code>, <code>1.5e3</code></td><td>No separate integer and decimal types. No leading zeros, no leading plus, no hex, no <code>NaN</code> or <code>Infinity</code>.</td></tr>
+                <tr><th scope="row">Boolean</th><td><code>true</code>, <code>false</code></td><td>Lowercase only.</td></tr>
+                <tr><th scope="row">Null</th><td><code>null</code></td><td>Lowercase only. It means a value that is present but empty.</td></tr>
+                <tr><th scope="row">Array</th><td><code>[1, 2, 3]</code></td><td>An ordered list. Items can be any type and can differ from each other.</td></tr>
+                <tr><th scope="row">Object</th><td><code>{"a": 1}</code></td><td>Named values. Keys are strings. Objects and arrays can be nested to any depth.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="rules-heading">
+          <h2 id="rules-heading">The syntax rules, and the errors you get when you break them</h2>
+          <p>JSON is strict. The table shows eight common mistakes and the message the validator on this site gave for each one on 24 December 2026. The messages come from the browser's own parser (Chrome 158), so other browsers and languages word them differently. The line and column come from this site.</p>
+          <div class="table-wrap" tabindex="0">
+            <table class="comparison">
+              <caption>Common mistakes and the validator's message.</caption>
+              <thead><tr><th scope="col">Mistake</th><th scope="col">Input</th><th scope="col">Message</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Single quotes</th><td><code>{'name': 'Ada'}</code></td><td><code>Invalid JSON at line 1, column 2: Expected property name or '}' in JSON at position 1 (line 1 column 2)</code></td></tr>
+                <tr><th scope="row">Unquoted key</th><td><code>{name: "Ada"}</code></td><td><code>Invalid JSON at line 1, column 2: Expected property name or '}' in JSON at position 1 (line 1 column 2)</code></td></tr>
+                <tr><th scope="row">Trailing comma</th><td><code>{"a": 1, "b": 2,}</code></td><td><code>Invalid JSON at line 1, column 17: Expected double-quoted property name in JSON at position 16 (line 1 column 17)</code></td></tr>
+                <tr><th scope="row">Missing comma</th><td><code>{"a": 1 "b": 2}</code></td><td><code>Invalid JSON at line 1, column 9: Expected ',' or '}' after property value in JSON at position 8 (line 1 column 9)</code></td></tr>
+                <tr><th scope="row">Comment</th><td><code>{"a": 1 // note}</code> (on two lines)</td><td><code>Invalid JSON at line 1, column 9: Expected ',' or '}' after property value in JSON at position 8 (line 1 column 9)</code></td></tr>
+                <tr><th scope="row">Leading zero</th><td><code>{"zip": 01234}</code></td><td><code>Invalid JSON at line 1, column 10: Unexpected number in JSON at position 9 (line 1 column 10)</code></td></tr>
+                <tr><th scope="row">Python literal</th><td><code>{"a": True}</code></td><td><code>Invalid JSON at line 1, column 7: Unexpected token 'T', "{"a": True}" is not valid JSON</code></td></tr>
+                <tr><th scope="row">Raw new line in a string</th><td>a real line break between <code>"line one</code> and <code>line two"</code></td><td><code>Invalid JSON at line 1, column 19: Bad control character in string literal in JSON at position 18 (line 1 column 19)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Fixes for these are on their own pages: <a href="/fix-trailing-comma-json/">trailing commas</a>, <a href="/remove-comments-from-json/">comments</a> and <a href="/json-single-quotes-to-double-quotes/">single quotes</a>. The guide to <a href="/json-parse-error-unexpected-token/">unexpected token errors</a> explains how to read the messages. Putting a new line inside a string works when you write it as <code>\n</code>: <code>{"text": "line one\nline two"}</code> is valid.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="valid-heading">
+          <h2 id="valid-heading">Things that surprise people</h2>
+          <ul>
+            <li><strong>A document does not have to be an object.</strong> <code>"hello"</code> and <code>42</code> each pass the validator on their own, because a JSON document can be any single value.</li>
+            <li><strong>Duplicate keys are not rejected.</strong> <code>{"a": 1, "a": 2}</code> passes the validator. JavaScript's <code>JSON.parse</code> keeps the last value, so you get <code>{"a":2}</code>. The standard says names should be unique, so avoid duplicates.</li>
+            <li><strong>Two JSON values in a row are not valid.</strong> Two objects on separate lines, as in the JSON Lines format, fail with <code>Invalid JSON at line 2, column 1: Unexpected non-whitespace character after JSON at position 10 (line 2 column 1)</code>. That format is meant to be read one line at a time, not as one document.</li>
+            <li><strong>Empty input is not valid JSON.</strong> The validator asks you to enter something instead.</li>
+          </ul>
+        </section>
+
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Using JSON in code</h2>
+          <p>JavaScript has <code>JSON.parse</code> to read text and <code>JSON.stringify</code> to write it. Python has <code>json.loads</code> and <code>json.dumps</code>. Converting loses what JSON cannot hold. These results are from Node.js 22 and Python 3.13:</p>
+          <pre class="json-example"><code>JSON.stringify({ when: new Date(0), skip: undefined, fn() {}, bad: NaN, big: Infinity })
+// {"when":"1970-01-01T00:00:00.000Z","bad":null,"big":null}
+
+JSON.stringify("é")
+// "é"</code></pre>
+          <p>A <code>Date</code> becomes a string, <code>undefined</code> and functions are dropped from objects, and <code>NaN</code> and <code>Infinity</code> become <code>null</code>.</p>
+          <pre class="json-example"><code>import json
+print(json.dumps({"name": "Ada", "ok": True, "n": None, "t": (1, 2)}))
+# {"name": "Ada", "ok": true, "n": null, "t": [1, 2]}
+
+print(json.dumps("é"))                       # "\u00e9"
+print(json.dumps("é", ensure_ascii=False))   # "é"</code></pre>
+          <p>Python's <code>True</code> and <code>None</code> become <code>true</code> and <code>null</code>, and a tuple becomes an array. By default Python writes non-ASCII characters as <code>\uXXXX</code> escapes, which is still valid JSON. For the reverse problem, a Python dict printed with single quotes, see <a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="readable-heading">
+          <h2 id="readable-heading">Pretty-printed or minified</h2>
+          <p>Whitespace between tokens does not change the meaning. The indented example above and <code>{"name":"Ada","age":36,"active":true,"tags":["math","code"],"spouse":null}</code> are the same data. Indented JSON is easier to read and review. Minified JSON is smaller to send. The <a href="/json-pretty-print/">pretty print</a> and <a href="/json-minifier/">minifier</a> tools switch between the two, and neither one changes the data.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="related-heading">
+          <h2 id="related-heading">JSON and related formats</h2>
+          <ul>
+            <li><strong>JSONC</strong> is JSON with comments and trailing commas, used by files such as <code>tsconfig.json</code>. It is not valid JSON until the comments are removed.</li>
+            <li><strong>JSON Lines</strong> puts one JSON value on each line, which suits logs and large exports.</li>
+            <li><strong>YAML and XML</strong> store the same kind of data in other ways. See <a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>.</li>
+            <li><strong>CSV</strong> is flat rows. Use <a href="/json-to-csv/">JSON to CSV</a> to flatten an array of objects.</li>
+          </ul>
+        </section>
+
+        <section class="info-section" aria-labelledby="next-heading">
+          <h2 id="next-heading">Where to go next</h2>
+          <ol>
+            <li>Check a file you already have with the <a href="/json-validator/">JSON Validator</a>.</li>
+            <li>If it fails, read the message with the <a href="/json-parse-error-unexpected-token/">unexpected token guide</a>, or press Auto-Fix in the <a href="/">formatter</a>.</li>
+            <li>Describe what a record should look like with the <a href="/json-schema-validator/">JSON Schema Validator</a>, or generate types with <a href="/json-to-typescript/">JSON to TypeScript</a>.</li>
+          </ol>
+        </section>
+
+        <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
+        <section class="info-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <h3>What does JSON stand for?</h3>
+          <p>JavaScript Object Notation. It borrows its syntax from JavaScript object literals, but it is a separate text format that every major language can read and write.</p>
+          <h3>Is JSON a programming language?</h3>
+          <p>No. It only describes data. It has no variables, loops or functions, which is why a JSON file cannot run anything by itself.</p>
+          <h3>What is the difference between JSON and a JavaScript object?</h3>
+          <p>A JavaScript object lives in memory and can hold functions, undefined, dates and unquoted keys. JSON is text that only allows six value types and requires double-quoted keys. JSON.stringify turns an object into JSON text and JSON.parse turns it back.</p>
+          <h3>Can a JSON file contain just a string or a number?</h3>
+          <p>Yes. Since RFC 8259, any JSON value is a valid document on its own, so "hello", 42 and null are all valid. Some older parsers still insist on an object or array at the top.</p>
+          <h3>Are keys in JSON ordered?</h3>
+          <p>The format does not give object keys a meaning by order, so do not rely on it. Most tools keep the order they read, and the Sort JSON Keys tool can make the order predictable for diffs.</p>
+          <h3>Why does my JSON fail even though it works in JavaScript code?</h3>
+          <p>JavaScript accepts single quotes, unquoted keys, trailing commas and comments in code. JSON accepts none of them. The Auto-Fix button on the formatter repairs these common cases.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. Every example on this page was run in this site's tools, Node.js 22 or Python 3.13.</em></p>
+        </section>
+      <!-- generated:related -->
+<section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
+<article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
+<article class="step-card"><h3><a href="/json-viewer/">JSON Viewer</a></h3><p>Inspect JSON as an expandable tree and copy a path.</p></article>
+<article class="step-card"><h3><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></h3><p>The same data in three formats, and when each one fits.</p></article>
+<article class="step-card"><h3><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></h3><p>Locate an unexpected-token parse error and repair the JSON locally.</p></article></div></section>
+<!-- /generated:related -->
+</main>
+
+      <footer class="footer">
+        Files and pasted data stay in your browser. Nothing is sent to this site's server. No accounts.
+                <!-- generated:footer -->
+<nav class="footer-silos" aria-label="Site">
+<div><p class="footer-heading">Format &amp; Validate</p>
+<a href="/">JSON Formatter</a>
+<a href="/json-validator/">JSON Validator</a>
+<a href="/json-schema-validator/">JSON Schema Validator</a>
+<a href="/json-minifier/">JSON Minifier</a>
+<a href="/json-pretty-print/">JSON Pretty Print</a>
+<a href="/json-viewer/">JSON Viewer</a>
+<a href="/jsonpath-tester/">JSONPath Tester</a>
+<a href="/sort-json-keys-alphabetically/">Sort JSON Keys</a>
+<a href="/remove-comments-from-json/">Remove Comments from JSON</a>
+<a href="/json-single-quotes-to-double-quotes/">Single Quotes to Double Quotes</a>
+<a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a>
+</div>
+<div><p class="footer-heading">Convert</p>
+<a href="/json-to-csv/">JSON to CSV</a>
+<a href="/csv-to-json/">CSV to JSON</a>
+<a href="/json-to-yaml/">JSON to YAML</a>
+<a href="/yaml-to-json/">YAML to JSON</a>
+<a href="/json-to-xml/">JSON to XML</a>
+<a href="/xml-to-json/">XML to JSON</a>
+<a href="/json-to-html-table/">JSON to HTML Table</a>
+<a href="/json-to-typescript/">JSON to TypeScript</a>
+<a href="/json-to-python/">JSON to Python</a>
+<a href="/json-to-go/">JSON to Go</a>
+<a href="/json-to-csharp/">JSON to C#</a>
+<a href="/json-to-java/">JSON to Java</a>
+<a href="/json-to-zod-schema/">JSON to Zod</a>
+</div>
+<div><p class="footer-heading">Compare &amp; Inspect</p>
+<a href="/json-diff/">JSON Diff</a>
+<a href="/compare-two-json-files-online/">Compare Two JSON Files</a>
+</div>
+<div><p class="footer-heading">Developer Utilities</p>
+<a href="/json-escape-unescape/">JSON Escape and Unescape</a>
+<a href="/jwt-decoder/">JWT Decoder</a>
+</div>
+<div><p class="footer-heading">Guides &amp; Comparisons</p>
+<a href="/jsonlint-alternative/">JSONLint Alternative</a>
+<a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
+<a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
+<a href="/what-is-json/" aria-current="page">What Is JSON?</a>
+<a href="/tools/">All JSON tools</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/contact/">Contact</a>
+</div>
+</nav>
+<!-- /generated:footer -->
+        <span class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
+          <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
+        </span>
+      </footer>
+    </div>
+    <script src="/nav.js" defer></script>
+    <script src="/consent.js" defer></script><script src="/chat.js" defer></script>
+  </body>
+</html>
