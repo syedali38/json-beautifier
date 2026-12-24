@@ -147,6 +147,7 @@ function shell(tool, mainInner, scripts, consent) {
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
           <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
         </span>
       </footer>

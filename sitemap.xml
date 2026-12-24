@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://jsonforgekit.com/privacy/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/remove-comments-from-json/</loc>
@@ -127,6 +127,10 @@
   <url>
     <loc>https://jsonforgekit.com/sort-json-keys-alphabetically/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://jsonforgekit.com/terms/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://jsonforgekit.com/tools/</loc>

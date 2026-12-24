@@ -443,6 +443,18 @@ const tools = [
     relatedUrls: ["/", "/tools/", "/about/", "/contact/"]
   },
   {
+    url: "/terms/",
+    file: "terms/index.html",
+    name: "Terms of Use",
+    primaryQuery: "jsonforgekit terms",
+    title: "JSONForgeKit Terms of Use - Free In-Browser Tools",
+    description: "Terms for using JSONForgeKit: the tools are provided as is, check generated output before relying on it, and keep secrets out of any online tool.",
+    summary: "The plain-language rules for using the free JSONForgeKit tools.",
+    group: null,
+    kind: "info",
+    relatedUrls: ["/", "/tools/", "/privacy/", "/contact/"]
+  },
+  {
     url: "/contact/",
     file: "contact/index.html",
     name: "Contact JSONForgeKit",
