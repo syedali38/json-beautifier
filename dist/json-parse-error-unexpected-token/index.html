@@ -101,53 +101,85 @@
 }
 </script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does JSON.parse unexpected token mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The parser found a character that cannot appear at that position. The status line names the line and column in the text you pasted."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does an API response fail JSON.parse?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The body is often an HTML error page, a proxy message, or extra text around the JSON. JSON.parse accepts one JSON value only."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can a BOM cause unexpected token?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. A leading byte-order mark before the first brace is not valid JSON. Auto-Fix strips one leading BOM and then parses again."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does this validator upload my JSON?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Parsing, line and column reporting, and auto-fix all run in your browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will Auto-Fix turn an HTML error page into JSON?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Auto-Fix repairs commas, comments, quotes, unquoted keys, and a leading BOM. An HTML page is still not JSON."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does JSON.parse unexpected token mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The parser found a character that cannot appear at that position. The status line names the line and column in the text you pasted."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an API response fail JSON.parse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The body is often an HTML error page, a proxy message, or extra text around the JSON. JSON.parse accepts one JSON value only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a BOM cause unexpected token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A leading byte-order mark before the first brace is not valid JSON. Auto-Fix strips one leading BOM and then parses again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this validator upload my JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing, line and column reporting, and auto-fix all run in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Auto-Fix turn an HTML error page into JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Auto-Fix repairs commas, comments, quotes, unquoted keys, and a leading BOM. An HTML page is still not JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the error point to the wrong place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The parser reports where it could no longer continue. A missing or extra character is usually just before that position, so check the character before it and the line above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Unexpected token < mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The text starts with the character <, so it is HTML or XML. The server probably sent an error page or a login page instead of JSON. Check the response status and content type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does JSON.parse(undefined) fail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON.parse turns its argument into text first. undefined becomes the word undefined, which is not valid JSON. Check that your variable has a value, and that it is a string and not an object."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Python accept NaN but JavaScript does not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Python's json module allows NaN and Infinity as an extension. The JSON standard does not, so JSON.parse rejects them."
+      }
+    }
+  ]
+}
+</script>
   </head>
   <body>
     <div class="page">
@@ -279,6 +311,66 @@
           <h3>JavaScript that is not JSON</h3>
           <p>Trailing commas, single quotes, comments, and unquoted keys are common in JavaScript and illegal in JSON. Auto-Fix rewrites those. The dedicated walkthrough is <a href="/fix-trailing-comma-json/">Fix trailing comma in JSON</a>. Smart quotes copied from a document are still invalid; replace them with straight double quotes.</p>
         </section>
+                <section class="info-section" aria-labelledby="table-heading">
+          <h2 id="table-heading">Common errors and the message you get</h2>
+          <p>The same mistake gets different wording in different parsers. This table was made by running each input through <code>JSON.parse</code> in Chrome 158 (the V8 engine used by Node.js and Edge) and through Python 3.13's <code>json.loads</code>. The last column says whether <a href="/">Auto-Fix Errors</a> can repair the input into valid JSON.</p>
+          <div class="table-wrap" tabindex="0">
+            <table class="comparison">
+              <caption>Parser messages for twelve common mistakes.</caption>
+              <thead>
+                <tr><th scope="col">Mistake and input</th><th scope="col">Chrome / Node.js</th><th scope="col">Python 3.13</th><th scope="col">Auto-Fix repairs it</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">HTML page instead of JSON<br /><code>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body&gt;Error&lt;/body&gt;&lt;/html&gt;</code></th><td>Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</td><td>Expecting value: line 1 column 1 (char 0)</td><td>No</td></tr>
+                <tr><th scope="row">Single quotes<br /><code>{'a': 1}</code></th><td>Expected property name or '}' in JSON at position 1 (line 1 column 2)</td><td>Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</td><td>Yes</td></tr>
+                <tr><th scope="row">Trailing comma<br /><code>{"a": 1,}</code></th><td>Expected double-quoted property name in JSON at position 8 (line 1 column 9)</td><td>Illegal trailing comma before end of object: line 1 column 8 (char 7)</td><td>Yes</td></tr>
+                <tr><th scope="row">Extra text after the value<br /><code>{"ok": true} thanks</code></th><td>Unexpected non-whitespace character after JSON at position 13 (line 1 column 14)</td><td>Extra data: line 1 column 14 (char 13)</td><td>No</td></tr>
+                <tr><th scope="row">Unquoted key<br /><code>{a: 1}</code></th><td>Expected property name or '}' in JSON at position 1 (line 1 column 2)</td><td>Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</td><td>Yes</td></tr>
+                <tr><th scope="row">Missing comma<br /><code>{"a": 1 "b": 2}</code></th><td>Expected ',' or '}' after property value in JSON at position 8 (line 1 column 9)</td><td>Expecting ',' delimiter: line 1 column 9 (char 8)</td><td>No</td></tr>
+                <tr><th scope="row">Unclosed bracket<br /><code>[1, 2</code></th><td>Expected ',' or ']' after array element in JSON at position 5 (line 1 column 6)</td><td>Expecting ',' delimiter: line 1 column 6 (char 5)</td><td>No</td></tr>
+                <tr><th scope="row">Empty input<br /><code>(nothing)</code></th><td>Unexpected end of JSON input</td><td>Expecting value: line 1 column 1 (char 0)</td><td>No</td></tr>
+                <tr><th scope="row">Smart quotes<br /><code>{“a”: 1}</code></th><td>Expected property name or '}' in JSON at position 1 (line 1 column 2)</td><td>Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</td><td>No</td></tr>
+                <tr><th scope="row">NaN value<br /><code>{"a": NaN}</code></th><td>Unexpected token 'N', "{"a": NaN}" is not valid JSON</td><td>OK</td><td>No</td></tr>
+                <tr><th scope="row">A comment<br /><code>{"a": 1 // note\n}</code></th><td>Expected ',' or '}' after property value in JSON at position 8 (line 1 column 9)</td><td>Expecting ',' delimiter: line 1 column 9 (char 8)</td><td>Yes</td></tr>
+                <tr><th scope="row">Python None<br /><code>{"a": None}</code></th><td>Unexpected token 'N', "{"a": None}" is not valid JSON</td><td>Expecting value: line 1 column 7 (char 6)</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Firefox and Safari word these errors differently again, so match the cause, not the exact words.</p>
+        </section>
+        <section class="info-section" aria-labelledby="read-heading">
+          <h2 id="read-heading">How to read the message</h2>
+          <ul>
+            <li><strong>The position is where the parser gave up, not always where the mistake is.</strong> For <code>{"a": 1,}</code> Chrome points at the closing brace, one character after the stray comma. For a missing closing bracket it points at the end of the text.</li>
+            <li><strong>Look at the character before the position.</strong> A missing comma, an extra comma and a stray quote all show up one step later.</li>
+            <li><strong>"Unexpected token '&lt;'"</strong> means the text starts with <code>&lt;</code>, so it is HTML or XML and not JSON. This is the most common error in browsers and Node.js.</li>
+            <li><strong>"undefined" is not valid JSON</strong> and <strong>"[object Object]" is not valid JSON</strong> mean your code passed a value that is not text: <code>JSON.parse(undefined)</code> or <code>JSON.parse({})</code>. The data was already parsed, or never arrived.</li>
+            <li><strong>Unexpected end of JSON input</strong> means the text is empty or was cut off, often by a failed or partial download.</li>
+            <li><strong>Unexpected non-whitespace character after JSON</strong> means one complete value was read and more text followed. Two JSON documents in one string, such as <code>{"a":1}</code> then <code>{"b":2}</code> on later lines, give this error at the start of the second one. If your file is JSON Lines, parse it line by line.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="debug-heading">
+          <h2 id="debug-heading">Debug a failing API response</h2>
+          <p>When the error is <code>Unexpected token '&lt;'</code> in front-end code, read the response as text first and look at it before you parse:</p>
+          <pre class="json-example"><code>const res = await fetch(url);
+const text = await res.text();
+console.log(res.status, res.headers.get("content-type"));
+console.log(text.slice(0, 200));
+const data = JSON.parse(text);</code></pre>
+          <p>If the status is not 200, or the content type is <code>text/html</code>, the server sent an error page, a login page or a proxy message. Fix the request, the URL or the credentials. No change to the JSON will help. If the text looks like JSON, paste it into the <a href="/json-validator/">JSON Validator</a> to see the line and column.</p>
+          <p>In Python, print the start of the body before you call <code>json.loads</code>, and check <code>response.status_code</code> and <code>response.headers["content-type"]</code> in the same way.</p>
+        </section>
+        <section class="info-section" aria-labelledby="notfix-heading">
+          <h2 id="notfix-heading">Errors Auto-Fix cannot repair</h2>
+          <ul>
+            <li><strong>HTML or other non-JSON text.</strong> There is no JSON in it to repair.</li>
+            <li><strong>Missing commas and unclosed brackets.</strong> The tool will not guess where a value should end. Use the line and column to find the spot and fix it by hand.</li>
+            <li><strong>Smart quotes.</strong> Characters such as “ and ” are not quotation marks to a parser. Replace them with straight double quotes.</li>
+            <li><strong>NaN and Infinity.</strong> JSON has no such values. Decide what the field should hold, usually <code>null</code>.</li>
+            <li><strong>Two documents in one text.</strong> Split them first.</li>
+          </ul>
+          <p>Python's <code>json</code> module accepts <code>NaN</code>, which the JSON standard does not allow. JSON written by Python may fail in <code>JSON.parse</code> for that reason.</p>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -292,6 +384,16 @@
           <p>No. Parsing, line and column reporting, and auto-fix all run in your browser.</p>
           <h3>Will Auto-Fix turn an HTML error page into JSON?</h3>
           <p>No. Auto-Fix repairs commas, comments, quotes, unquoted keys, and a leading BOM. An HTML page is still not JSON.</p>
+        
+          <h3>Why does the error point to the wrong place?</h3>
+          <p>The parser reports where it could no longer continue. A missing or extra character is usually just before that position, so check the character before it and the line above.</p>
+          <h3>What does Unexpected token &lt; mean?</h3>
+          <p>The text starts with the character &lt;, so it is HTML or XML. The server probably sent an error page or a login page instead of JSON. Check the response status and content type.</p>
+          <h3>Why does JSON.parse(undefined) fail?</h3>
+          <p>JSON.parse turns its argument into text first. undefined becomes the word undefined, which is not valid JSON. Check that your variable has a value, and that it is a string and not an object.</p>
+          <h3>Why does Python accept NaN but JavaScript does not?</h3>
+          <p>Python's json module allows NaN and Infinity as an extension. The JSON standard does not, so JSON.parse rejects them.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. Messages in the table come from Chrome 158 and Python 3.13 run on that date. The Auto-Fix column is the real behaviour of the tool on this site.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
