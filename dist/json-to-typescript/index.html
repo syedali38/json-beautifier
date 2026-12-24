@@ -96,53 +96,77 @@
 }
 </script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does JSON to TypeScript upload my JSON?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The interface, type alias, and optional Zod schema are generated in your browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does the generator write?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It writes a TypeScript interface for each object, a type alias when the root value is not that interface, and a Zod schema when the checkbox is on."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How are optional fields chosen?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If the JSON is an array of objects, a key that is missing from some objects becomes an optional property. A single object marks every present key as required."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I name the root type?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The Root name field becomes the exported type name. Nested objects get their own interface names."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will numbers or dates stay exact?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "JSON numbers become number, and date-like strings stay string. The generator does not invent Date types. Very large integers can already change when the browser parses JSON."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does JSON to TypeScript upload my JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The interface, type alias, and optional Zod schema are generated in your browser."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "What does the generator write?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It writes a TypeScript interface for each object, a type alias when the root value is not that interface, and a Zod schema when the checkbox is on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are optional fields chosen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the JSON is an array of objects, a key that is missing from some objects becomes an optional property. A single object marks every present key as required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I name the root type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Root name field becomes the exported type name. Nested objects get their own interface names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will numbers or dates stay exact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON numbers become number, and date-like strings stay string. The generator does not invent Date types. Very large integers can already change when the browser parses JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an empty array produce unknown[]?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An empty array has no items to learn a type from. When another object has a list of strings, the tool writes a union such as string[] | unknown[]. Change it to the type you know."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a null field typed as null?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The generator sees only the value null. It cannot know that the field can also hold a string. Change it by hand, for example to string | null."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use interfaces or Zod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use interfaces when you trust the data and need compile-time checks only. Use Zod for data from outside your code, such as an API response, because TypeScript types do not exist at runtime."
+      }
+    }
+  ]
+}
+</script>
   </head>
   <body>
     <div class="page">
@@ -198,6 +222,7 @@
 <li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
 <li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
 <li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+<li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
 </ul></div>
 </div>
 </div>
@@ -240,6 +265,65 @@
           <p>A JSON object becomes an exported interface. Nested objects become more interfaces. An array of objects becomes one interface: a key that is missing on some rows is optional. Empty arrays become <code>unknown[]</code>. Null becomes <code>null</code>, and a mix of types becomes a union.</p>
           <p>The Zod checkbox adds <code>z.object</code> schemas and <code>import { z } from "zod"</code>. The generator does not install packages and does not upload the JSON. Format the JSON first on the <a href="/">formatter</a> if JSON.parse rejects it. Repair trailing commas on <a href="/fix-trailing-comma-json/">Fix trailing comma in JSON</a>.</p>
         </section>
+                <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Worked example: an array of objects</h2>
+          <p>Paste this JSON, an array of two objects that do not have the same keys:</p>
+          <pre class="json-example"><code>[{"id":1,"name":"Ada","email":"a@x.io","tags":["x"]},{"id":2,"name":"Ali","note":null,"tags":[]}]</code></pre>
+          <p>Generate TypeScript writes (status: <strong>TypeScript generated in this browser. Nothing was uploaded.</strong>):</p>
+          <pre class="json-example"><code>export interface RootItem {
+  id: number;
+  name: string;
+  email?: string;
+  tags: string[] | unknown[];
+  note?: null;
+}
+
+export type Root = RootItem[];</code></pre>
+          <p>Read it line by line:</p>
+          <ul>
+            <li><code>email?: string</code> is optional because only the first object has an <code>email</code>.</li>
+            <li><code>note?: null</code> is optional because only the second object has a <code>note</code>, and its value is <code>null</code>. The tool sees only <code>null</code>, so it cannot know the real type. You would normally change it to <code>string | null</code>.</li>
+            <li><code>tags: string[] | unknown[]</code> because the first object has a list of strings and the second has an empty list, which shows no item type. If you know both are string lists, change it to <code>string[]</code>.</li>
+            <li><code>Root</code> is an array of <code>RootItem</code>, because the JSON itself is an array. The item type name is built from the root name you chose.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="zod-heading">
+          <h2 id="zod-heading">The same JSON with Zod</h2>
+          <p>Tick Include Zod schema and the same sample also produces runtime validators (status: <strong>Zod schema and TypeScript generated in this browser. Nothing was uploaded.</strong>):</p>
+          <pre class="json-example"><code>import { z } from "zod";
+
+export interface RootItem {
+  id: number;
+  name: string;
+  email?: string;
+  tags: string[] | unknown[];
+  note?: null;
+}
+
+export type Root = RootItem[];
+
+export const RootItemSchema = z.object({
+  "id": z.number(),
+  "name": z.string(),
+  "email": z.string().optional(),
+  "tags": z.array(z.union([z.array(z.string()), z.unknown()])),
+  "note": z.null().optional(),
+});
+
+export const RootSchema = z.array(RootItemSchema);</code></pre>
+          <p>The interfaces are checked only while you compile. The Zod schema checks real data while the program runs, for example <code>RootSchema.safeParse(data)</code>. See <a href="/json-to-zod-schema/">JSON to Zod</a> for a generator that writes the schemas together with inferred <code>z.infer</code> types.</p>
+        </section>
+        <section class="info-section" aria-labelledby="edit-heading">
+          <h2 id="edit-heading">Edit the result before you use it</h2>
+          <p>The generator reads one sample, so it describes that sample and not your whole API. Before you commit the types:</p>
+          <ul>
+            <li>Replace <code>null</code> and <code>unknown[]</code> with the real types.</li>
+            <li>Mark a field optional only if the API really omits it. A field missing from a small sample may be present in other responses.</li>
+            <li>Use a string-literal union for fields with a few fixed values, such as <code>"draft" | "published"</code>. The tool writes <code>string</code>.</li>
+            <li>Dates stay <code>string</code>. Convert them in your own code if you need <code>Date</code> objects.</li>
+          </ul>
+          <p>A more reliable way is to paste an array with several realistic objects, including the odd ones. More samples give a better result.</p>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -253,6 +337,14 @@
           <p>Yes. The Root name field becomes the exported type name. Nested objects get their own interface names.</p>
           <h3>Will numbers or dates stay exact?</h3>
           <p>JSON numbers become number, and date-like strings stay string. The generator does not invent Date types. Very large integers can already change when the browser parses JSON.</p>
+        
+          <h3>Why does an empty array produce unknown[]?</h3>
+          <p>An empty array has no items to learn a type from. When another object has a list of strings, the tool writes a union such as string[] | unknown[]. Change it to the type you know.</p>
+          <h3>Why is a null field typed as null?</h3>
+          <p>The generator sees only the value null. It cannot know that the field can also hold a string. Change it by hand, for example to string | null.</p>
+          <h3>Should I use interfaces or Zod?</h3>
+          <p>Use interfaces when you trust the data and need compile-time checks only. Use Zod for data from outside your code, such as an API response, because TypeScript types do not exist at runtime.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-zod-schema/">JSON to Zod</a></h3><p>Infer a Zod schema from one JSON value without uploading it.</p></article>
@@ -305,9 +397,11 @@
 <a href="/jsonlint-alternative/">JSONLint Alternative</a>
 <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
 <a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
 <a href="/tools/">All JSON tools</a>
 <a href="/about/">About</a>
 <a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
 <a href="/contact/">Contact</a>
 </div>
 </nav>
@@ -316,6 +410,7 @@
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
           <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
         </span>
       </footer>

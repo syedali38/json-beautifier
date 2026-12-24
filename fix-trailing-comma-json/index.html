@@ -96,53 +96,77 @@
 }
 </script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is a trailing comma invalid JSON?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "RFC 8259 allows a comma only between values. JavaScript object and array literals allow a final comma, and JSON.parse does not."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Auto-Fix upload the JSON?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Trailing commas, comments, single quotes, unquoted keys, and a leading BOM are repaired in this browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does Auto-Fix change?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, converts Python True, False, and None, and drops a leading BOM. Then it parses the result."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will Auto-Fix change JSON that is already valid?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It reports that no common errors were found and writes a beautified copy. It does not invent new keys."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Auto-Fix remove a comment that is inside a string?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Comment markers inside a quoted string stay part of that string."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is a trailing comma invalid JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RFC 8259 allows a comma only between values. JavaScript object and array literals allow a final comma, and JSON.parse does not."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Does Auto-Fix upload the JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Trailing commas, comments, single quotes, unquoted keys, and a leading BOM are repaired in this browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Auto-Fix change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It removes trailing commas, strips // and /* */ comments outside strings, converts single-quoted strings to JSON strings, quotes unquoted keys, converts Python True, False, and None, and drops a leading BOM. Then it parses the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Auto-Fix change JSON that is already valid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It reports that no common errors were found and writes a beautified copy. It does not invent new keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Auto-Fix remove a comment that is inside a string?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Comment markers inside a quoted string stay part of that string."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the error point at the bracket and not the comma?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The parser accepts the comma, then finds a closing bracket where it expected another key or value. It reports the position where it noticed the problem, so look at the character just before it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will removing the comma change my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the extra comma is removed, and values and key order are kept. The result is re-indented with the setting you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I accept trailing commas in my own code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a parser such as JSON5 in Node.js or the json5 package in Python. Write strict JSON when you save data for other tools."
+      }
+    }
+  ]
+}
+</script>
   </head>
   <body>
     <div class="page">
@@ -198,6 +222,7 @@
 <li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
 <li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
 <li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+<li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
 </ul></div>
 </div>
 </div>
@@ -273,6 +298,54 @@
           <p>Auto-Fix strips <code>//</code> and <code>/* */</code> comments that sit outside strings, converts single-quoted strings, and quotes unquoted keys. A comment inside a string, such as <code>"use // here"</code>, is left alone. The status line says what changed, for example how many trailing commas were removed.</p>
           <p>Beautify and Validate still refuse invalid JSON and report the line and column. Use Auto-Fix when you want the repair. If the text is an HTML error page rather than JSON with a trailing comma, use <a href="/json-parse-error-unexpected-token/">Fix JSON.parse unexpected token</a>.</p>
         </section>
+                <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Worked example</h2>
+          <p>Paste this, which has a trailing comma in three places:</p>
+          <pre class="json-example"><code>{
+  "name": "app",
+  "ports": [80, 443,],
+  "tags": ["a", "b",],
+}</code></pre>
+          <p>Auto-Fix Errors reports <strong>Fixed 3 trailing commas.</strong> and writes:</p>
+          <pre class="json-example"><code>{
+  "name": "app",
+  "ports": [
+    80,
+    443
+  ],
+  "tags": [
+    "a",
+    "b"
+  ]
+}</code></pre>
+          <p>Only the commas before <code>]</code> and <code>}</code> were removed. The values and the key order are unchanged. The result is formatted with your chosen indentation, so the layout is not the same as the input.</p>
+        </section>
+        <section class="info-section" aria-labelledby="locate-heading">
+          <h2 id="locate-heading">Where the error points</h2>
+          <p>For <code>{"a":1,}</code>, Validate JSON shows:</p>
+          <pre class="json-example"><code>Invalid JSON at line 1, column 8: Expected double-quoted property name in JSON at position 7 (line 1 column 8)</code></pre>
+          <p>Column 8 is the closing brace, not the comma. The parser only notices the problem when it reaches the <code>}</code>, so the real mistake is the character just before the reported position. Wording differs between browsers, but the position is usually at the closing bracket.</p>
+        </section>
+        <section class="info-section" aria-labelledby="source-heading">
+          <h2 id="source-heading">Where trailing commas come from</h2>
+          <ul>
+            <li>Config files edited by hand, after deleting the last line of a list.</li>
+            <li>JavaScript or TypeScript objects pasted into a JSON file. Both languages allow a trailing comma, and many formatters add one.</li>
+            <li>Output printed by programs that write a comma after every item.</li>
+            <li>JSONC files such as <code>tsconfig.json</code>, where tools accept them. See <a href="/remove-comments-from-json/">Remove comments from JSON</a> for the strict copy.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Accept them in code instead</h2>
+          <p>If you read such files in your own program, use a parser that accepts them rather than cleaning the text each time.</p>
+          <pre class="json-example"><code>// Node.js: npm install json5
+import JSON5 from "json5";
+const data = JSON5.parse(text);</code></pre>
+          <pre class="json-example"><code># Python: pip install json5
+import json5
+data = json5.loads(text)</code></pre>
+          <p>JSON5 accepts trailing commas, comments and single quotes. Write strict JSON again when you save data for other tools.</p>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -286,6 +359,14 @@
           <p>It reports that no common errors were found and writes a beautified copy. It does not invent new keys.</p>
           <h3>Does Auto-Fix remove a comment that is inside a string?</h3>
           <p>No. Comment markers inside a quoted string stay part of that string.</p>
+        
+          <h3>Why does the error point at the bracket and not the comma?</h3>
+          <p>The parser accepts the comma, then finds a closing bracket where it expected another key or value. It reports the position where it noticed the problem, so look at the character just before it.</p>
+          <h3>Will removing the comma change my data?</h3>
+          <p>No. Only the extra comma is removed, and values and key order are kept. The result is re-indented with the setting you choose.</p>
+          <h3>Can I accept trailing commas in my own code?</h3>
+          <p>Yes, with a parser such as JSON5 in Node.js or the json5 package in Python. Write strict JSON when you save data for other tools.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-validator/">JSON Validator</a></h3><p>Check JSON syntax and report the line and column of the first error.</p></article>
@@ -338,9 +419,11 @@
 <a href="/jsonlint-alternative/">JSONLint Alternative</a>
 <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
 <a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
 <a href="/tools/">All JSON tools</a>
 <a href="/about/">About</a>
 <a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
 <a href="/contact/">Contact</a>
 </div>
 </nav>
@@ -349,6 +432,7 @@
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
           <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
         </span>
       </footer>

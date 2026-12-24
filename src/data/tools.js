@@ -405,6 +405,20 @@ const tools = [
     relatedUrls: ["/json-validator/", "/fix-trailing-comma-json/", "/remove-comments-from-json/", "/"]
   },
   {
+    url: "/json-vs-yaml-vs-xml/",
+    file: "json-vs-yaml-vs-xml/index.html",
+    name: "JSON vs YAML vs XML",
+    primaryQuery: "json vs yaml vs xml",
+    title: "JSON vs YAML vs XML: Differences and When to Use Each",
+    description: "The same data in JSON, YAML and XML, side by side, with real converter output. Compare comments, types and size, then pick the right format.",
+    summary: "The same data in three formats, and when each one fits.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    ogImage: "https://jsonforgekit.com/og/json-vs-yaml-vs-xml.png",
+    ogImageAlt: "JSON vs YAML vs XML. No upload, 100% in-browser.",
+    relatedUrls: ["/json-to-yaml/", "/yaml-to-json/", "/json-to-xml/", "/xml-to-json/", "/json-validator/"]
+  },
+  {
     url: "/tools/",
     file: "tools/index.html",
     name: "All JSON Tools",
@@ -441,6 +455,18 @@ const tools = [
     group: null,
     kind: "info",
     relatedUrls: ["/", "/tools/", "/about/", "/contact/"]
+  },
+  {
+    url: "/terms/",
+    file: "terms/index.html",
+    name: "Terms of Use",
+    primaryQuery: "jsonforgekit terms",
+    title: "JSONForgeKit Terms of Use - Free In-Browser Tools",
+    description: "Terms for using JSONForgeKit: the tools are provided as is, check generated output before relying on it, and keep secrets out of any online tool.",
+    summary: "The plain-language rules for using the free JSONForgeKit tools.",
+    group: null,
+    kind: "info",
+    relatedUrls: ["/", "/tools/", "/privacy/", "/contact/"]
   },
   {
     url: "/contact/",

@@ -53,6 +53,7 @@ function renderFooter(current) {
     ["/tools/", "All JSON tools"],
     ["/about/", "About"],
     ["/privacy/", "Privacy"],
+    ["/terms/", "Terms"],
     ["/contact/", "Contact"]
   ].map(function (item) {
     return '<a href="' + item[0] + '"' + currentAttr(item[0], current) + ">" + item[1] + "</a>";

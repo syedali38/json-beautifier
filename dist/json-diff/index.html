@@ -96,53 +96,77 @@
 }
 </script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does this JSON diff upload my files?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Both JSON values are parsed and compared in your browser. Nothing is sent to a server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does Ignore key order do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When it is checked, two objects with the same keys and values match even if the keys were written in a different order. Array order still matters. Uncheck it to report a key-order change."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How are added, removed, and modified values shown?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Added paths are green, removed paths are red, and modified paths are yellow. Each row names the path, such as $.user.city or $.tags[0]."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I compare two JSON files that use different key order?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Leave Ignore key order checked. The comparison then reports added, removed, and changed values, and it does not treat a reordered object as a change by itself."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does the JSON go if I open another tool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A next-step link stores the modified JSON, or the original JSON if the modified box is empty, in this browser tab. The next tool reads that tab storage. It is not uploaded."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this JSON diff upload my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both JSON values are parsed and compared in your browser. Nothing is sent to a server."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "What does Ignore key order do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When it is checked, two objects with the same keys and values match even if the keys were written in a different order. Array order still matters. Uncheck it to report a key-order change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are added, removed, and modified values shown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Added paths are green, removed paths are red, and modified paths are yellow. Each row names the path, such as $.user.city or $.tags[0]."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare two JSON files that use different key order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Leave Ignore key order checked. The comparison then reports added, removed, and changed values, and it does not treat a reordered object as a change by itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the JSON go if I open another tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A next-step link stores the modified JSON, or the original JSON if the modified box is empty, in this browser tab. The next tool reads that tab storage. It is not uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the diff say a value was removed and another added when I only renamed a key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool compares paths, not meaning. A renamed key is a removed path plus an added path. It cannot know they are the same field."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are two equal arrays reported as different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arrays are compared by position. The same items in a different order are different at each moved index. Sort the arrays first if their order does not matter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two files instead of pasted text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Compare two JSON files page. It has file pickers and a downloadable report."
+      }
+    }
+  ]
+}
+</script>
   </head>
   <body>
     <div class="page">
@@ -198,6 +222,7 @@
 <li><a href="/jsonlint-alternative/">JSONLint Alternative</a></li>
 <li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
 <li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
+<li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
 </ul></div>
 </div>
 </div>
@@ -245,6 +270,42 @@
           <h3>When to use another tool</h3>
           <p>Use the <a href="/">JSON formatter</a> to repair syntax before comparing. Use the <a href="/json-viewer/">JSON viewer</a> when you want a tree instead of a change list. Use <a href="/json-to-typescript/">JSON to TypeScript</a> when you want types from one of the documents.</p>
         </section>
+                <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Worked example</h2>
+          <p>Paste this into Original JSON:</p>
+          <pre class="json-example"><code>{"name":"Ada","role":"dev","roles":["admin","editor"],"address":{"city":"Quetta","zip":"87300"}}</code></pre>
+          <p>and this into Modified JSON:</p>
+          <pre class="json-example"><code>{"role":"admin","name":"Ada","roles":["admin","viewer"],"address":{"city":"Karachi"},"active":true}</code></pre>
+          <p>Compare JSON reports <strong>Found 5 differences. Nothing was uploaded.</strong> and lists:</p>
+          <pre class="json-example"><code>Modified $.role: "dev" → "admin"
+Modified $.roles[1]: "editor" → "viewer"
+Modified $.address.city: "Quetta" → "Karachi"
+Removed $.address.zip: "87300"
+Added $.active: true</code></pre>
+          <p>Notice what is <em>not</em> listed. The keys <code>role</code> and <code>name</code> were written in a different order in the second document, and <code>roles[0]</code> is unchanged. Only real differences appear. Paths use the form <code>$.address.city</code> for object keys and <code>$.roles[1]</code> for array positions.</p>
+        </section>
+        <section class="info-section" aria-labelledby="order-heading">
+          <h2 id="order-heading">Key order and array order</h2>
+          <p>Take <code>{"a":1,"b":2}</code> and <code>{"b":2,"a":1}</code>. With Ignore key order checked the tool says <strong>No differences. These JSON values match. Nothing was uploaded.</strong> Uncheck the box and it says <strong>Found 1 difference. Nothing was uploaded.</strong> with the row <code>Key order differs at $</code>.</p>
+          <p>Arrays are different. Items are compared by position, so <code>[1,2]</code> and <code>[2,1]</code> are two changes, one at index 0 and one at index 1. If your arrays are sets, sort them before you compare. If you need to compare by an id inside each item, a position-based diff is the wrong tool and a script is a better choice.</p>
+        </section>
+        <section class="info-section" aria-labelledby="usecases-heading">
+          <h2 id="usecases-heading">Common uses</h2>
+          <ul>
+            <li><strong>API changes.</strong> Save a response before and after a deploy and look for added or removed fields.</li>
+            <li><strong>Config drift.</strong> Compare a staging config with a production config. Run each through <a href="/sort-json-keys-alphabetically/">Sort JSON keys</a> first if you also want clean Git diffs.</li>
+            <li><strong>Test fixtures.</strong> Check that a test expectation and the real result match, ignoring key order.</li>
+          </ul>
+          <p>To compare two files from disk, with file pickers and a downloadable report, use <a href="/compare-two-json-files-online/">Compare two JSON files</a>.</p>
+        </section>
+        <section class="info-section" aria-labelledby="limits-heading">
+          <h2 id="limits-heading">Limits</h2>
+          <ul>
+            <li>The list stops after 400 reported changes, so a huge document does not freeze the page.</li>
+            <li>Both boxes must be valid JSON. If one fails, the status line names the box and the error. Repair it first with the <a href="/">formatter</a>.</li>
+            <li>There is no semantic matching, such as treating a renamed key as a move. A renamed key shows as one removed path and one added path.</li>
+          </ul>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -258,6 +319,14 @@
           <p>Yes. Leave Ignore key order checked. The comparison then reports added, removed, and changed values, and it does not treat a reordered object as a change by itself.</p>
           <h3>Where does the JSON go if I open another tool?</h3>
           <p>A next-step link stores the modified JSON, or the original JSON if the modified box is empty, in this browser tab. The next tool reads that tab storage. It is not uploaded.</p>
+        
+          <h3>Why does the diff say a value was removed and another added when I only renamed a key?</h3>
+          <p>The tool compares paths, not meaning. A renamed key is a removed path plus an added path. It cannot know they are the same field.</p>
+          <h3>Why are two equal arrays reported as different?</h3>
+          <p>Arrays are compared by position. The same items in a different order are different at each moved index. Sort the arrays first if their order does not matter.</p>
+          <h3>How do I compare two files instead of pasted text?</h3>
+          <p>Use the Compare two JSON files page. It has file pickers and a downloadable report.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/compare-two-json-files-online/">Compare Two JSON Files</a></h3><p>Compare two local JSON files and read the structural difference.</p></article>
@@ -310,9 +379,11 @@
 <a href="/jsonlint-alternative/">JSONLint Alternative</a>
 <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
 <a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
+<a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
 <a href="/tools/">All JSON tools</a>
 <a href="/about/">About</a>
 <a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
 <a href="/contact/">Contact</a>
 </div>
 </nav>
@@ -321,6 +392,7 @@
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
           <button type="button" id="privacy-choices" class="privacy-choice">Privacy choices</button>
         </span>
       </footer>
