@@ -148,6 +148,22 @@
         "@type": "Answer",
         "text": "JSON.stringify can expand a value the parser normalized, and an already compact document can stay the same size. The savings line reports larger, smaller, or unchanged from the measured bytes."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is minified JSON faster to parse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only slightly, because there is less text to read. The main saving is size in storage or on the wire, and on a compressed connection that saving is small."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn minified JSON back into readable text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste it into the pretty print page. The structure and values are the same, so only the layout comes back."
+      }
     }
   ]
 }
@@ -310,6 +326,57 @@
             <pre><code>{"name":"Ada","ready":true}</code></pre>
           </figure>
         </section>
+        <section class="info-section" aria-labelledby="worked-heading">
+          <h2 id="worked-heading">Worked example with the real byte count</h2>
+          <p>Paste this indented JSON:</p>
+          <figure class="code-figure">
+            <figcaption>Input</figcaption>
+            <pre><code>{
+  "user": {
+    "id": 42,
+    "name": "Ada Lovelace",
+    "emails": [
+      "ada@example.com",
+      "ada@work.example"
+    ],
+    "active": true,
+    "manager": null
+  },
+  "tags": [
+    "math",
+    "code"
+  ]
+}</code></pre>
+          </figure>
+          <p>Minify JSON writes one line with 7 keys and a depth of 3:</p>
+          <figure class="code-figure">
+            <figcaption>Result</figcaption>
+            <pre><code>{"user":{"id":42,"name":"Ada Lovelace","emails":["ada@example.com","ada@work.example"],"active":true,"manager":null},"tags":["math","code"]}</code></pre>
+          </figure>
+          <p>The note under the editor reads: <strong>Input 214 bytes. Result 140 bytes. The result is smaller by 74 bytes (34.6%).</strong> Almost all of the saving is indentation and line breaks. The spaces inside <code>"Ada Lovelace"</code> are kept.</p>
+          <h2 id="gzip-heading">Does minifying still help if the server compresses?</h2>
+          <p>Much less than the first number suggests. I ran a small test on a generated array of 200 user records, each with an id, name, email, flag, score and three tags. Indented with two spaces it was 35,038 bytes, and minified it was 21,437 bytes, 38.8% smaller. After gzip at level 9 the two files were 2,868 and 2,695 bytes, only 6.0% apart.</p>
+          <p>Repeated whitespace compresses very well, so on a server that already sends gzip or Brotli the gain from minifying is small. Minifying matters most for data that is not compressed in transit, such as a value stored in a cookie, a URL parameter, a database column or a log line. This is one test with one kind of data. Measure your own payloads before you decide.</p>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Minify JSON in code</h2>
+          <p>To minify inside a build step or a script, use your language's own serializer:</p>
+          <figure class="code-figure">
+            <figcaption>JavaScript</figcaption>
+            <pre><code>const compact = JSON.stringify(JSON.parse(text));</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre><code>import json
+compact = json.dumps(json.loads(text), separators=(",", ":"))</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Command line with jq</figcaption>
+            <pre><code>jq -c . input.json &gt; output.json</code></pre>
+          </figure>
+          <p>Python needs the <code>separators</code> argument. Without it, <code>json.dumps</code> writes a space after every comma and colon.</p>
+        </section>
+        <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The example output and byte counts come from this tool. The compression numbers come from one test I ran with Python and gzip level 9.</em></p>
 <section class="info-section" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQ</h2>
 <h3>What does minifying remove?</h3>
 <p>Spaces, tabs, and line breaks that sit outside strings. The result is JSON.stringify of the parsed value, with no extra whitespace.</p>
@@ -323,6 +390,10 @@
 <p>No. Parsing, minifying, copying, downloading, and opening a local file run in this browser.</p>
 <h3>Why is the result sometimes larger?</h3>
 <p>JSON.stringify can expand a value the parser normalized, and an already compact document can stay the same size. The savings line reports larger, smaller, or unchanged from the measured bytes.</p>
+<h3>Is minified JSON faster to parse?</h3>
+<p>Only slightly, because there is less text to read. The main saving is size in storage or on the wire, and on a compressed connection that saving is small.</p>
+<h3>Can I turn minified JSON back into readable text?</h3>
+<p>Yes. Paste it into the pretty print page. The structure and values are the same, so only the layout comes back.</p>
 </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>

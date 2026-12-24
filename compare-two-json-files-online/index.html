@@ -139,10 +139,34 @@
         "@type": "Answer",
         "text": "Arrays are compared by index. A longer array reports added items, a shorter array reports removed items, and the same index with a different value is modified."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the report list every item when I only reordered a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lists are compared by position. A reordered list changes every position, so every item is reported. Sort the lists the same way in both files first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare a file with comments, such as tsconfig.json?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. A file with comments is not valid JSON. Remove the comments first, then compare the strict copies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between this page and JSON Diff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They use the same comparison. This page adds a file button and a drop area on each side and a downloadable report. JSON Diff is for text you paste."
+      }
     }
   ]
 }
-    </script>
+</script>
   </head>
   <body>
     <div class="page">
@@ -255,6 +279,46 @@
           <h3>Key order and arrays</h3>
           <p>Ignore key order starts checked, so <code>{"a":1,"b":2}</code> and <code>{"b":2,"a":1}</code> match. Array order still matters: index 0 is compared with index 0. Uncheck the box when the order of object keys itself should be reported. A very large document stops after 400 reported changes. Sort both files first with <a href="/sort-json-keys-alphabetically/">Sort JSON keys</a> when you want the text order normalized before you compare.</p>
         </section>
+                <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Worked example: two config files</h2>
+          <p>Say the original file is the staging config:</p>
+          <pre class="json-example"><code>{"service":"api","replicas":2,"env":{"LOG_LEVEL":"info","REGION":"eu"},"ports":[80,443]}</code></pre>
+          <p>and the modified file is the production config:</p>
+          <pre class="json-example"><code>{"service":"api","replicas":3,"env":{"LOG_LEVEL":"debug"},"ports":[80,443,8443],"debug":true}</code></pre>
+          <p>Load them into the two boxes, with the file buttons or by pasting, and press Compare. The status line reads <strong>Found 5 differences. Nothing was uploaded.</strong> and the list shows:</p>
+          <pre class="json-example"><code>Modified $.replicas: 2 → 3
+Modified $.env.LOG_LEVEL: "info" → "debug"
+Removed $.env.REGION: "eu"
+Added $.ports[2]: 8443
+Added $.debug: true</code></pre>
+          <p>Download diff report saves exactly those lines as <code>json-diff-report.txt</code>, one line per change, in the same order. It is plain text, so you can paste it into a pull request or a ticket.</p>
+          <ul>
+            <li>A value that changed is <strong>Modified</strong> and shows the old and new value.</li>
+            <li>A key that exists only in the second file is <strong>Added</strong>, and a key that exists only in the first is <strong>Removed</strong>.</li>
+            <li>For arrays, <code>$.ports[2]</code> means the item at index 2. The production list is one item longer, so that item is reported as added.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="arrays-heading">
+          <h2 id="arrays-heading">When the same records are in a different order</h2>
+          <p>Arrays are compared by position, not by an id inside each item. These two lists hold the same two users, in a different order:</p>
+          <pre class="json-example"><code>[{"id":1,"name":"Ada"},{"id":2,"name":"Ali"}]
+[{"id":2,"name":"Ali"},{"id":1,"name":"Ada"}]</code></pre>
+          <p>The tool reports <strong>Found 4 differences. Nothing was uploaded.</strong>:</p>
+          <pre class="json-example"><code>Modified $[0].id: 1 → 2
+Modified $[0].name: "Ada" → "Ali"
+Modified $[1].id: 2 → 1
+Modified $[1].name: "Ali" → "Ada"</code></pre>
+          <p>Nothing was added or removed, but every field at both positions is different. If your lists are really sets of records, sort them by the id first, in a script or by hand, and compare after that. A diff that matches records by id would need code that knows which field is the id.</p>
+        </section>
+        <section class="info-section" aria-labelledby="steps-heading">
+          <h2 id="steps-heading">A safe way to compare files with secrets</h2>
+          <ol>
+            <li>Remove or replace passwords, tokens and keys before you compare. Files are read in this browser and not uploaded, but a diff report you paste into a ticket can leak them.</li>
+            <li>Run both files through <a href="/json-validator/">the validator</a> so a syntax error does not stop the comparison. A file with comments, such as tsconfig.json, needs <a href="/remove-comments-from-json/">its comments removed</a> first.</li>
+            <li>Compare, read the list from top to bottom, and download the report if you need a record.</li>
+            <li>Check the arrays last, since position-based results are the easiest to misread.</li>
+          </ol>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -268,6 +332,14 @@
           <p>Not while Ignore key order is checked. Two objects with the same keys and values match. Uncheck it to report a key-order change. Array order always counts.</p>
           <h3>How are arrays compared?</h3>
           <p>Arrays are compared by index. A longer array reports added items, a shorter array reports removed items, and the same index with a different value is modified.</p>
+        
+          <h3>Why does the report list every item when I only reordered a list?</h3>
+          <p>Lists are compared by position. A reordered list changes every position, so every item is reported. Sort the lists the same way in both files first.</p>
+          <h3>Can I compare a file with comments, such as tsconfig.json?</h3>
+          <p>Not directly. A file with comments is not valid JSON. Remove the comments first, then compare the strict copies.</p>
+          <h3>What is the difference between this page and JSON Diff?</h3>
+          <p>They use the same comparison. This page adds a file button and a drop area on each side and a downloadable report. JSON Diff is for text you paste.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-diff/">JSON Diff</a></h3><p>Highlight added, removed, and changed paths between two JSON values.</p></article>
