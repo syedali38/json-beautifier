@@ -100,20 +100,86 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can I convert a Python dict to JSON online?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste the printed dict and click Auto-Fix Errors. Single quotes become double quotes, True, False and None become true, false and null, and the result is formatted as valid JSON." } },
-    { "@type": "Question", "name": "Why does JSON not allow single quotes?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The JSON standard (RFC 8259) only allows double quotes around keys and strings. Parsers such as JSON.parse and Python's json.loads reject single-quoted text with an error." } },
-    { "@type": "Question", "name": "What happens to True, False and None?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The exact words True, False and None outside of strings become true, false and null. The same words inside a string are not changed." } },
-    { "@type": "Question", "name": "What if my string contains an apostrophe?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Inside a single-quoted string, an apostrophe must be written as \\'. Python already does this when it prints a dict, and it uses double quotes for strings like \"It's\", so normal Python output converts correctly." } },
-    { "@type": "Question", "name": "Are single quotes inside double-quoted strings changed?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Text that is already inside a double-quoted string is kept exactly as it is, including any apostrophes." } },
-    { "@type": "Question", "name": "What can't be fixed automatically?",
-      "acceptedAnswer": { "@type": "Answer", "text": "NaN, Infinity, undefined, tuples, byte strings, datetime objects, # comments and unquoted string values are not converted. Replace them with valid JSON values, or convert the data in Python with json.dumps." } },
-    { "@type": "Question", "name": "Is my data uploaded?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion runs entirely in your browser. Uploaded files are read on your device and never sent to a server." } }
+    {
+      "@type": "Question",
+      "name": "Can I convert a Python dict to JSON online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the printed dict and click Auto-Fix Errors. Single quotes become double quotes, True, False and None become true, false and null, and the result is formatted as valid JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does JSON not allow single quotes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The JSON standard (RFC 8259) only allows double quotes around keys and strings. Parsers such as JSON.parse and Python's json.loads reject single-quoted text with an error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to True, False and None?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The exact words True, False and None outside of strings become true, false and null. The same words inside a string are not changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my string contains an apostrophe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inside a single-quoted string, an apostrophe must be written as \\'. Python already does this when it prints a dict, and it uses double quotes for strings like \"It's\", so normal Python output converts correctly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are single quotes inside double-quoted strings changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Text that is already inside a double-quoted string is kept exactly as it is, including any apostrophes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can't be fixed automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NaN, Infinity, undefined, tuples, byte strings, datetime objects, # comments and unquoted string values are not converted. Replace them with valid JSON values, or convert the data in Python with json.dumps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion runs entirely in your browser. Uploaded files are read on your device and never sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will an apostrophe inside a string be changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. An apostrophe inside a double-quoted string is valid JSON and stays as it is. Double quotes inside a single-quoted string are escaped with a backslash when the string is rewritten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle JavaScript objects with unquoted keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Keys such as name in {name: 'Ali'} get double quotes, and single-quoted values are rewritten. Functions, undefined and other values that JSON cannot hold still have to be removed by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the result box stay empty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The input is still invalid after the repairs, usually because of a tuple, NaN, a # comment or an unquoted string value. The status line shows the line and column of the problem."
+      }
+    }
   ]
 }
 </script>
@@ -173,6 +239,7 @@
 <li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
 <li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
 <li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
+<li><a href="/what-is-json/">What Is JSON?</a></li>
 </ul></div>
 </div>
 </div>
@@ -322,6 +389,34 @@ print(json.dumps(ast.literal_eval(text), indent=2))</code></pre>
           <p>Python and JavaScript accept both single and double quotes, but the JSON standard (RFC 8259) allows only double quotes. That is why <code>JSON.parse</code> fails with an “Unexpected token” error and Python's <code>json.loads</code> reports “Expecting property name enclosed in double quotes” when it sees single-quoted text. For other parse errors, see <a href="/json-parse-error-unexpected-token/">how to fix JSON parse errors</a>.</p>
         </section>
 
+        
+        <section class="info-section" aria-labelledby="apostrophe-heading">
+          <h2 id="apostrophe-heading">Apostrophes and Quotes Inside Strings</h2>
+          <p>Mixed quoting is where hand conversion goes wrong. This input has an apostrophe inside a double-quoted string and double quotes inside a single-quoted one:</p>
+          <pre class="json-example"><code>{'title': "It's done", 'quote': 'She said "hi"', 'ok': True}</code></pre>
+          <p>Auto-Fix reports <code>Fixed 4 single-quoted strings and 1 Python literal.</code> and returns:</p>
+          <pre class="json-example"><code>{
+  "title": "It's done",
+  "quote": "She said \"hi\"",
+  "ok": true
+}</code></pre>
+          <p>The apostrophe stays as it is, and the double quotes inside the old single-quoted string are escaped with a backslash. A plain find-and-replace of <code>'</code> with <code>"</code> would have broken both lines.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="jsobject-heading">
+          <h2 id="jsobject-heading">JavaScript Object Literals</h2>
+          <p>A JavaScript object copied from code usually has unquoted keys, single quotes and a trailing comma. This input:</p>
+          <pre class="json-example"><code>{name: 'Ali', 'age': 30, tags: ['a','b'],}</code></pre>
+          <p>gives the status <code>Fixed 1 trailing comma, 4 single-quoted strings, and 2 unquoted keys.</code> and valid JSON with <code>"name"</code>, <code>"age"</code> and <code>"tags"</code> in double quotes.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="fails-heading">
+          <h2 id="fails-heading">What Happens When It Cannot Fix the Input</h2>
+          <p>Tuples are not converted. This input:</p>
+          <pre class="json-example"><code>{'point': (1, 2), 'when': None}</code></pre>
+          <p>stays invalid, the result box stays empty, and the status line reads <code>Invalid JSON at line 1, column 2</code> followed by the parser message and <code>Auto-fix tried: Fixed 2 single-quoted strings and 1 Python literal.</code> Change <code>(1, 2)</code> to <code>[1, 2]</code> and run it again. The same happens with <code>NaN</code> and with uppercase <code>TRUE</code> or <code>NONE</code>: only the exact Python words <code>True</code>, <code>False</code> and <code>None</code> are converted.</p>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -339,6 +434,14 @@ print(json.dumps(ast.literal_eval(text), indent=2))</code></pre>
           <p>NaN, Infinity, undefined, tuples, byte strings, datetime objects, # comments and unquoted string values are not converted. Replace them with valid JSON values, or convert the data in Python with json.dumps.</p>
           <h3>Is my data uploaded?</h3>
           <p>No. The conversion runs entirely in your browser. Uploaded files are read on your device and never sent to a server.</p>
+        
+          <h3>Will an apostrophe inside a string be changed?</h3>
+          <p>No. An apostrophe inside a double-quoted string is valid JSON and stays as it is. Double quotes inside a single-quoted string are escaped with a backslash when the string is rewritten.</p>
+          <h3>Does it handle JavaScript objects with unquoted keys?</h3>
+          <p>Yes. Keys such as name in {name: 'Ali'} get double quotes, and single-quoted values are rewritten. Functions, undefined and other values that JSON cannot hold still have to be removed by hand.</p>
+          <h3>Why does the result box stay empty?</h3>
+          <p>The input is still invalid after the repairs, usually because of a tuple, NaN, a # comment or an unquoted string value. The status line shows the line and column of the problem.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></h3><p>Repair trailing commas and check the JSON in the browser.</p></article>
@@ -392,6 +495,7 @@ print(json.dumps(ast.literal_eval(text), indent=2))</code></pre>
 <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
 <a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
 <a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
+<a href="/what-is-json/">What Is JSON?</a>
 <a href="/tools/">All JSON tools</a>
 <a href="/about/">About</a>
 <a href="/privacy/">Privacy</a>

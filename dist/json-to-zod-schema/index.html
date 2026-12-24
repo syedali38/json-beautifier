@@ -163,10 +163,34 @@
         "@type": "Answer",
         "text": "No. When Zod schema is checked, the generated file starts with import { z } from \"zod\". Install the package in your project with npm install zod."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a field optional in the output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It was missing from at least one object in the sample. A field present in every object of an array is required, and a field present in only some of them gets .optional()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does z.array(z.unknown()) mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The sample had an empty array, so the generator has no values to learn the item type from. Replace z.unknown() with the real item schema."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are arrays that mix different shapes handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The field becomes a z.union of one array schema per shape, such as an array of numbers or strings, an array of strings and an array of unknown. Simplify it by hand if your API only sends one shape."
+      }
     }
   ]
 }
-    </script>
+</script>
   </head>
   <body>
     <div class="page">
@@ -223,6 +247,7 @@
 <li><a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a></li>
 <li><a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a></li>
 <li><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></li>
+<li><a href="/what-is-json/">What Is JSON?</a></li>
 </ul></div>
 </div>
 </div>
@@ -382,6 +407,55 @@ if (result.success) {
           </ul>
         </section>
 
+        
+        <section class="info-section" aria-labelledby="messy-heading">
+          <h2 id="messy-heading">A Messier Example: null, Empty Arrays and Mixed Arrays</h2>
+          <p>Real API data is rarely uniform. In this input, one record has <code>"email": null</code>, another has no email at all, one <code>tags</code> list is empty and one mixes a string with a number:</p>
+          <pre class="json-example"><code>[
+  {"id": 1, "email": "a@x.com", "tags": ["admin"], "meta": null},
+  {"id": 2, "email": null, "tags": [], "meta": {"seen": true}},
+  {"id": 3, "tags": ["dev", 7]}
+]</code></pre>
+          <p>The generator reads every record and produces:</p>
+          <pre class="json-example"><code>import { z } from "zod";
+
+export const RootItemMetaSchema = z.object({
+  "seen": z.boolean(),
+});
+
+export type RootItemMeta = z.infer&lt;typeof RootItemMetaSchema&gt;;
+
+export const RootItemSchema = z.object({
+  "id": z.number(),
+  "email": z.union([z.string(), z.null()]).optional(),
+  "tags": z.union([z.array(z.union([z.number(), z.string()])), z.array(z.string()), z.array(z.unknown())]),
+  "meta": z.union([z.null(), RootItemMetaSchema]).optional(),
+});
+
+export type RootItem = z.infer&lt;typeof RootItemSchema&gt;;
+
+export const RootSchema = z.array(RootItemSchema);
+
+export type Root = z.infer&lt;typeof RootSchema&gt;;</code></pre>
+          <p>What to notice:</p>
+          <ul>
+            <li><code>email</code> is <code>.optional()</code> because the third record has no email, and it accepts <code>z.null()</code> because the second has <code>null</code>.</li>
+            <li><code>meta</code> is either <code>z.null()</code> or the nested <code>RootItemMetaSchema</code>, and optional for the same reason as email.</li>
+            <li><code>tags</code> is a union of three array shapes. The empty list becomes <code>z.array(z.unknown())</code>, because there is nothing to infer from.</li>
+          </ul>
+        </section>
+
+        <section class="info-section" aria-labelledby="edit-heading">
+          <h2 id="edit-heading">Edit the Schema Before You Ship It</h2>
+          <p>A schema built from samples describes the samples, not your API contract. Check these before you use it:</p>
+          <ul>
+            <li>Replace <code>z.unknown()</code> with the real item type once you know it.</li>
+            <li>Merge union arrays like the <code>tags</code> example into one shape if your API never sends all three, for example <code>z.array(z.string())</code>.</li>
+            <li>Add the rules the samples cannot show: <code>.email()</code>, <code>.min(1)</code>, <code>.int()</code> and <code>z.enum([...])</code>.</li>
+            <li>Use more samples. A field missing from every sample is missing from the schema, and a field present in every sample is required.</li>
+          </ul>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -401,6 +475,14 @@ if (result.success) {
           <p>A null value in your sample is written as z.null() because the real type of the field is unknown. If the field can also hold a string or number, change it to something like z.string().nullable(). Inside arrays of objects, values that differ are combined with z.union.</p>
           <h3>Does this page install Zod?</h3>
           <p>No. When Zod schema is checked, the generated file starts with <code>import { z } from "zod"</code>. Install the package in your project with <code>npm install zod</code>.</p>
+        
+          <h3>Why is a field optional in the output?</h3>
+          <p>It was missing from at least one object in the sample. A field present in every object of an array is required, and a field present in only some of them gets .optional().</p>
+          <h3>What does z.array(z.unknown()) mean?</h3>
+          <p>The sample had an empty array, so the generator has no values to learn the item type from. Replace z.unknown() with the real item schema.</p>
+          <h3>How are arrays that mix different shapes handled?</h3>
+          <p>The field becomes a z.union of one array schema per shape, such as an array of numbers or strings, an array of strings and an array of unknown. Simplify it by hand if your API only sends one shape.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-to-typescript/">JSON to TypeScript</a></h3><p>Generate TypeScript interfaces from a JSON value in the browser.</p></article>
@@ -454,6 +536,7 @@ if (result.success) {
 <a href="/jsonformatter-org-alternative/">JSONFormatter.org Alternative</a>
 <a href="/json-parse-error-unexpected-token/">Fix JSON.parse Unexpected Token</a>
 <a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a>
+<a href="/what-is-json/">What Is JSON?</a>
 <a href="/tools/">All JSON tools</a>
 <a href="/about/">About</a>
 <a href="/privacy/">Privacy</a>
