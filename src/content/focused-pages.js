@@ -79,7 +79,66 @@ const pages = {
           <p>
             A file opened from disk must be 10 MB or smaller. The browser reads it locally. Nothing is uploaded. Pasted text is limited by the tab. Validate does not sort keys or fill the result panel. Beautify JSON and Minify JSON on this page do write a new serialization, with the same number rules as the homepage formatter.
           </p>
-        </section>`
+        </section>
+        <section class="info-section" aria-labelledby="worked-heading">
+          <h2 id="worked-heading">Worked example: a missing comma</h2>
+          <p>This text is missing the comma after <code>true</code> on line 4:</p>
+          <figure class="code-figure">
+            <figcaption>Input</figcaption>
+            <pre><code>{
+  "name": "Ada",
+  "roles": ["admin", "editor"],
+  "active": true
+  "score": 9.5
+}</code></pre>
+          </figure>
+          <p>Validate JSON reports:</p>
+          <figure class="code-figure">
+            <figcaption>Status line</figcaption>
+            <pre><code>Invalid JSON at line 5, column 3: Expected ',' or '}' after property value in JSON at position 70 (line 5 column 3)</code></pre>
+          </figure>
+          <p>The page selects line 5 in the input box. The comma is missing at the end of line 4, but the parser can only tell something is wrong when it reaches the next key on line 5. So the reported line is the first line that does not fit, and the real mistake is usually just before it. Add the comma, validate again, and the status changes to <strong>Valid JSON. No errors found.</strong></p>
+          <p>Auto-Fix Errors cannot repair this one. It reports the same error followed by <em>Auto-fix could not repair this JSON.</em> Auto-Fix repairs trailing commas, comments, single quotes, unquoted keys and Python values. It does not guess where a missing comma or bracket belongs.</p>
+        </section>
+        <section class="info-section" aria-labelledby="valid-heading">
+          <h2 id="valid-heading">What “valid” does and does not mean</h2>
+          <ul>
+            <li><strong>Any JSON value is valid.</strong> A list such as <code>[1,2,3]</code> and a plain string such as <code>"just a string"</code> both give <em>Valid JSON. No errors found.</em> A JSON document does not have to be an object.</li>
+            <li><strong>Repeated keys pass.</strong> <code>{"a":1,"a":2}</code> is accepted. The standard says keys should be unique, but parsers do not reject repeats, and most keep the last value. If duplicates would be a bug in your data, check for them in code.</li>
+            <li><strong>Valid is not correct.</strong> Syntax checking does not tell you whether a field has the right type or exists. For that, use the <a href="/json-schema-validator/">JSON Schema Validator</a>.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="validate-code-heading">
+          <h2 id="validate-code-heading">Validate JSON in code</h2>
+          <figure class="code-figure">
+            <figcaption>JavaScript</figcaption>
+            <pre><code>function isValidJson(text) {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre><code>import json
+
+def is_valid_json(text):
+    try:
+        json.loads(text)
+        return True
+    except json.JSONDecodeError:
+        return False</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Command line with jq</figcaption>
+            <pre><code>jq empty input.json &amp;&amp; echo valid</code></pre>
+          </figure>
+          <p>In Python, <code>json.JSONDecodeError</code> has <code>lineno</code> and <code>colno</code> attributes if you want to show the position. In JavaScript the message carries the position in Chrome and Node.js, and its wording changes between engines. See <a href="/json-parse-error-unexpected-token/">the error guide</a> for a table of messages.</p>
+        </section>
+        <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The status lines on this page are the real output of this tool.</em></p>`
   },
   "/json-minifier/": {
     h1: "JSON Minifier",
