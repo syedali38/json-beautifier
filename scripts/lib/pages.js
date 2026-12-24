@@ -188,7 +188,33 @@ function renderFocused(root, tool) {
 
 function renderHub(root, tool) {
   const consent = consentSnippet(root);
-  const main = '<p>Each tool and guide below runs in the browser. Pasted JSON is not uploaded.</p>\n' + renderHubBody();
+  const chooser = `<section class="info-section" aria-labelledby="chooser-heading">
+          <h2 id="chooser-heading">Which tool do I need?</h2>
+          <div class="table-wrap" tabindex="0">
+            <table class="comparison">
+              <thead><tr><th scope="col">Your problem</th><th scope="col">Use this</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>JSON.parse</code> says “Unexpected token”</th><td><a href="/json-validator/">JSON Validator</a> to find the line and column, then Auto-Fix on the <a href="/">formatter</a>. See <a href="/json-parse-error-unexpected-token/">the error guide</a>.</td></tr>
+                <tr><th scope="row">File has <code>//</code> or <code>/* */</code> comments, such as tsconfig.json</th><td><a href="/remove-comments-from-json/">Remove comments from JSON</a></td></tr>
+                <tr><th scope="row">Text came from Python, with single quotes, <code>True</code> or <code>None</code></th><td><a href="/json-single-quotes-to-double-quotes/">Single quotes to double quotes</a></td></tr>
+                <tr><th scope="row">A comma after the last item</th><td><a href="/fix-trailing-comma-json/">Fix trailing commas</a></td></tr>
+                <tr><th scope="row">One long line that is hard to read</th><td><a href="/json-pretty-print/">JSON Pretty Print</a></td></tr>
+                <tr><th scope="row">You want the smallest size</th><td><a href="/json-minifier/">JSON Minifier</a></td></tr>
+                <tr><th scope="row">Nested data to browse</th><td><a href="/json-viewer/">JSON Viewer</a></td></tr>
+                <tr><th scope="row">Two versions differ somewhere</th><td><a href="/json-diff/">JSON Diff</a>, or <a href="/compare-two-json-files-online/">compare two files</a></td></tr>
+                <tr><th scope="row">Find a value with a path such as <code>$.items[0].id</code></th><td><a href="/jsonpath-tester/">JSONPath Tester</a></td></tr>
+                <tr><th scope="row">Check data against a schema</th><td><a href="/json-schema-validator/">JSON Schema Validator</a></td></tr>
+                <tr><th scope="row">Keys in a stable order</th><td><a href="/sort-json-keys-alphabetically/">Sort JSON keys</a></td></tr>
+                <tr><th scope="row">A token from an API or login</th><td><a href="/jwt-decoder/">JWT Decoder</a></td></tr>
+                <tr><th scope="row">A JSON string full of backslashes</th><td><a href="/json-escape-unescape/">JSON Escape and Unescape</a></td></tr>
+                <tr><th scope="row">Types or a schema for your code</th><td><a href="/json-to-typescript/">TypeScript</a>, <a href="/json-to-zod-schema/">Zod</a>, <a href="/json-to-go/">Go</a>, <a href="/json-to-java/">Java</a>, <a href="/json-to-csharp/">C#</a> or <a href="/json-to-python/">Python</a></td></tr>
+                <tr><th scope="row">Not sure which data format to use</th><td><a href="/json-vs-yaml-vs-xml/">JSON vs YAML vs XML</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+`;
+  const main = '<p>Each tool and guide below runs in the browser. The JSON you paste is not uploaded.</p>\n' + chooser + renderHubBody();
   const doc = shell(Object.assign({}, tool, {
     h1: "Free JSON Tools That Run in Your Browser",
     lede: "Format, convert, compare, and decode JSON without sending it to a server."
