@@ -139,10 +139,34 @@
         "@type": "Answer",
         "text": "A formatter or API can emit the same object with keys in a different order. Sorting both sides the same way keeps the diff focused on values that actually changed."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does 10 come after 2 here but before 2 in Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript always puts integer-like keys first in numeric order. Python sorts keys as text, so \"10\" comes before \"2\". Use one tool for your project to keep the output stable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an upper-case key come before a lower-case one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The order follows character codes, where upper-case letters come before lower-case letters. It is not a dictionary order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Auto-Fix also sort keys on this page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on this page Auto-Fix Errors also writes the keys in sorted order. Use Sort JSON keys when the JSON is already valid."
+      }
     }
   ]
 }
-    </script>
+</script>
   </head>
   <body>
     <div class="page">
@@ -297,6 +321,51 @@
           <p>Before: <code>{"zeta":1,"alpha":{"name":"Ada","city":"Quetta"}}</code>. After A–Z: <code>alpha</code> comes before <code>zeta</code>, and inside <code>alpha</code> the key <code>city</code> comes before <code>name</code>. The result is formatted JSON you can copy or download as <code>formatted.json</code>.</p>
           <p>Sort keys here, then open <a href="/compare-two-json-files-online/">Compare two JSON files</a> when you want the semantic diff. The formatter on the <a href="/">homepage</a> still beautifies without sorting.</p>
         </section>
+                <section class="info-section" aria-labelledby="example-heading">
+          <h2 id="example-heading">Worked example</h2>
+          <p>Paste this JSON, which has nested objects, number-like keys, an upper-case key and an array:</p>
+          <pre class="json-example"><code>{"b":1,"a":{"d":4,"c":3},"10":"x","2":"y","items":[{"z":1,"y":2}],"B":0}</code></pre>
+          <p>Sort JSON keys (A–Z) writes (status: <strong>JSON keys sorted in this browser. Nothing was uploaded.</strong>):</p>
+          <pre class="json-example"><code>{
+  "2": "y",
+  "10": "x",
+  "B": 0,
+  "a": {
+    "c": 3,
+    "d": 4
+  },
+  "b": 1,
+  "items": [
+    {
+      "y": 2,
+      "z": 1
+    }
+  ]
+}</code></pre>
+          <p>What happened:</p>
+          <ul>
+            <li><code>"2"</code> and <code>"10"</code> come first, in numeric order. JavaScript always lists integer-like keys first, in number order, so a browser tool cannot place <code>"10"</code> before <code>"2"</code>.</li>
+            <li><code>"B"</code> comes before <code>"a"</code>. Upper-case letters sort before lower-case letters because the comparison is by character code, not by dictionary order.</li>
+            <li>Keys inside <code>a</code> were sorted too. The object inside the <code>items</code> array was sorted (<code>y</code> before <code>z</code>), but the array itself keeps its order.</li>
+          </ul>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Sort keys in code</h2>
+          <p>For a script or a build step, sort in code. Python sorts keys with one argument:</p>
+          <pre class="json-example"><code>import json
+print(json.dumps(data, sort_keys=True, indent=2))</code></pre>
+          <p>Python compares keys as strings, so <code>"10"</code> sorts before <code>"2"</code>. That is a real difference from the browser result above. If two tools disagree about key order, number-like keys are the first thing to check. With <code>jq</code>, the <code>-S</code> option sorts keys:</p>
+          <pre class="json-example"><code>jq -S . input.json</code></pre>
+          <p>Pick one tool for your project and use it every time, so the output stays stable.</p>
+        </section>
+        <section class="info-section" aria-labelledby="limits-heading">
+          <h2 id="limits-heading">Limits</h2>
+          <ul>
+            <li>Sorting re-serializes the JSON. A number such as <code>1.0</code> is written as <code>1</code>, and an integer larger than 9007199254740991 can lose precision.</li>
+            <li>If an object repeats a key, the browser keeps the last value.</li>
+            <li>Sorting changes the order of keys only. It does not change the meaning of the data in JSON, where object order has no meaning.</li>
+          </ul>
+        </section>
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -310,6 +379,14 @@
           <p>A–Z writes keys in ascending JavaScript string order. Z–A writes the same keys in the reverse order. Switching the menu sorts the current JSON again.</p>
           <h3>Why sort keys before a Git diff?</h3>
           <p>A formatter or API can emit the same object with keys in a different order. Sorting both sides the same way keeps the diff focused on values that actually changed.</p>
+        
+          <h3>Why does 10 come after 2 here but before 2 in Python?</h3>
+          <p>JavaScript always puts integer-like keys first in numeric order. Python sorts keys as text, so "10" comes before "2". Use one tool for your project to keep the output stable.</p>
+          <h3>Why does an upper-case key come before a lower-case one?</h3>
+          <p>The order follows character codes, where upper-case letters come before lower-case letters. It is not a dictionary order.</p>
+          <h3>Does Auto-Fix also sort keys on this page?</h3>
+          <p>Yes, on this page Auto-Fix Errors also writes the keys in sorted order. Use Sort JSON keys when the JSON is already valid.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/json-pretty-print/">JSON Pretty Print</a></h3><p>Indent minified JSON with two spaces, four spaces, or a tab.</p></article>
