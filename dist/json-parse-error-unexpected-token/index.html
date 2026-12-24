@@ -330,7 +330,7 @@
                 <tr><th scope="row">Unclosed bracket<br /><code>[1, 2</code></th><td>Expected ',' or ']' after array element in JSON at position 5 (line 1 column 6)</td><td>Expecting ',' delimiter: line 1 column 6 (char 5)</td><td>No</td></tr>
                 <tr><th scope="row">Empty input<br /><code>(nothing)</code></th><td>Unexpected end of JSON input</td><td>Expecting value: line 1 column 1 (char 0)</td><td>No</td></tr>
                 <tr><th scope="row">Smart quotes<br /><code>{“a”: 1}</code></th><td>Expected property name or '}' in JSON at position 1 (line 1 column 2)</td><td>Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</td><td>No</td></tr>
-                <tr><th scope="row">NaN value<br /><code>{"a": NaN}</code></th><td>Unexpected token 'N', "{"a": NaN}" is not valid JSON</td><td>OK</td><td>No</td></tr>
+                <tr><th scope="row">NaN value<br /><code>{"a": NaN}</code></th><td>Unexpected token 'N', "{"a": NaN}" is not valid JSON</td><td>Accepted, no error</td><td>No</td></tr>
                 <tr><th scope="row">A comment<br /><code>{"a": 1 // note\n}</code></th><td>Expected ',' or '}' after property value in JSON at position 8 (line 1 column 9)</td><td>Expecting ',' delimiter: line 1 column 9 (char 8)</td><td>Yes</td></tr>
                 <tr><th scope="row">Python None<br /><code>{"a": None}</code></th><td>Unexpected token 'N', "{"a": None}" is not valid JSON</td><td>Expecting value: line 1 column 7 (char 6)</td><td>Yes</td></tr>
               </tbody>

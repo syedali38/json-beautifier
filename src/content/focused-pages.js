@@ -108,6 +108,14 @@ const pages = {
       {
         q: "Why is the result sometimes larger?",
         a: "JSON.stringify can expand a value the parser normalized, and an already compact document can stay the same size. The savings line reports larger, smaller, or unchanged from the measured bytes."
+      },
+      {
+        q: "Is minified JSON faster to parse?",
+        a: "Only slightly, because there is less text to read. The main saving is size in storage or on the wire, and on a compressed connection that saving is small."
+      },
+      {
+        q: "Can I turn minified JSON back into readable text?",
+        a: "Yes. Paste it into the pretty print page. The structure and values are the same, so only the layout comes back."
       }
     ],
     article: `
@@ -154,7 +162,58 @@ const pages = {
             <figcaption>After minify</figcaption>
             <pre><code>{"name":"Ada","ready":true}</code></pre>
           </figure>
-        </section>`
+        </section>
+        <section class="info-section" aria-labelledby="worked-heading">
+          <h2 id="worked-heading">Worked example with the real byte count</h2>
+          <p>Paste this indented JSON:</p>
+          <figure class="code-figure">
+            <figcaption>Input</figcaption>
+            <pre><code>{
+  "user": {
+    "id": 42,
+    "name": "Ada Lovelace",
+    "emails": [
+      "ada@example.com",
+      "ada@work.example"
+    ],
+    "active": true,
+    "manager": null
+  },
+  "tags": [
+    "math",
+    "code"
+  ]
+}</code></pre>
+          </figure>
+          <p>Minify JSON writes one line with 7 keys and a depth of 3:</p>
+          <figure class="code-figure">
+            <figcaption>Result</figcaption>
+            <pre><code>{"user":{"id":42,"name":"Ada Lovelace","emails":["ada@example.com","ada@work.example"],"active":true,"manager":null},"tags":["math","code"]}</code></pre>
+          </figure>
+          <p>The note under the editor reads: <strong>Input 214 bytes. Result 140 bytes. The result is smaller by 74 bytes (34.6%).</strong> Almost all of the saving is indentation and line breaks. The spaces inside <code>"Ada Lovelace"</code> are kept.</p>
+          <h2 id="gzip-heading">Does minifying still help if the server compresses?</h2>
+          <p>Much less than the first number suggests. I ran a small test on a generated array of 200 user records, each with an id, name, email, flag, score and three tags. Indented with two spaces it was 35,038 bytes, and minified it was 21,437 bytes, 38.8% smaller. After gzip at level 9 the two files were 2,868 and 2,695 bytes, only 6.0% apart.</p>
+          <p>Repeated whitespace compresses very well, so on a server that already sends gzip or Brotli the gain from minifying is small. Minifying matters most for data that is not compressed in transit, such as a value stored in a cookie, a URL parameter, a database column or a log line. This is one test with one kind of data. Measure your own payloads before you decide.</p>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Minify JSON in code</h2>
+          <p>To minify inside a build step or a script, use your language's own serializer:</p>
+          <figure class="code-figure">
+            <figcaption>JavaScript</figcaption>
+            <pre><code>const compact = JSON.stringify(JSON.parse(text));</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre><code>import json
+compact = json.dumps(json.loads(text), separators=(",", ":"))</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Command line with jq</figcaption>
+            <pre><code>jq -c . input.json &gt; output.json</code></pre>
+          </figure>
+          <p>Python needs the <code>separators</code> argument. Without it, <code>json.dumps</code> writes a space after every comma and colon.</p>
+        </section>
+        <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The example output and byte counts come from this tool. The compression numbers come from one test I ran with Python and gzip level 9.</em></p>`
   },
   "/json-pretty-print/": {
     h1: "JSON Pretty Print",
@@ -183,6 +242,14 @@ const pages = {
       {
         q: "Can I pretty print JSON that has comments?",
         a: "Not until it is valid JSON. Comments, trailing commas, and single quotes fail JSON.parse. Auto-Fix Errors on this page repairs those common cases, then you can beautify the repaired copy."
+      },
+      {
+        q: "Why did my big number change?",
+        a: "JavaScript stores numbers as 64-bit floats, so integers above 9007199254740991 can round. Keep ids that large as strings."
+      },
+      {
+        q: "Why are empty lists and objects not expanded?",
+        a: "An empty list or object has nothing to indent, so it is written as [] or {} on one line."
       }
     ],
     article: `
@@ -221,7 +288,84 @@ const pages = {
             <a href="/json-validator/">JSON validator</a>
             when you want a status line and no rewritten output.
           </p>
-        </section>`
+        </section>
+        <section class="info-section" aria-labelledby="worked-heading">
+          <h2 id="worked-heading">Worked example: what changes and what stays</h2>
+          <p>Paste this one-line value. It has an empty list, an empty object, a number written as <code>1.0</code>, a very large integer, an accented letter and an escaped character:</p>
+          <figure class="code-figure">
+            <figcaption>Input</figcaption>
+            <pre><code>{"id":7,"name":"Zoë","tags":[],"meta":{},"price":1.0,"nested":{"list":[1,[2,3],{"k":"v"}]},"big":9007199254740993,"emoji":"\u00e9"}</code></pre>
+          </figure>
+          <p>Beautify JSON with 2 spaces writes:</p>
+          <figure class="code-figure">
+            <figcaption>Result</figcaption>
+            <pre><code>{
+  "id": 7,
+  "name": "Zoë",
+  "tags": [],
+  "meta": {},
+  "price": 1,
+  "nested": {
+    "list": [
+      1,
+      [
+        2,
+        3
+      ],
+      {
+        "k": "v"
+      }
+    ]
+  },
+  "big": 9007199254740992,
+  "emoji": "é"
+}</code></pre>
+          </figure>
+          <ul>
+            <li><code>[]</code> and <code>{}</code> stay on one line when they are empty.</li>
+            <li><code>1.0</code> became <code>1</code>, and <code>9007199254740993</code> became <code>9007199254740992</code>. JavaScript cannot store integers that large exactly. If a number is an id, keep it as a string in your JSON.</li>
+            <li><code>\u00e9</code> was written as the letter é. Both mean the same in JSON, so the data is unchanged.</li>
+            <li>Key order stayed as written, and the order of the list items is the same.</li>
+          </ul>
+          <p>With Indentation set to 4 Spaces, the same value starts like this:</p>
+          <figure class="code-figure">
+            <figcaption>4 spaces</figcaption>
+            <pre><code>{
+    "id": 7,
+    "name": "Zoë",
+    "tags": [],
+    "meta": {},
+    ...</code></pre>
+          </figure>
+          <p>With Tab, each level is one tab character. That is why a tab-indented file looks narrower or wider depending on your editor settings.</p>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Pretty print JSON in code</h2>
+          <figure class="code-figure">
+            <figcaption>JavaScript</figcaption>
+            <pre><code>console.log(JSON.stringify(JSON.parse(text), null, 2));</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre><code>import json
+print(json.dumps(json.loads(text), indent=2, ensure_ascii=False))</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Command line with jq</figcaption>
+            <pre><code>jq . input.json</code></pre>
+          </figure>
+          <p>In Python, <code>ensure_ascii=False</code> keeps letters such as é as they are. Without it, Python writes <code>\u00e9</code>. Both are valid JSON, but the second is harder to read.</p>
+        </section>
+        <section class="info-section" aria-labelledby="tips-heading">
+          <h2 id="tips-heading">Tips</h2>
+          <ul>
+            <li>Press Ctrl+Enter (Cmd+Enter on a Mac) inside the input box to run Beautify.</li>
+            <li>Pick the indentation your team's style guide uses. Many JavaScript projects use two spaces, and many Python and Java projects use four.</li>
+            <li>If the text is not valid JSON, Beautify clears the result and names the line and column. Use Auto-Fix Errors for comments, single quotes, trailing commas and Python values.</li>
+            <li>To view nested data as a tree instead of text, use the <a href="/json-viewer/">JSON Viewer</a>.</li>
+          </ul>
+        </section>
+        <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The example output comes from this tool.</em></p>`
   }
 };
 

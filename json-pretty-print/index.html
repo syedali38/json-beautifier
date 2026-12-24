@@ -148,6 +148,22 @@
         "@type": "Answer",
         "text": "Not until it is valid JSON. Comments, trailing commas, and single quotes fail JSON.parse. Auto-Fix Errors on this page repairs those common cases, then you can beautify the repaired copy."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my big number change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript stores numbers as 64-bit floats, so integers above 9007199254740991 can round. Keep ids that large as strings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are empty lists and objects not expanded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An empty list or object has nothing to indent, so it is written as [] or {} on one line."
+      }
     }
   ]
 }
@@ -302,6 +318,83 @@
             when you want a status line and no rewritten output.
           </p>
         </section>
+        <section class="info-section" aria-labelledby="worked-heading">
+          <h2 id="worked-heading">Worked example: what changes and what stays</h2>
+          <p>Paste this one-line value. It has an empty list, an empty object, a number written as <code>1.0</code>, a very large integer, an accented letter and an escaped character:</p>
+          <figure class="code-figure">
+            <figcaption>Input</figcaption>
+            <pre><code>{"id":7,"name":"Zoë","tags":[],"meta":{},"price":1.0,"nested":{"list":[1,[2,3],{"k":"v"}]},"big":9007199254740993,"emoji":"é"}</code></pre>
+          </figure>
+          <p>Beautify JSON with 2 spaces writes:</p>
+          <figure class="code-figure">
+            <figcaption>Result</figcaption>
+            <pre><code>{
+  "id": 7,
+  "name": "Zoë",
+  "tags": [],
+  "meta": {},
+  "price": 1,
+  "nested": {
+    "list": [
+      1,
+      [
+        2,
+        3
+      ],
+      {
+        "k": "v"
+      }
+    ]
+  },
+  "big": 9007199254740992,
+  "emoji": "é"
+}</code></pre>
+          </figure>
+          <ul>
+            <li><code>[]</code> and <code>{}</code> stay on one line when they are empty.</li>
+            <li><code>1.0</code> became <code>1</code>, and <code>9007199254740993</code> became <code>9007199254740992</code>. JavaScript cannot store integers that large exactly. If a number is an id, keep it as a string in your JSON.</li>
+            <li><code>é</code> was written as the letter é. Both mean the same in JSON, so the data is unchanged.</li>
+            <li>Key order stayed as written, and the order of the list items is the same.</li>
+          </ul>
+          <p>With Indentation set to 4 Spaces, the same value starts like this:</p>
+          <figure class="code-figure">
+            <figcaption>4 spaces</figcaption>
+            <pre><code>{
+    "id": 7,
+    "name": "Zoë",
+    "tags": [],
+    "meta": {},
+    ...</code></pre>
+          </figure>
+          <p>With Tab, each level is one tab character. That is why a tab-indented file looks narrower or wider depending on your editor settings.</p>
+        </section>
+        <section class="info-section" aria-labelledby="code-heading">
+          <h2 id="code-heading">Pretty print JSON in code</h2>
+          <figure class="code-figure">
+            <figcaption>JavaScript</figcaption>
+            <pre><code>console.log(JSON.stringify(JSON.parse(text), null, 2));</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre><code>import json
+print(json.dumps(json.loads(text), indent=2, ensure_ascii=False))</code></pre>
+          </figure>
+          <figure class="code-figure">
+            <figcaption>Command line with jq</figcaption>
+            <pre><code>jq . input.json</code></pre>
+          </figure>
+          <p>In Python, <code>ensure_ascii=False</code> keeps letters such as é as they are. Without it, Python writes <code>é</code>. Both are valid JSON, but the second is harder to read.</p>
+        </section>
+        <section class="info-section" aria-labelledby="tips-heading">
+          <h2 id="tips-heading">Tips</h2>
+          <ul>
+            <li>Press Ctrl+Enter (Cmd+Enter on a Mac) inside the input box to run Beautify.</li>
+            <li>Pick the indentation your team's style guide uses. Many JavaScript projects use two spaces, and many Python and Java projects use four.</li>
+            <li>If the text is not valid JSON, Beautify clears the result and names the line and column. Use Auto-Fix Errors for comments, single quotes, trailing commas and Python values.</li>
+            <li>To view nested data as a tree instead of text, use the <a href="/json-viewer/">JSON Viewer</a>.</li>
+          </ul>
+        </section>
+        <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The example output comes from this tool.</em></p>
 <section class="info-section" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQ</h2>
 <h3>Which indentation should I use?</h3>
 <p>Two spaces is the default. Four spaces and a tab are in the same control. Choose Beautify JSON after you change it. Ctrl+Enter or Cmd+Enter runs beautify on this page.</p>
@@ -315,6 +408,10 @@
 <p>Beautify re-serializes the parsed value. 1.0 becomes 1, and an integer above 9007199254740991 can round. The input panel still holds the text you pasted.</p>
 <h3>Can I pretty print JSON that has comments?</h3>
 <p>Not until it is valid JSON. Comments, trailing commas, and single quotes fail JSON.parse. Auto-Fix Errors on this page repairs those common cases, then you can beautify the repaired copy.</p>
+<h3>Why did my big number change?</h3>
+<p>JavaScript stores numbers as 64-bit floats, so integers above 9007199254740991 can round. Keep ids that large as strings.</p>
+<h3>Why are empty lists and objects not expanded?</h3>
+<p>An empty list or object has nothing to indent, so it is written as [] or {} on one line.</p>
 </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/">JSON Formatter</a></h3><p>Beautify, minify, validate, and auto-fix JSON without uploading it.</p></article>
