@@ -433,6 +433,20 @@ const tools = [
     relatedUrls: ["/json-validator/", "/", "/json-viewer/", "/json-vs-yaml-vs-xml/", "/json-parse-error-unexpected-token/"]
   },
   {
+    url: "/how-jwt-works/",
+    file: "how-jwt-works/index.html",
+    name: "How JWT Works",
+    primaryQuery: "how jwt works",
+    title: "How JWT Works: Header, Payload and Signature",
+    description: "See how a JSON Web Token is built, signed and verified, with a token made by hand, a tampering test and real library output.",
+    summary: "Build, sign, tamper with and verify a JWT step by step.",
+    group: "Guides & Comparisons",
+    kind: "guide",
+    ogImage: "https://jsonforgekit.com/og/how-jwt-works.png",
+    ogImageAlt: "How JWT Works. No upload, 100% in-browser.",
+    relatedUrls: ["/jwt-decoder/", "/what-is-json/", "/json-viewer/", "/json-validator/", "/json-escape-unescape/"]
+  },
+  {
     url: "/tools/",
     file: "tools/index.html",
     name: "All JSON Tools",
