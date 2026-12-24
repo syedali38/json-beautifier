@@ -158,3 +158,21 @@ test("downloads schema.ts for Zod output and types.ts when interfaces are includ
   assert.equal(downloadFileName({ zod: true, interfaces: true, infer: true }), "types.ts");
   assert.equal(downloadFileName({ zod: false, interfaces: true, infer: false }), "types.ts");
 });
+
+test("keeps parenthesised array unions intact when a field mixes array shapes", function () {
+  const value = [{ tags: ["admin"] }, { tags: [] }, { tags: ["dev", 7] }];
+  const zod = render(value, "Root", true, false, false);
+  assert.ok(
+    zod.includes('"tags": z.union([z.array(z.union([z.number(), z.string()])), z.array(z.string()), z.array(z.unknown())]),'),
+    zod
+  );
+  const ts = render(value, "Root", false, true, false);
+  assert.ok(ts.includes("tags: (number | string)[] | string[] | unknown[];"), ts);
+  assert.ok(!/\(number\)|Schema\)\[\]|\(numberSchema/.test(zod + ts));
+});
+
+test("a union that ends in an array type is a union, not an array of a union", function () {
+  const value = [{ v: null }, { v: ["a"] }];
+  const zod = render(value, "Root", true, false, false);
+  assert.ok(zod.includes('"v": z.union([z.null(), z.array(z.string())]),'), zod);
+});

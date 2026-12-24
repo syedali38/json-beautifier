@@ -155,10 +155,34 @@
         "@type": "Answer",
         "text": "No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Are # comments removed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only // line comments and /* */ block comments are removed. A # comment leaves the JSON invalid, so delete it by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a block comment is never closed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rest of the file is read as comment text, the JSON stays invalid and the result box is empty. Add the missing */ or delete the comment, then run Auto-Fix again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to run on tsconfig.json?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for the content. Comments and trailing commas are removed and the result is strict JSON. Strings such as path patterns that contain /* or // are not touched. Keep your original file, because the comments are not restored."
+      }
     }
   ]
 }
-    </script>
+</script>
   </head>
   <body>
     <div class="page">
@@ -373,6 +397,56 @@ with open("tsconfig.json", encoding="utf-8") as f:
           <p>Avoid removing comments with a simple regular expression. It can damage strings that contain <code>//</code>, such as URLs.</p>
         </section>
 
+        
+        <section class="info-section" aria-labelledby="tsconfig-heading">
+          <h2 id="tsconfig-heading">Example: A tsconfig-Style File</h2>
+          <p>Config files such as <code>tsconfig.json</code> allow comments and trailing commas. This input has three comments and one trailing comma:</p>
+          <pre class="json-example"><code>{
+  // Compiler settings
+  "compilerOptions": {
+    "target": "ES2022", /* modern output */
+    "strict": true,
+    "paths": { "@/*": ["src/*"] }
+  },
+  "include": ["src/**/*.ts"], // all source
+}</code></pre>
+          <p>Auto-Fix reports <code>Fixed 1 trailing comma and 3 comments.</code> and returns strict JSON. The text inside the strings <code>"@/*"</code> and <code>"src/**/*.ts"</code> contains <code>/*</code> and <code>**/</code>, and it is left alone because it sits inside quotes:</p>
+          <pre class="json-example"><code>{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}</code></pre>
+        </section>
+
+        <section class="info-section" aria-labelledby="urls-heading">
+          <h2 id="urls-heading">Comments Next to URLs</h2>
+          <p>A <code>//</code> inside a string is not a comment. This input has a URL and a glob pattern, each followed by a real comment:</p>
+          <pre class="json-example"><code>{
+  "home": "https://example.com/a//b", // site
+  "glob": "src/**/*.ts" /* all ts */
+}</code></pre>
+          <p>The status is <code>Fixed 2 comments.</code> and both strings come back unchanged, with only the two comments removed.</p>
+        </section>
+
+        <section class="info-section" aria-labelledby="notremoved-heading">
+          <h2 id="notremoved-heading">Comments That Are Not Removed</h2>
+          <p>Only <code>//</code> and <code>/* */</code> comments are supported. A <code>#</code> comment, as used in YAML and Python, is not removed. This input:</p>
+          <pre class="json-example"><code>{
+  "a": 1, # python style
+  "b": 2
+}</code></pre>
+          <p>stays invalid, the result box stays empty and the status line reads <code>Auto-fix could not repair this JSON.</code> after the parser message. A block comment that is never closed with <code>*/</code> fails the same way, because everything after it is treated as comment text. Delete these by hand and run Auto-Fix again.</p>
+        </section>
+
         <aside class="ad-slot ad-slot-rectangle" data-ad-slot="in-content" aria-hidden="true"><!-- AdSense rectangle. display:none until AdSense is activated. --></aside>
         <section class="info-section" aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -390,6 +464,14 @@ with open("tsconfig.json", encoding="utf-8") as f:
           <p>No. The result is re-written as formatted JSON with the indentation you choose, so spacing and blank lines from the original file are not kept.</p>
           <h3>Is my JSON uploaded?</h3>
           <p>No. Comments are removed entirely in your browser. Uploaded files are read on your device and never sent to a server.</p>
+        
+          <h3>Are # comments removed?</h3>
+          <p>No. Only // line comments and /* */ block comments are removed. A # comment leaves the JSON invalid, so delete it by hand.</p>
+          <h3>What if a block comment is never closed?</h3>
+          <p>The rest of the file is read as comment text, the JSON stays invalid and the result box is empty. Add the missing */ or delete the comment, then run Auto-Fix again.</p>
+          <h3>Is it safe to run on tsconfig.json?</h3>
+          <p>Yes for the content. Comments and trailing commas are removed and the result is strict JSON. Strings such as path patterns that contain /* or // are not touched. Keep your original file, because the comments are not restored.</p>
+          <p><em>Last updated 24 December 2026. Written by Syed Fahad Ali. The examples on this page are the real output of this tool.</em></p>
         </section>
       <!-- generated:related -->
 <section class="related-tools" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related JSON tools</h2><div class="step-grid"><article class="step-card"><h3><a href="/fix-trailing-comma-json/">Fix Trailing Commas in JSON</a></h3><p>Repair trailing commas and check the JSON in the browser.</p></article>

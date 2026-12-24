@@ -22,11 +22,29 @@
     return JSON.stringify(key);
   }
 
+  function splitUnion(type) {
+    var parts = [];
+    var depth = 0;
+    var start = 0;
+    for (var i = 0; i < type.length; i += 1) {
+      var ch = type.charAt(i);
+      if (ch === "(") depth += 1;
+      else if (ch === ")") depth -= 1;
+      else if (depth === 0 && type.substr(i, 3) === " | ") {
+        parts.push(type.slice(start, i));
+        start = i + 3;
+        i += 2;
+      }
+    }
+    parts.push(type.slice(start));
+    return parts;
+  }
+
   function unionType(types) {
     var seen = {};
     var list = [];
     types.forEach(function (type) {
-      String(type).split(" | ").forEach(function (part) {
+      splitUnion(String(type)).forEach(function (part) {
         if (!part || seen[part]) return;
         seen[part] = true;
         list.push(part);
@@ -118,12 +136,13 @@
 
   function zodOf(type, optional) {
     var base;
-    if (type.slice(-2) === "[]") {
+    var parts = splitUnion(type);
+    if (parts.length > 1) {
+      base = "z.union([" + parts.map(function (part) { return zodOf(part, false); }).join(", ") + "])";
+    } else if (type.slice(-2) === "[]") {
       var inner = type.slice(0, -2);
       if (inner.charAt(0) === "(" && inner.charAt(inner.length - 1) === ")") inner = inner.slice(1, -1);
       base = "z.array(" + zodOf(inner, false) + ")";
-    } else if (type.indexOf(" | ") !== -1) {
-      base = "z.union([" + type.split(" | ").map(function (part) { return zodOf(part, false); }).join(", ") + "])";
     } else if (type === "string" || type === "number" || type === "boolean" || type === "null" || type === "unknown") {
       base = "z." + type + "()";
     } else {
